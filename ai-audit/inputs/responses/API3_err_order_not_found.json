@@ -1,0 +1,26 @@
+{
+  "api": "API3",
+  "caseId": "err_order_not_found",
+  "note": "id không tồn tại",
+  "capturedAt": "2026-12-04T07:34:07.494Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://localhost:3000/api/admin/orders/999999999/status",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "body": {
+      "status": "confirmed"
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 23,
+    "body": {
+      "error": "Order not found"
+    }
+  }
+}

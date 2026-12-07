@@ -1,0 +1,26 @@
+{
+  "api": "API3",
+  "caseId": "err_user_role",
+  "note": "Token user gọi API admin",
+  "capturedAt": "2026-12-04T07:34:07.540Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://localhost:3000/api/admin/orders/1/status",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "body": {
+      "status": "confirmed"
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 15,
+    "body": {
+      "error": "Invalid state transition from confirmed to confirmed"
+    }
+  }
+}

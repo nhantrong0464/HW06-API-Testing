@@ -1,0 +1,21 @@
+{
+  "api": "API1",
+  "caseId": "err_malformed_json",
+  "note": "Body JSON hỏng",
+  "capturedAt": "2026-12-04T07:34:07.354Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/api/login",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"email\":"
+  },
+  "response": {
+    "status": 400,
+    "contentType": "text/html; charset=utf-8",
+    "elapsedMs": 5,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Unexpected end of JSON input<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (D:\\Kiểm thử phần mềm\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\types\\json.js:72:19)<br> &nbsp; &nbsp;at D:\\Kiểm thử phần mềm\\eshop-sut\\backend\\node_modules\\body-parser\\lib\\read.js:162:18<br> &nbsp; &nbsp;at AsyncResource.runInAsyncScope (node:async_hooks:214:14)<br> &nbsp; &nbsp;at invokeCallback (D:\\Kiểm thử phần mềm\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:238:16)<br> &nbsp; &nbsp;at done (D:\\Kiểm thử phần mềm\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:227:7)<br> &nbsp; &nbsp;at IncomingMessage.onEnd (D:\\Kiểm thử phần mềm\\eshop-sut\\backend\\node_modules\\raw-body\\index.js:287:7)<br> &nbsp; &nbsp;at IncomingMessage.emit (node:events:519:28)<br> &nbsp; &nbsp;at endReadableNT (node:internal/streams/readable:1698:12)<br> &nbsp; &nbsp;at process.processTicksAndRejections (node:internal/process/task_queues:89:21)</pre>\n</body>\n</html>\n"
+  }
+}

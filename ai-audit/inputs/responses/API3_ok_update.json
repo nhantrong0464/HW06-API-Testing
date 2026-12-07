@@ -1,0 +1,26 @@
+{
+  "api": "API3",
+  "caseId": "ok_update",
+  "note": "Đơn 1 → confirmed",
+  "capturedAt": "2026-12-04T07:34:07.459Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://localhost:3000/api/admin/orders/1/status",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "body": {
+      "status": "confirmed"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 16,
+    "body": {
+      "message": "Order status updated"
+    }
+  }
+}

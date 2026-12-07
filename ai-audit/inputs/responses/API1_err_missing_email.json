@@ -1,0 +1,25 @@
+{
+  "api": "API1",
+  "caseId": "err_missing_email",
+  "note": "Body thiếu email",
+  "capturedAt": "2026-12-04T07:34:07.348Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/api/login",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "password": "[REDACTED string len=9]"
+    }
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 21,
+    "body": {
+      "error": "Invalid email or password"
+    }
+  }
+}

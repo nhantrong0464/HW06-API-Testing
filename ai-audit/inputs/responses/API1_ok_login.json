@@ -1,0 +1,39 @@
+{
+  "api": "API1",
+  "caseId": "ok_login",
+  "note": "Đăng nhập đúng (đặt cuối để reset bộ đếm)",
+  "capturedAt": "2026-12-04T07:34:07.365Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/api/login",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "email": "t***@eshop.com",
+      "password": "[REDACTED string len=9]"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 10,
+    "body": {
+      "message": "Login successful",
+      "token": "[REDACTED string len=133]",
+      "user": {
+        "id": 2,
+        "name": "Test User",
+        "email": "t***@eshop.com",
+        "password": "[REDACTED string len=9]",
+        "role": "user",
+        "login_attempts": 2,
+        "locked_until": null,
+        "reset_token": null,
+        "shipping_address": null,
+        "phone": null
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "api": "API2",
+  "caseId": "err_no_token",
+  "note": "Không gửi Authorization",
+  "capturedAt": "2026-12-04T07:34:07.425Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/api/apply-coupon",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 24,
+    "body": {
+      "success": true,
+      "coupon_id": 1,
+      "discount_amount": -4500000,
+      "final_amount": 5000000,
+      "message": "Áp dụng thành công! Giảm 10%"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "api": "API2",
+  "caseId": "err_code_not_found",
+  "note": "Mã không tồn tại",
+  "capturedAt": "2026-12-04T07:34:07.401Z",
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/api/apply-coupon",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer [REDACTED]"
+    },
+    "body": {
+      "code": "NOPE1796369647390",
+      "total_amount": 500000
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 10,
+    "body": {
+      "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "api": "API3",
+  "caseId": "err_no_token",
+  "note": "Không gửi Authorization",
+  "capturedAt": "2026-12-04T07:34:07.509Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://localhost:3000/api/admin/orders/1/status",
+    "headers": {
+      "X-Student-Id": "23120382",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": "confirmed"
+    }
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json; charset=utf-8",
+    "elapsedMs": 14,
+    "body": {
+      "error": "Unauthorized"
+    }
+  }
+}
