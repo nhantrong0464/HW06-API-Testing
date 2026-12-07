@@ -1,0 +1,696 @@
+{
+  "info": {
+    "name": "HW06 EShop API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"studentId\");",
+          "if (!studentId) throw new Error(\"Thiếu studentId trong environment.\");",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: String(studentId) });",
+          "console.log(\"[X-Student-Id] header đã được gắn\");"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "token_user",
+      "value": ""
+    },
+    {
+      "key": "order_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API1",
+      "item": [
+        {
+          "name": "API1-TC-001 · Đăng nhập",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const account = \"user\";",
+                  "if (![\"user\", \"admin\"].includes(account)) throw new Error(\"Tài khoản fixture chưa được chọn.\");",
+                  "const email = pm.environment.get(account + \"Email\");",
+                  "const password = pm.environment.get(account + \"Password\");",
+                  "if (!email || !password) throw new Error(\"Thiếu thông tin đăng nhập fixture.\");",
+                  "pm.variables.set(\"fixtureBody\", JSON.stringify({ email, password }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = \"API1-TC-001\";",
+                  "const expected = \"200\";",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(tcId + \" • Content-Type\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.match(/^application\\/json(?:\\s*;|$)/i);",
+                  "});",
+                  "pm.test(tcId + \" • schema\", () => pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}));",
+                  "function containsPrivateField(value) {",
+                  "  if (!value || typeof value !== \"object\") return false;",
+                  "  return Object.entries(value).some(([key, item]) =>",
+                  "    /^(password|password_?hash|hashed_?password|reset_?token|otp|stack)$/i.test(key) || containsPrivateField(item)",
+                  "  );",
+                  "}",
+                  "pm.test(tcId + \" • không có trường nhạy cảm trong user\", () => {",
+                  "  pm.expect(containsPrivateField(pm.response.json().user)).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API2",
+      "item": [
+        {
+          "name": "API2-TC-001 · Áp mã",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/apply-coupon",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function setting(name) {",
+                  "  const value = pm.environment.get(name);",
+                  "  if (value === undefined || value === \"\") throw new Error(\"Thiếu biến \" + name);",
+                  "  return value;",
+                  "}",
+                  "async function send(method, route, data, token) {",
+                  "  const header = { \"X-Student-Id\": String(setting(\"studentId\")) };",
+                  "  if (token) header.Authorization = \"Bearer \" + token;",
+                  "  const config = { url: String(setting(\"baseUrl\")).replace(/\\/$/, \"\") + route, method, header };",
+                  "  if (data !== undefined) {",
+                  "    header[\"Content-Type\"] = \"application/json\";",
+                  "    config.body = { mode: \"raw\", raw: JSON.stringify(data) };",
+                  "  }",
+                  "  const result = await new Promise((resolve, reject) => {",
+                  "    pm.sendRequest(config, (error, response) => {",
+                  "      if (error) return reject(new Error(method + \" \" + route + \" không có response.\"));",
+                  "      resolve(response);",
+                  "    });",
+                  "  });",
+                  "  if (result.code < 200 || result.code >= 300) throw new Error(method + \" \" + route + \" trả HTTP \" + result.code);",
+                  "  return result.json();",
+                  "}",
+                  "async function login(account) {",
+                  "  const session = await send(\"POST\", \"/api/login\", {",
+                  "    email: setting(account + \"Email\"), password: setting(account + \"Password\"),",
+                  "  });",
+                  "  if (typeof session.token !== \"string\" || !session.token) throw new Error(\"Thiếu JWT của fixture.\");",
+                  "  return session;",
+                  "}",
+                  "",
+                  "(async () => {",
+                  "  try {",
+                  "    pm.collectionVariables.unset(\"token_user\");",
+                  "    const user = await login(\"user\");",
+                  "    const id = Number(user.user && user.user.id);",
+                  "    if (!Number.isInteger(id) || id < 1) throw new Error(\"Thiếu ID tài khoản thử.\");",
+                  "    const code = \"SAVE10\";",
+                  "    const total = 400000;",
+                  "    if (!code || !(total > 0)) throw new Error(\"Thiếu fixture coupon.\");",
+                  "    pm.collectionVariables.set(\"token_user\", user.token);",
+                  "    pm.variables.set(\"fixtureBody\", JSON.stringify({ code, total_amount: total, user_id: id }));",
+                  "  } catch (error) {",
+                  "    console.error(error.message);",
+                  "    if (pm.execution && pm.execution.skipRequest) pm.execution.skipRequest();",
+                  "    throw error;",
+                  "  }",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = \"API2-TC-001\";",
+                  "const expected = \"2xx\";",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(tcId + \" • Content-Type\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.match(/^application\\/json(?:\\s*;|$)/i);",
+                  "});",
+                  "pm.test(tcId + \" • schema\", () => pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"discount_amount\",\"final_amount\"],\"properties\":{\"discount_amount\":{\"type\":\"number\"},\"final_amount\":{\"type\":\"number\"}}}));",
+                  "pm.test(tcId + \" • kết quả tính\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.discount_amount).to.equal(40000);",
+                  "  pm.expect(body.final_amount).to.equal(360000);",
+                  "});",
+                  "pm.collectionVariables.unset(\"token_user\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API3",
+      "item": [
+        {
+          "name": "API3-TC-003 · Chuyển trạng thái",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/admin/orders/{{order_id}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function setting(name) {",
+                  "  const value = pm.environment.get(name);",
+                  "  if (value === undefined || value === \"\") throw new Error(\"Thiếu biến \" + name);",
+                  "  return value;",
+                  "}",
+                  "async function send(method, route, data, token) {",
+                  "  const header = { \"X-Student-Id\": String(setting(\"studentId\")) };",
+                  "  if (token) header.Authorization = \"Bearer \" + token;",
+                  "  const config = { url: String(setting(\"baseUrl\")).replace(/\\/$/, \"\") + route, method, header };",
+                  "  if (data !== undefined) {",
+                  "    header[\"Content-Type\"] = \"application/json\";",
+                  "    config.body = { mode: \"raw\", raw: JSON.stringify(data) };",
+                  "  }",
+                  "  const result = await new Promise((resolve, reject) => {",
+                  "    pm.sendRequest(config, (error, response) => {",
+                  "      if (error) return reject(new Error(method + \" \" + route + \" không có response.\"));",
+                  "      resolve(response);",
+                  "    });",
+                  "  });",
+                  "  if (result.code < 200 || result.code >= 300) throw new Error(method + \" \" + route + \" trả HTTP \" + result.code);",
+                  "  return result.json();",
+                  "}",
+                  "async function login(account) {",
+                  "  const session = await send(\"POST\", \"/api/login\", {",
+                  "    email: setting(account + \"Email\"), password: setting(account + \"Password\"),",
+                  "  });",
+                  "  if (typeof session.token !== \"string\" || !session.token) throw new Error(\"Thiếu JWT của fixture.\");",
+                  "  return session;",
+                  "}",
+                  "",
+                  "(async () => {",
+                  "  try {",
+                  "    for (const key of [\"order_id\", \"token_user\", \"token_admin\"]) pm.collectionVariables.unset(key);",
+                  "    const next = \"shipping\";",
+                  "    if (![\"shipping\", \"canceled\"].includes(next)) throw new Error(\"Đích fixture phải là shipping hoặc canceled.\");",
+                  "    const user = await login(\"user\");",
+                  "    const admin = await login(\"admin\");",
+                  "    const products = await send(\"GET\", \"/api/products\");",
+                  "    const product = Array.isArray(products) && products.find((row) => Number(row.id) > 0 && Number(row.price) > 0);",
+                  "    if (!product) throw new Error(\"Thiếu sản phẩm fixture.\");",
+                  "    await send(\"POST\", \"/api/cart\", { id: product.id, name: product.name, price: Number(product.price), quantity: 1 }, user.token);",
+                  "    const cart = await send(\"GET\", \"/api/cart\", undefined, user.token);",
+                  "    if (!Array.isArray(cart) || !cart.length) throw new Error(\"Giỏ fixture trống.\");",
+                  "    const total = cart.reduce((sum, row) => sum + Number(row.price) * Number(row.quantity), 0);",
+                  "    if (!(total > 0)) throw new Error(\"Tổng giỏ fixture không hợp lệ.\");",
+                  "    const order = await send(\"POST\", \"/api/checkout\", { total_amount: total, shipping_address: setting(\"fixtureShippingAddress\") }, user.token);",
+                  "    const id = String(order.orderId ?? order.order_id ?? \"\");",
+                  "    if (!/^\\d+$/.test(id) || Number(id) < 1) throw new Error(\"Thiếu ID đơn thử.\");",
+                  "    await send(\"PUT\", \"/api/admin/orders/\" + id + \"/status\", { status: \"confirmed\" }, admin.token);",
+                  "    const confirmed = await send(\"GET\", \"/api/orders/\" + id, undefined, user.token);",
+                  "    if (confirmed.status !== \"confirmed\") throw new Error(\"Đơn fixture chưa được xác nhận.\");",
+                  "    pm.collectionVariables.set(\"order_id\", id);",
+                  "    pm.collectionVariables.set(\"token_user\", user.token);",
+                  "    pm.collectionVariables.set(\"token_admin\", admin.token);",
+                  "    pm.variables.set(\"fixtureBody\", JSON.stringify({ status: next }));",
+                  "    pm.variables.set(\"nextStatus\", next);",
+                  "    console.log(\"Đã chuẩn bị đơn fixture ở trạng thái confirmed.\");",
+                  "  } catch (error) {",
+                  "    console.error(error.message);",
+                  "    if (pm.execution && pm.execution.skipRequest) pm.execution.skipRequest();",
+                  "    throw error;",
+                  "  }",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = \"API3-TC-003\";",
+                  "const expected = \"2xx\";",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const baseUrl = String(pm.environment.get(\"baseUrl\")).replace(/\\/$/, \"\");",
+                  "const route = \"/api/orders/\" + pm.collectionVariables.get(\"order_id\");",
+                  "pm.sendRequest({",
+                  "  url: baseUrl + route,",
+                  "  method: \"GET\",",
+                  "  header: {",
+                  "    \"X-Student-Id\": String(pm.environment.get(\"studentId\")),",
+                  "    Authorization: \"Bearer \" + pm.collectionVariables.get(\"token_user\"),",
+                  "  },",
+                  "}, (error, response) => {",
+                  "  pm.test(tcId + \" • đọc lại trạng thái\", () => {",
+                  "    pm.expect(error ? \"Không đọc được đơn thử\" : null).to.be.null;",
+                  "    pm.expect(response.code).to.equal(200);",
+                  "    pm.expect(response.json().status).to.equal(pm.variables.get(\"nextStatus\"));",
+                  "  });",
+                  "  for (const key of [\"order_id\", \"token_user\", \"token_admin\"]) pm.collectionVariables.unset(key);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API1-Data",
+      "item": [
+        {
+          "name": "API1-TC-001 · Đăng nhập",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const account = String(pm.iterationData.get(\"account\") || \"\");",
+                  "if (![\"user\", \"admin\"].includes(account)) throw new Error(\"Tài khoản fixture chưa được chọn.\");",
+                  "const email = pm.environment.get(account + \"Email\");",
+                  "const password = pm.environment.get(account + \"Password\");",
+                  "if (!email || !password) throw new Error(\"Thiếu thông tin đăng nhập fixture.\");",
+                  "pm.variables.set(\"fixtureBody\", JSON.stringify({ email, password }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = String(pm.iterationData.get(\"tcId\"));",
+                  "const expected = String(pm.iterationData.get(\"expectedStatus\"));",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(tcId + \" • Content-Type\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.match(/^application\\/json(?:\\s*;|$)/i);",
+                  "});",
+                  "pm.test(tcId + \" • schema\", () => pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}));",
+                  "function containsPrivateField(value) {",
+                  "  if (!value || typeof value !== \"object\") return false;",
+                  "  return Object.entries(value).some(([key, item]) =>",
+                  "    /^(password|password_?hash|hashed_?password|reset_?token|otp|stack)$/i.test(key) || containsPrivateField(item)",
+                  "  );",
+                  "}",
+                  "pm.test(tcId + \" • không có trường nhạy cảm trong user\", () => {",
+                  "  pm.expect(containsPrivateField(pm.response.json().user)).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API2-Data",
+      "item": [
+        {
+          "name": "API2-TC-001 · Áp mã",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/apply-coupon",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_user}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function setting(name) {",
+                  "  const value = pm.environment.get(name);",
+                  "  if (value === undefined || value === \"\") throw new Error(\"Thiếu biến \" + name);",
+                  "  return value;",
+                  "}",
+                  "async function send(method, route, data, token) {",
+                  "  const header = { \"X-Student-Id\": String(setting(\"studentId\")) };",
+                  "  if (token) header.Authorization = \"Bearer \" + token;",
+                  "  const config = { url: String(setting(\"baseUrl\")).replace(/\\/$/, \"\") + route, method, header };",
+                  "  if (data !== undefined) {",
+                  "    header[\"Content-Type\"] = \"application/json\";",
+                  "    config.body = { mode: \"raw\", raw: JSON.stringify(data) };",
+                  "  }",
+                  "  const result = await new Promise((resolve, reject) => {",
+                  "    pm.sendRequest(config, (error, response) => {",
+                  "      if (error) return reject(new Error(method + \" \" + route + \" không có response.\"));",
+                  "      resolve(response);",
+                  "    });",
+                  "  });",
+                  "  if (result.code < 200 || result.code >= 300) throw new Error(method + \" \" + route + \" trả HTTP \" + result.code);",
+                  "  return result.json();",
+                  "}",
+                  "async function login(account) {",
+                  "  const session = await send(\"POST\", \"/api/login\", {",
+                  "    email: setting(account + \"Email\"), password: setting(account + \"Password\"),",
+                  "  });",
+                  "  if (typeof session.token !== \"string\" || !session.token) throw new Error(\"Thiếu JWT của fixture.\");",
+                  "  return session;",
+                  "}",
+                  "",
+                  "(async () => {",
+                  "  try {",
+                  "    pm.collectionVariables.unset(\"token_user\");",
+                  "    const user = await login(\"user\");",
+                  "    const id = Number(user.user && user.user.id);",
+                  "    if (!Number.isInteger(id) || id < 1) throw new Error(\"Thiếu ID tài khoản thử.\");",
+                  "    const code = String(pm.iterationData.get(\"code\") || \"\");",
+                  "    const total = Number(pm.iterationData.get(\"total_amount\"));",
+                  "    if (!code || !(total > 0)) throw new Error(\"Thiếu fixture coupon.\");",
+                  "    pm.collectionVariables.set(\"token_user\", user.token);",
+                  "    pm.variables.set(\"fixtureBody\", JSON.stringify({ code, total_amount: total, user_id: id }));",
+                  "  } catch (error) {",
+                  "    console.error(error.message);",
+                  "    if (pm.execution && pm.execution.skipRequest) pm.execution.skipRequest();",
+                  "    throw error;",
+                  "  }",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = String(pm.iterationData.get(\"tcId\"));",
+                  "const expected = String(pm.iterationData.get(\"expectedStatus\"));",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(tcId + \" • Content-Type\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.match(/^application\\/json(?:\\s*;|$)/i);",
+                  "});",
+                  "pm.test(tcId + \" • schema\", () => pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"discount_amount\",\"final_amount\"],\"properties\":{\"discount_amount\":{\"type\":\"number\"},\"final_amount\":{\"type\":\"number\"}}}));",
+                  "pm.test(tcId + \" • kết quả tính\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.discount_amount).to.equal(Number(pm.iterationData.get(\"expectedDiscount\")));",
+                  "  pm.expect(body.final_amount).to.equal(Number(pm.iterationData.get(\"expectedFinal\")));",
+                  "});",
+                  "pm.collectionVariables.unset(\"token_user\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API3-Data",
+      "item": [
+        {
+          "name": "API3-TC-003 · Chuyển trạng thái",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/admin/orders/{{order_id}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_admin}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{fixtureBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function setting(name) {",
+                  "  const value = pm.environment.get(name);",
+                  "  if (value === undefined || value === \"\") throw new Error(\"Thiếu biến \" + name);",
+                  "  return value;",
+                  "}",
+                  "async function send(method, route, data, token) {",
+                  "  const header = { \"X-Student-Id\": String(setting(\"studentId\")) };",
+                  "  if (token) header.Authorization = \"Bearer \" + token;",
+                  "  const config = { url: String(setting(\"baseUrl\")).replace(/\\/$/, \"\") + route, method, header };",
+                  "  if (data !== undefined) {",
+                  "    header[\"Content-Type\"] = \"application/json\";",
+                  "    config.body = { mode: \"raw\", raw: JSON.stringify(data) };",
+                  "  }",
+                  "  const result = await new Promise((resolve, reject) => {",
+                  "    pm.sendRequest(config, (error, response) => {",
+                  "      if (error) return reject(new Error(method + \" \" + route + \" không có response.\"));",
+                  "      resolve(response);",
+                  "    });",
+                  "  });",
+                  "  if (result.code < 200 || result.code >= 300) throw new Error(method + \" \" + route + \" trả HTTP \" + result.code);",
+                  "  return result.json();",
+                  "}",
+                  "async function login(account) {",
+                  "  const session = await send(\"POST\", \"/api/login\", {",
+                  "    email: setting(account + \"Email\"), password: setting(account + \"Password\"),",
+                  "  });",
+                  "  if (typeof session.token !== \"string\" || !session.token) throw new Error(\"Thiếu JWT của fixture.\");",
+                  "  return session;",
+                  "}",
+                  "",
+                  "(async () => {",
+                  "  try {",
+                  "    for (const key of [\"order_id\", \"token_user\", \"token_admin\"]) pm.collectionVariables.unset(key);",
+                  "    const next = String(pm.iterationData.get(\"status\") || \"\");",
+                  "    if (![\"shipping\", \"canceled\"].includes(next)) throw new Error(\"Đích fixture phải là shipping hoặc canceled.\");",
+                  "    const user = await login(\"user\");",
+                  "    const admin = await login(\"admin\");",
+                  "    const products = await send(\"GET\", \"/api/products\");",
+                  "    const product = Array.isArray(products) && products.find((row) => Number(row.id) > 0 && Number(row.price) > 0);",
+                  "    if (!product) throw new Error(\"Thiếu sản phẩm fixture.\");",
+                  "    await send(\"POST\", \"/api/cart\", { id: product.id, name: product.name, price: Number(product.price), quantity: 1 }, user.token);",
+                  "    const cart = await send(\"GET\", \"/api/cart\", undefined, user.token);",
+                  "    if (!Array.isArray(cart) || !cart.length) throw new Error(\"Giỏ fixture trống.\");",
+                  "    const total = cart.reduce((sum, row) => sum + Number(row.price) * Number(row.quantity), 0);",
+                  "    if (!(total > 0)) throw new Error(\"Tổng giỏ fixture không hợp lệ.\");",
+                  "    const order = await send(\"POST\", \"/api/checkout\", { total_amount: total, shipping_address: setting(\"fixtureShippingAddress\") }, user.token);",
+                  "    const id = String(order.orderId ?? order.order_id ?? \"\");",
+                  "    if (!/^\\d+$/.test(id) || Number(id) < 1) throw new Error(\"Thiếu ID đơn thử.\");",
+                  "    await send(\"PUT\", \"/api/admin/orders/\" + id + \"/status\", { status: \"confirmed\" }, admin.token);",
+                  "    const confirmed = await send(\"GET\", \"/api/orders/\" + id, undefined, user.token);",
+                  "    if (confirmed.status !== \"confirmed\") throw new Error(\"Đơn fixture chưa được xác nhận.\");",
+                  "    pm.collectionVariables.set(\"order_id\", id);",
+                  "    pm.collectionVariables.set(\"token_user\", user.token);",
+                  "    pm.collectionVariables.set(\"token_admin\", admin.token);",
+                  "    pm.variables.set(\"fixtureBody\", JSON.stringify({ status: next }));",
+                  "    pm.variables.set(\"nextStatus\", next);",
+                  "    console.log(\"Đã chuẩn bị đơn fixture ở trạng thái confirmed.\");",
+                  "  } catch (error) {",
+                  "    console.error(error.message);",
+                  "    if (pm.execution && pm.execution.skipRequest) pm.execution.skipRequest();",
+                  "    throw error;",
+                  "  }",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = String(pm.iterationData.get(\"tcId\"));",
+                  "const expected = String(pm.iterationData.get(\"expectedStatus\"));",
+                  "pm.test(tcId + \" • HTTP\", () => {",
+                  "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "  else pm.response.to.have.status(Number(expected));",
+                  "});",
+                  "pm.test(tcId + \" • < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const baseUrl = String(pm.environment.get(\"baseUrl\")).replace(/\\/$/, \"\");",
+                  "const route = \"/api/orders/\" + pm.collectionVariables.get(\"order_id\");",
+                  "pm.sendRequest({",
+                  "  url: baseUrl + route,",
+                  "  method: \"GET\",",
+                  "  header: {",
+                  "    \"X-Student-Id\": String(pm.environment.get(\"studentId\")),",
+                  "    Authorization: \"Bearer \" + pm.collectionVariables.get(\"token_user\"),",
+                  "  },",
+                  "}, (error, response) => {",
+                  "  pm.test(tcId + \" • đọc lại trạng thái\", () => {",
+                  "    pm.expect(error ? \"Không đọc được đơn thử\" : null).to.be.null;",
+                  "    pm.expect(response.code).to.equal(200);",
+                  "    pm.expect(response.json().status).to.equal(pm.variables.get(\"nextStatus\"));",
+                  "  });",
+                  "  for (const key of [\"order_id\", \"token_user\", \"token_admin\"]) pm.collectionVariables.unset(key);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

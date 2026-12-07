@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="4" time="0.064">
+  <testsuite name="API1 / API1-TC-001 · Đăng nhập" id="a7af25b0-b99d-40a0-b25b-b01ccca7f35b" timestamp="2026-12-07T05:36:50.954Z" tests="5" failures="2" errors="0" time="0.027">
+    <testcase name="API1-TC-001 • HTTP" time="0.004" classname="Api1Api1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • &lt; 2000 ms" time="0.004" classname="Api1Api1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • Content-Type" time="0.004" classname="Api1Api1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • schema" time="0.004" classname="Api1Api1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • không có trường nhạy cảm trong user" time="0.004" classname="Api1Api1Tc001DangNhp">
+      <failure type="AssertionFailure" message="expected true to equal false">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: f6d16f5c-9fc8-4c96-af05-360f82050047.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1 / API1-TC-001 · Đăng nhập.]]>
+        <![CDATA[Test description: API1-TC-001 • không có trường nhạy cảm trong user.]]>
+        <![CDATA[Error message: expected true to equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to equal false
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API1-Data / API1-TC-001 · Đăng nhập" id="ba2c95c2-bc0d-41e0-98a4-c630660bcc74" timestamp="2026-12-07T05:36:50.954Z" tests="5" failures="2" errors="0" time="0.005">
+    <testcase name="API1-TC-001 • HTTP" time="0.004" classname="Api1DataApi1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • &lt; 2000 ms" time="0.004" classname="Api1DataApi1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • Content-Type" time="0.004" classname="Api1DataApi1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • schema" time="0.004" classname="Api1DataApi1Tc001DangNhp"/>
+    <testcase name="API1-TC-001 • không có trường nhạy cảm trong user" time="0.004" classname="Api1DataApi1Tc001DangNhp">
+      <failure type="AssertionFailure" message="expected true to equal false">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: f6d16f5c-9fc8-4c96-af05-360f82050047.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Data / API1-TC-001 · Đăng nhập.]]>
+        <![CDATA[Test description: API1-TC-001 • không có trường nhạy cảm trong user.]]>
+        <![CDATA[Error message: expected true to equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to equal false
+   at Object.eval sandbox-script.js:5:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

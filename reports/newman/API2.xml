@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="4" time="0.068">
+  <testsuite name="API2 / API2-TC-001 · Áp mã" id="d11848fa-85b8-489e-975c-6a8cdb34c8a0" timestamp="2026-12-07T05:37:17.009Z" tests="5" failures="4" errors="0" time="0.006">
+    <testcase name="API2-TC-001 • HTTP" time="0.003" classname="Api2Api2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • &lt; 2000 ms" time="0.003" classname="Api2Api2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • Content-Type" time="0.003" classname="Api2Api2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • schema" time="0.003" classname="Api2Api2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • kết quả tính" time="0.003" classname="Api2Api2Tc001ApMa">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 4 times.]]>
+        <![CDATA[Collection JSON ID: 8f9d43ab-6df2-47c5-bac0-6ea933bb37a2.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2 / API2-TC-001 · Áp mã.]]>
+        <![CDATA[Test description: API2-TC-001 • kết quả tính.]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Data / API2-TC-001 · Áp mã" id="af43b15b-c937-4919-bf54-c833aec079d0" timestamp="2026-12-07T05:37:17.009Z" tests="5" failures="8" errors="0" time="0.011">
+    <testcase name="API2-TC-001 • HTTP" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • &lt; 2000 ms" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • Content-Type" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • schema" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-001 • kết quả tính" time="0.019" classname="Api2DataApi2Tc001ApMa">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8f9d43ab-6df2-47c5-bac0-6ea933bb37a2.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Data / API2-TC-001 · Áp mã.]]>
+        <![CDATA[Test description: API2-TC-001 • kết quả tính.]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:5:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-018 • HTTP" time="0.019" classname="Api2DataApi2Tc001ApMa">
+      <failure type="AssertionFailure" message="expected 400 to be within 200..299">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8f9d43ab-6df2-47c5-bac0-6ea933bb37a2.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Data / API2-TC-001 · Áp mã.]]>
+        <![CDATA[Test description: API2-TC-018 • HTTP.]]>
+        <![CDATA[Error message: expected 400 to be within 200..299.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 400 to be within 200..299
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-018 • &lt; 2000 ms" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-018 • Content-Type" time="0.019" classname="Api2DataApi2Tc001ApMa"/>
+    <testcase name="API2-TC-018 • schema" time="0.019" classname="Api2DataApi2Tc001ApMa">
+      <failure type="AssertionFailure" message="expected data to satisfy schema but found following errors: &#xA;data should have required property 'discount_amount', data should have required property 'final_amount'">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8f9d43ab-6df2-47c5-bac0-6ea933bb37a2.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Data / API2-TC-001 · Áp mã.]]>
+        <![CDATA[Test description: API2-TC-018 • schema.]]>
+        <![CDATA[Error message: expected data to satisfy schema but found following errors: 
+data should have required property 'discount_amount', data should have required property 'final_amount'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected data to satisfy schema but found following errors: 
+data should have required property 'discount_amount', data should have required property 'final_amount'
+   at Object.eval sandbox-script.js:4:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-018 • kết quả tính" time="0.019" classname="Api2DataApi2Tc001ApMa">
+      <failure type="AssertionFailure" message="expected undefined to equal 50000">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8f9d43ab-6df2-47c5-bac0-6ea933bb37a2.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Data / API2-TC-001 · Áp mã.]]>
+        <![CDATA[Test description: API2-TC-018 • kết quả tính.]]>
+        <![CDATA[Error message: expected undefined to equal 50000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to equal 50000
+   at Object.eval sandbox-script.js:5:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

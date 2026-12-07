@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="4" time="0.003">
+  <testsuite name="API3 / API3-TC-003 · Chuyển trạng thái" id="8fea1be3-1812-42f4-8402-56d1f5dd0fd4" timestamp="2026-12-07T05:37:19.253Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="API3-TC-003 • HTTP" time="0.001" classname="Api3Api3Tc003ChuynTrngThai"/>
+    <testcase name="API3-TC-003 • &lt; 2000 ms" time="0.001" classname="Api3Api3Tc003ChuynTrngThai"/>
+    <testcase name="API3-TC-003 • đọc lại trạng thái" time="0.001" classname="Api3Api3Tc003ChuynTrngThai"/>
+  </testsuite>
+  <testsuite name="API3-Data / API3-TC-003 · Chuyển trạng thái" id="88692af0-b55a-4eaf-888c-76748a63b955" timestamp="2026-12-07T05:37:19.253Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-004 • HTTP" time="0.002" classname="Api3DataApi3Tc003ChuynTrngThai"/>
+    <testcase name="API3-TC-004 • &lt; 2000 ms" time="0.002" classname="Api3DataApi3Tc003ChuynTrngThai"/>
+    <testcase name="API3-TC-004 • đọc lại trạng thái" time="0.002" classname="Api3DataApi3Tc003ChuynTrngThai"/>
+  </testsuite>
+</testsuites>

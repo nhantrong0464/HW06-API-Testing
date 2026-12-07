@@ -1,0 +1,3 @@
+"tcId","code","total_amount","expectedStatus","expectedDiscount","expectedFinal","expectedMessage"
+"API2-TC-001","SAVE10","400000","2xx","40000","360000",""
+"API2-TC-018","BIGBUY","500000","2xx","50000","450000",""
