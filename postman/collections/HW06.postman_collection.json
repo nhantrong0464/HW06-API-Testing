@@ -331,7 +331,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const tcId = \"API3-TC-003\";",
-                  "const expected = \"201\"; // [CI demo] cố ý sai: SUT trả 200 – xem reports/cicd/cicd_report.md",
+                  "const expected = \"2xx\";",
                   "pm.test(tcId + \" • HTTP\", () => {",
                   "  if (expected === \"2xx\") pm.expect(pm.response.code).to.be.within(200, 299);",
                   "  else pm.response.to.have.status(Number(expected));",
