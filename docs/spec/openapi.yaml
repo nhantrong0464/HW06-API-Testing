@@ -1,0 +1,659 @@
+openapi: "3.0.3"
+info:
+  title: "EShop API – HW06"
+  version: "1.0.0"
+  description: "Bản nháp từ API specification và SRS. X-Student-Id áp dụng theo yêu cầu bài tập."
+servers: [{"url":"http://localhost:3000"}]
+paths:
+  "/api/register":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Đăng ký tài khoản"
+      description: "Căn cứ FR-01."
+      security: []
+      x-assumption: "Thiếu tên trường xác nhận mật khẩu trong hợp đồng API. FR-01 yêu cầu hai giá trị phải khớp."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["name","email","password"]
+              properties:
+                name:
+                  type: "string"
+                email:
+                  type: "string"
+                  format: "email"
+                password:
+                  type: "string"
+                  minLength: 8
+                  description: "FR-01 yêu cầu ít nhất 1 chữ hoa, 1 chữ thường, 1 chữ số và 1 ký tự thuộc @ $ ! % * ? &."
+      responses:
+        "200":
+          description: "Đăng ký thành công"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                required: ["message","id"]
+                properties:
+                  message:
+                    type: "string"
+                  id:
+                    type: "integer"
+                    x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+              example:
+                message: "User registered successfully"
+                id: 1
+        default:
+          description: "Các phản hồi ngoài mã đã được mô tả."
+          x-assumption: "Chưa có bảng mã lỗi hoặc schema lỗi."
+  "/api/login":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Đăng nhập"
+      description: "Căn cứ FR-02."
+      security: []
+      x-assumption: "FR-02 yêu cầu khóa 30 giây sau ba lần sai liên tiếp. Schema chi tiết của user và lỗi khóa chưa được mô tả."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["email","password"]
+              properties:
+                email:
+                  type: "string"
+                  description: "FR-02 yêu cầu validate định dạng ở UI."
+                password:
+                  type: "string"
+      responses:
+        "200":
+          description: "Đăng nhập thành công"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                required: ["token","user"]
+                properties:
+                  token:
+                    type: "string"
+                    description: "JWT"
+                  user:
+                    x-assumption: "API spec chỉ nêu có thông tin user; chưa định nghĩa kiểu hoặc thuộc tính."
+        default:
+          description: "Các phản hồi ngoài mã đã được mô tả."
+          x-assumption: "Chưa có bảng mã lỗi hoặc schema lỗi."
+  "/api/forgot-password":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Yêu cầu OTP"
+      description: "Căn cứ FR-03, SEC-07."
+      security: []
+      x-assumption: "Response dưới đây theo API spec dành cho demo. Thời hạn OTP cụ thể chưa được nêu."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["email"]
+              properties:
+                email:
+                  type: "string"
+                  description: "Email đã đăng ký theo FR-03."
+      responses:
+        "200":
+          description: "Tạo OTP trong môi trường demo"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                required: ["message","resetToken"]
+                properties:
+                  message:
+                    type: "string"
+                  resetToken:
+                    type: "string"
+                    pattern: "^[0-9]{6}$"
+              example:
+                message: "Mã đặt lại mật khẩu đã được tạo"
+                resetToken: "123456"
+        default:
+          description: "Các phản hồi ngoài mã đã được mô tả."
+          x-assumption: "Chưa có bảng mã lỗi hoặc schema lỗi."
+  "/api/reset-password":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Đặt lại mật khẩu"
+      description: "Căn cứ FR-01, FR-03, SEC-07."
+      security: []
+      x-assumption: "Chưa biết tên trường xác nhận mật khẩu. OTP ràng buộc theo email, có hạn và dùng một lần."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["email","resetToken","newPassword"]
+              properties:
+                email:
+                  type: "string"
+                resetToken:
+                  type: "string"
+                  pattern: "^[0-9]{6}$"
+                newPassword:
+                  type: "string"
+                  minLength: 8
+                  description: "FR-01 yêu cầu ít nhất 1 chữ hoa, 1 chữ thường, 1 chữ số và 1 ký tự thuộc @ $ ! % * ? &."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/users/me":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Xem hồ sơ của mình"
+      description: "Căn cứ FR-04."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "API spec chưa định nghĩa các trường response."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    put:
+      summary: "Cập nhật hồ sơ của mình"
+      description: "Căn cứ FR-04, SEC-06."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "Chưa nêu quy tắc thiếu một trường và mã lỗi. Chỉ cập nhật thông tin của chính mình; không cho tự đổi role."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                name:
+                  type: "string"
+                shipping_address:
+                  type: "string"
+                phone:
+                  type: "string"
+                  pattern: "^0[0-9]{9,10}$"
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/products":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Liệt kê và tìm sản phẩm"
+      description: "Căn cứ FR-05."
+      security: []
+      x-assumption: "Chưa công bố schema danh sách, phân trang hoặc xử lý query rỗng."
+      parameters: [{"name":"search","in":"query","required":false,"description":"Từ khóa tìm theo tên sản phẩm.","schema":{"type":"string"}}]
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    post:
+      summary: "Thêm sản phẩm"
+      description: "Căn cứ FR-12, FR-15."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa nêu trạng thái bắt buộc của description và imageUrl."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["name","price","category_id"]
+              properties:
+                name:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 255
+                price:
+                  type: "number"
+                  minimum: 0
+                  exclusiveMinimum: true
+                description:
+                  type: "string"
+                imageUrl:
+                  type: "string"
+                category_id:
+                  type: "integer"
+                  x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+                  description: "Danh mục có sẵn theo FR-15."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/products/{id}":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    get:
+      summary: "Xem chi tiết sản phẩm"
+      description: "Căn cứ FR-06."
+      security: []
+      x-assumption: "FR-06 nêu dữ liệu cần hiển thị; kiểu, tên trường và response API chưa được xác định."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    put:
+      summary: "Cập nhật sản phẩm"
+      description: "Căn cứ FR-12, FR-15."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa rõ cập nhật toàn phần hay một phần; các ràng buộc trường dựa trên FR-15."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["name","price","category_id"]
+              properties:
+                name:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 255
+                price:
+                  type: "number"
+                  minimum: 0
+                  exclusiveMinimum: true
+                description:
+                  type: "string"
+                imageUrl:
+                  type: "string"
+                category_id:
+                  type: "integer"
+                  x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+                  description: "Danh mục có sẵn theo FR-15."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    delete:
+      summary: "Xóa sản phẩm"
+      description: "Căn cứ FR-12, FR-15."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa nêu cách xử lý sản phẩm đã được tham chiếu."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/categories":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Liệt kê danh mục"
+      description: "Căn cứ FR-14."
+      security: []
+      x-assumption: "Giả định tuyến đọc công khai vì API spec không yêu cầu token và FR-12 mô tả bảo vệ thao tác thay đổi dữ liệu."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    post:
+      summary: "Thêm danh mục"
+      description: "Căn cứ FR-12, FR-14."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "JWT admin lấy từ FR-12. Chưa nêu độ dài tối đa hoặc cách xử lý tên trùng."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["name"]
+              properties:
+                name:
+                  type: "string"
+                  minLength: 1
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/categories/{id}":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    put:
+      summary: "Cập nhật danh mục"
+      description: "Căn cứ FR-12, FR-14."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "API spec có tuyến, không có body. FR-14 chưa mô tả cập nhật."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    delete:
+      summary: "Xóa danh mục"
+      description: "Căn cứ FR-12, FR-14."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa nêu cách xử lý danh mục đang được sản phẩm sử dụng."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/cart":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Xem giỏ hàng"
+      description: "Căn cứ FR-07."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "FR-07 nêu dữ liệu hiển thị; chưa có schema JSON hoặc hợp đồng giỏ rỗng."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+    post:
+      summary: "Thêm vào giỏ hàng"
+      description: "Căn cứ FR-06, FR-07."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "API spec nêu bốn trường qua ví dụ; chưa xác định tập trường bắt buộc hoặc cách xác minh giá client. FR-07 yêu cầu gộp dòng trùng."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                id:
+                  type: "integer"
+                  x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+                name:
+                  type: "string"
+                price:
+                  type: "number"
+                quantity:
+                  type: "integer"
+                  minimum: 1
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/checkout":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Thanh toán giỏ hàng"
+      description: "Căn cứ FR-08, FR-10."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "API spec có total_amount trong ví dụ. FR-08 yêu cầu backend tự tính và không chấp nhận tổng tiền client; chưa nêu bỏ qua trường hay báo lỗi."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                total_amount:
+                  type: "number"
+                  description: "Trường trong ví dụ API spec. FR-08 yêu cầu lấy tổng từ giỏ hàng."
+                shipping_address:
+                  type: "string"
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/orders/my-orders":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Xem lịch sử đơn của mình"
+      description: "Căn cứ FR-11."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "FR-11 nêu mã đơn, ngày, tổng và trạng thái cần hiển thị; chưa xác định schema JSON."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/orders/{id}":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    get:
+      summary: "Xem chi tiết đơn hàng"
+      description: "Căn cứ FR-11."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "Áp dụng phạm vi sở hữu theo FR-11. Mã lỗi và response ngoài phạm vi chưa được nêu."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/orders/{id}/cancel":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    put:
+      summary: "Hủy đơn hàng"
+      description: "Căn cứ FR-10, FR-11, FR-20."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "User chỉ có thể hủy khi pending hoặc confirmed. Chưa rõ admin có dùng cùng tuyến này hay không."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/apply-coupon":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Áp dụng mã giảm giá"
+      description: "Căn cứ FR-09."
+      security: [{"bearerAuth":[]}]
+      x-assumption: "Yêu cầu JWT theo FR-09/C4. API spec có user_id trong ví dụ, chưa nêu tính bắt buộc hoặc cách đối chiếu với JWT."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                code:
+                  type: "string"
+                total_amount:
+                  type: "number"
+                user_id:
+                  type: "integer"
+                  x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+      responses:
+        default:
+          description: "Mã trạng thái chưa được công bố."
+          x-assumption: "Chưa có mã thành công, mã lỗi hoặc schema lỗi. x-success-response mô tả dữ liệu kết quả đã được ghi trong tài liệu."
+      x-success-response:
+        description: "Kết quả tính giảm giá; mã trạng thái chưa được công bố."
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["discount_amount","final_amount"]
+              properties:
+                discount_amount:
+                  type: "number"
+                  description: "Ưu đãi tính theo FR-09."
+                final_amount:
+                  type: "number"
+                  description: "Tổng đơn trừ discount_amount."
+  "/api/coupons":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Liệt kê mã giảm giá"
+      description: "Căn cứ FR-12, FR-17."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Quyền admin được ghi trong API spec. Schema danh sách chưa được công bố."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/users":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Liệt kê người dùng"
+      description: "Căn cứ FR-12, FR-19."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "FR-19 yêu cầu không trả mật khẩu; schema danh sách chưa được công bố."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/users/{id}":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    delete:
+      summary: "Xóa người dùng"
+      description: "Căn cứ FR-12, FR-19."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "FR-19 cấm admin xóa chính tài khoản đang đăng nhập. Mã lỗi chưa nêu."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/orders":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    get:
+      summary: "Liệt kê toàn bộ đơn hàng"
+      description: "Căn cứ FR-12, FR-18."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa có schema JSON; yêu cầu hiển thị địa chỉ an toàn thuộc UI."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/orders/{id}/status":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    put:
+      summary: "Cập nhật trạng thái đơn"
+      description: "Căn cứ FR-10, FR-12, FR-18."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "FR-10 xác định các cạnh chuyển và hai trạng thái cuối. Câu về thao tác của admin khi shipping chưa xác định rõ cạnh sang canceled."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["status"]
+              properties:
+                status:
+                  type: "string"
+                  enum: ["pending","confirmed","shipping","delivered","canceled"]
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/import-products":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Nhập sản phẩm"
+      description: "Căn cứ FR-12, FR-16."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "API spec nhận JSON array trong products; FR-16 mô tả tệp CSV ở luồng admin. Chưa nêu giới hạn lô hay hợp đồng báo cáo. FR-16 yêu cầu rollback khi một dòng sai."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["products"]
+              properties:
+                products:
+                  type: "array"
+                  items:
+                    type: "object"
+                    required: ["name","price"]
+                    properties:
+                      name:
+                        type: "string"
+                        minLength: 1
+                      price:
+                        type: "number"
+                        minimum: 0
+                        exclusiveMinimum: true
+                      description:
+                        type: "string"
+                      imageUrl:
+                        type: "string"
+                      category_id:
+                        type: "integer"
+                        x-assumption: "Kiểu số nguyên dựa trên giá trị mẫu; miền ID chưa được công bố."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/coupons":
+    parameters: [{"$ref":"#/components/parameters/StudentId"}]
+    post:
+      summary: "Thêm mã giảm giá"
+      description: "Căn cứ FR-12, FR-17."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "FR-17 chưa chốt định dạng và múi giờ của expired_at, hoặc miền tối đa của discount_value."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["code","type","discount_value","min_order_amount","expired_at","max_uses_per_user"]
+              properties:
+                code:
+                  type: "string"
+                  description: "Duy nhất theo FR-17."
+                type:
+                  type: "string"
+                  enum: ["percent","fixed"]
+                discount_value:
+                  type: "number"
+                  minimum: 0
+                  exclusiveMinimum: true
+                min_order_amount:
+                  type: "number"
+                  minimum: 0
+                expired_at:
+                  type: "string"
+                  example: "2025-01-31"
+                max_uses_per_user:
+                  type: "integer"
+                  minimum: 1
+                  x-assumption: "Số lượt nguyên suy từ ý nghĩa bộ đếm và ví dụ; FR-17 nêu cận dưới 1."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+  "/api/admin/coupons/{id}":
+    parameters: [{"$ref":"#/components/parameters/StudentId"},{"$ref":"#/components/parameters/ResourceId"}]
+    delete:
+      summary: "Xóa mã giảm giá"
+      description: "Căn cứ FR-12, FR-17."
+      security: [{"bearerAuth":[]}]
+      x-required-role: "admin"
+      x-assumption: "Chưa nêu cách xử lý lịch sử áp dụng của mã đã được dùng."
+      responses:
+        default:
+          description: "Phản hồi chưa được mô tả trong tài liệu."
+          x-assumption: "API spec và SRS chưa định nghĩa mã trạng thái hoặc schema response."
+components:
+  securitySchemes:
+    bearerAuth:
+      type: "http"
+      scheme: "bearer"
+      bearerFormat: "JWT"
+  parameters:
+    StudentId:
+      name: "X-Student-Id"
+      in: "header"
+      required: true
+      schema:
+        type: "string"
+      description: "Mã sinh viên dùng cho mọi request trong HW06."
+    ResourceId:
+      name: "id"
+      in: "path"
+      required: true
+      schema:
+        type: "string"
+        x-assumption: "Biểu diễn chuỗi trên URL; API spec chưa chốt kiểu logic và miền của ID."
