@@ -1,54 +1,52 @@
-# API1 – Bước 2: Audit (human review)
+# API1 – Audit bộ test case AI
 
-## Tổng kết
 | VALID | INVALID | INCOMPLETE | Tổng |
 |---|---|---|---|
-|  |  |  |  |
+| 8 | 0 | 32 | 40 |
 
-## Chi tiết
-| TC_ID | Req | Title | Nhãn (VALID/INVALID/INCOMPLETE) | Lý do (trích FR/SEC) | Bản sửa |
+Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất để chuẩn hóa fixture và oracle. Kết quả thực thi xem trong [báo cáo Newman](04_execution.md). Những ca review mã nguồn được kiểm bằng nguồn hoặc kết quả phân tích tĩnh.
+
+| TC_ID | Yêu cầu | Ca kiểm thử | Nhãn | Căn cứ | Bản sửa |
 |---|---|---|---|---|---|
-| API1-TC-001 | FR-02 | Đăng nhập bằng thông tin hợp lệ | | | |
-| API1-TC-002 | FR-02 | Email chưa đăng ký | | | |
-| API1-TC-003 | FR-02 | Thiếu email | | | |
-| API1-TC-004 | FR-02 | Email null | | | |
-| API1-TC-005 | FR-02 | Email rỗng | | | |
-| API1-TC-006 | FR-02 | Email kiểu số | | | |
-| API1-TC-007 | FR-02 | Email kiểu boolean | | | |
-| API1-TC-008 | FR-02 | Email kiểu mảng | | | |
-| API1-TC-009 | FR-02 | Email kiểu đối tượng | | | |
-| API1-TC-010 | FR-02 | Email thiếu phần miền | | | |
-| API1-TC-011 | FR-02 | Email có khoảng trắng biên | | | |
-| API1-TC-012 | FR-02 | Thay case phần local của email | | | |
-| API1-TC-013 | FR-02 | Email tiếng Việt | | | |
-| API1-TC-014 | FR-02 | Email dài 4096 ký tự ở phần local | | | |
-| API1-TC-015 | FR-02 | Mật khẩu sai | | | |
-| API1-TC-016 | FR-02 | Thiếu mật khẩu | | | |
-| API1-TC-017 | FR-02 | Mật khẩu null | | | |
-| API1-TC-018 | FR-02 | Mật khẩu rỗng | | | |
-| API1-TC-019 | FR-02 | Mật khẩu kiểu số | | | |
-| API1-TC-020 | FR-02 | Mật khẩu kiểu boolean | | | |
-| API1-TC-021 | FR-02 | Mật khẩu kiểu mảng | | | |
-| API1-TC-022 | FR-02 | Mật khẩu kiểu đối tượng | | | |
-| API1-TC-023 | FR-02 | Mật khẩu tiếng Việt khớp fixture | | | |
-| API1-TC-024 | FR-02 | Mật khẩu có khoảng trắng biên | | | |
-| API1-TC-025 | FR-02 | Mật khẩu rất dài | | | |
-| API1-TC-026 | FR-02 | Body JSON thiếu Content-Type | | | |
-| API1-TC-027 | FR-02 | Body JSON với media type text/plain | | | |
-| API1-TC-028 | FR-02 | Media type có charset UTF-8 | | | |
-| API1-TC-029 | FR-02 | Tuyến đăng nhập không cần Authorization | | | |
-| API1-TC-030 | FR-02 | Đăng nhập có sẵn token hợp lệ | | | |
-| API1-TC-031 | FR-02 | Body có trường ghi chú | | | |
-| API1-TC-032 | FR-02 | Query có tham số ghi chú | | | |
-| API1-TC-033 | FR-02 | Vẫn mở sau hai lần sai | | | |
-| API1-TC-034 | FR-02 | Còn khóa ở khoảng giây 29 | | | |
-| API1-TC-035 | FR-02 | Mở lại sau mốc 30 giây | | | |
-| API1-TC-036 | FR-02 | Lượt đúng ngắt chuỗi sai | | | |
-| API1-TC-037 | SEC-01 | Response không chứa dữ liệu mật khẩu | | | |
-| API1-TC-038 | SEC-05 | Truy vấn đăng nhập dùng tham số bind | | | |
-| API1-TC-039 | FR-02 | Content-Type phản hồi thành công | | | |
-| API1-TC-040 | FR-02 | Kiểu của token | | | |
+| API1-TC-001 | FR-02 | Đăng nhập bằng thông tin hợp lệ | VALID | FR-02 và spec xác định request đăng nhập và phản hồi thành công. | — |
+| API1-TC-002 | FR-02 | Email chưa đăng ký | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-003 | FR-02 | Thiếu email | INCOMPLETE | FR-02 định nghĩa từ chối. P-14 đã làm rõ kết quả của đúng lớp dữ liệu này. | Với tài khoản chưa khóa, kỳ vọng 401 JSON, error = Invalid email or password và không có token. Ghi 401 là baseline SUT. |
+| API1-TC-004 | FR-02 | Email null | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-005 | FR-02 | Email rỗng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-006 | FR-02 | Email kiểu số | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-007 | FR-02 | Email kiểu boolean | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-008 | FR-02 | Email kiểu mảng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-009 | FR-02 | Email kiểu đối tượng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-010 | FR-02 | Email thiếu phần miền | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-011 | FR-02 | Email có khoảng trắng biên | INCOMPLETE | FR-02 không định nghĩa chuẩn hóa danh tính hay mật khẩu. | Dùng hai request đối chứng trên fixture mở: giá trị gốc và giá trị đã biến đổi. Ghi status, có/không JWT và khác biệt. Phân loại characterization. |
+| API1-TC-012 | FR-02 | Thay case phần local của email | INCOMPLETE | FR-02 không định nghĩa chuẩn hóa danh tính hay mật khẩu. | Dùng hai request đối chứng trên fixture mở: giá trị gốc và giá trị đã biến đổi. Ghi status, có/không JWT và khác biệt. Phân loại characterization. |
+| API1-TC-013 | FR-02 | Email tiếng Việt | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-014 | FR-02 | Email dài 4096 ký tự ở phần local | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-015 | FR-02 | Mật khẩu sai | INCOMPLETE | FR-02 định nghĩa từ chối. P-14 đã làm rõ kết quả của đúng lớp dữ liệu này. | Với tài khoản chưa khóa, kỳ vọng 401 JSON, error = Invalid email or password và không có token. Ghi 401 là baseline SUT. |
+| API1-TC-016 | FR-02 | Thiếu mật khẩu | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-017 | FR-02 | Mật khẩu null | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-018 | FR-02 | Mật khẩu rỗng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-019 | FR-02 | Mật khẩu kiểu số | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-020 | FR-02 | Mật khẩu kiểu boolean | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-021 | FR-02 | Mật khẩu kiểu mảng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-022 | FR-02 | Mật khẩu kiểu đối tượng | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-023 | FR-02 | Mật khẩu tiếng Việt khớp fixture | INCOMPLETE | FR-02 hỗ trợ kiểm thông tin khớp nhưng chưa có fixture xác nhận mật khẩu Unicode. | Tạo và xác nhận tài khoản thử với mật khẩu Unicode qua cơ chế fixture. Chỉ kiểm 200 và JWT sau khi fixture được thiết lập. |
+| API1-TC-024 | FR-02 | Mật khẩu có khoảng trắng biên | INCOMPLETE | FR-02 không định nghĩa chuẩn hóa danh tính hay mật khẩu. | Dùng hai request đối chứng trên fixture mở: giá trị gốc và giá trị đã biến đổi. Ghi status, có/không JWT và khác biệt. Phân loại characterization. |
+| API1-TC-025 | FR-02 | Mật khẩu rất dài | INCOMPLETE | FR-02 yêu cầu thông tin khớp tài khoản. Tài liệu chưa định nghĩa status HTTP cho lớp đầu vào này. | Dùng tài khoản mới hoặc reset bộ đếm. Xác nhận giá trị thử không khớp fixture, kiểm không cấp JWT và ghi nhận status thực tế. |
+| API1-TC-026 | FR-02 | Body JSON thiếu Content-Type | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-027 | FR-02 | Body JSON với media type text/plain | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-028 | FR-02 | Media type có charset UTF-8 | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-029 | FR-02 | Tuyến đăng nhập không cần Authorization | VALID | FR-02 và spec xác định request đăng nhập và phản hồi thành công. | — |
+| API1-TC-030 | FR-02 | Đăng nhập có sẵn token hợp lệ | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-031 | FR-02 | Body có trường ghi chú | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-032 | FR-02 | Query có tham số ghi chú | INCOMPLETE | FR-02/API spec chưa nêu chính sách cho biến thể này. | Dùng request JSON hợp lệ làm đối chứng, thay duy nhất đầu vào nêu ở tiêu đề. Ghi status, media type, có/không JWT. Đánh giá theo chính sách được duyệt. |
+| API1-TC-033 | FR-02 | Vẫn mở sau hai lần sai | VALID | FR-02 quy định khóa sau ba lần sai liên tiếp trong 30 giây. Ca này kiểm phía được phép đăng nhập. | — |
+| API1-TC-034 | FR-02 | Còn khóa ở khoảng giây 29 | INCOMPLETE | FR-02 quy định 30 giây, đồng hồ và mốc đo hiện còn mô tả chung. | Dùng fixture độc lập, đo từ khi lượt sai thứ ba hoàn tất phía server, chạy ở t=29 s qua đồng hồ kiểm soát. Kỳ vọng không JWT. Ghi mã HTTP quan sát. |
+| API1-TC-035 | FR-02 | Mở lại sau mốc 30 giây | VALID | FR-02 quy định khóa sau ba lần sai liên tiếp trong 30 giây. Ca này kiểm phía được phép đăng nhập. | — |
+| API1-TC-036 | FR-02 | Lượt đúng ngắt chuỗi sai | INCOMPLETE | FR-02 nói rõ sai liên tiếp nhưng chuỗi request chưa đếm đủ. | Trên tài khoản mở, chạy Sai–Sai–Đúng–Sai–Sai–Đúng. Cả hai lượt đúng phải cấp JWT. |
+| API1-TC-037 | SEC-01 | Response không chứa dữ liệu mật khẩu | VALID | Kiểm không lộ mật khẩu trong kết quả đăng nhập là kiểm tra bảo mật response. SEC-01 nói về lưu trữ, kiểm tra plaintext cần bằng chứng độc lập. | — |
+| API1-TC-038 | SEC-05 | Truy vấn đăng nhập dùng tham số bind | VALID | SEC-05 quy định truy vấn tham số hóa. Review mã nguồn phù hợp với yêu cầu này. | — |
+| API1-TC-039 | FR-02 | Content-Type phản hồi thành công | VALID | API spec ghi nhận phản hồi 200 có token JWT và user. Kiểm JSON và kiểu token phù hợp. | — |
+| API1-TC-040 | FR-02 | Kiểu của token | VALID | API spec ghi nhận phản hồi 200 có token JWT và user. Kiểm JSON và kiểu token phù hợp. | — |
 
-## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
-| Nhận xét AI | Quyết định | Lý do |
-|---|---|---|
+Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).

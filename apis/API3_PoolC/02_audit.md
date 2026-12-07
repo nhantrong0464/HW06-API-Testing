@@ -1,56 +1,54 @@
-# API3 – Bước 2: Audit (human review)
+# API3 – Audit bộ test case AI
 
-## Tổng kết
 | VALID | INVALID | INCOMPLETE | Tổng |
 |---|---|---|---|
-|  |  |  |  |
+| 10 | 1 | 31 | 42 |
 
-## Chi tiết
-| TC_ID | Req | Title | Nhãn (VALID/INVALID/INCOMPLETE) | Lý do (trích FR/SEC) | Bản sửa |
+Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất để chuẩn hóa fixture và oracle. Kết quả thực thi xem trong [báo cáo Newman](04_execution.md). Những ca review mã nguồn được kiểm bằng nguồn hoặc kết quả phân tích tĩnh.
+
+| TC_ID | Yêu cầu | Ca kiểm thử | Nhãn | Căn cứ | Bản sửa |
 |---|---|---|---|---|---|
-| API3-TC-001 | FR-10 / FR-18 | Chuyển pending → confirmed | | | |
-| API3-TC-002 | FR-10 / FR-18 | Chuyển pending → canceled | | | |
-| API3-TC-003 | FR-10 / FR-18 | Chuyển confirmed → shipping | | | |
-| API3-TC-004 | FR-10 / FR-18 | Chuyển confirmed → canceled | | | |
-| API3-TC-005 | FR-10 / FR-18 | Chuyển shipping → delivered | | | |
-| API3-TC-006 | FR-10 / FR-18 | Kiểm quy tắc pending → shipping | | | |
-| API3-TC-007 | FR-10 / FR-18 | Kiểm quy tắc pending → delivered | | | |
-| API3-TC-008 | FR-10 / FR-18 | Kiểm quy tắc confirmed → pending | | | |
-| API3-TC-009 | FR-10 / FR-18 | Kiểm quy tắc confirmed → delivered | | | |
-| API3-TC-010 | FR-10 / FR-18 | Kiểm quy tắc shipping → pending | | | |
-| API3-TC-011 | FR-10 / FR-18 | Kiểm quy tắc shipping → confirmed | | | |
-| API3-TC-012 | FR-10 / FR-18 | Kiểm quy tắc delivered → pending | | | |
-| API3-TC-013 | FR-10 / FR-18 | Kiểm quy tắc delivered → confirmed | | | |
-| API3-TC-014 | FR-10 / FR-18 | Kiểm quy tắc delivered → shipping | | | |
-| API3-TC-015 | FR-10 / FR-18 | Kiểm quy tắc delivered → canceled | | | |
-| API3-TC-016 | FR-10 / FR-18 | Kiểm quy tắc canceled → pending | | | |
-| API3-TC-017 | FR-10 / FR-18 | Kiểm quy tắc canceled → confirmed | | | |
-| API3-TC-018 | FR-10 / FR-18 | Kiểm quy tắc canceled → shipping | | | |
-| API3-TC-019 | FR-10 / FR-18 | Kiểm quy tắc canceled → delivered | | | |
-| API3-TC-020 | FR-10 / FR-18 | Làm rõ cạnh admin shipping → canceled | | | |
-| API3-TC-021 | FR-10 / FR-18 | Yêu cầu giữ nguyên pending | | | |
-| API3-TC-022 | FR-10 / FR-18 | Yêu cầu giữ nguyên confirmed | | | |
-| API3-TC-023 | FR-10 / FR-18 | Yêu cầu giữ nguyên shipping | | | |
-| API3-TC-024 | FR-10 / FR-18 | Yêu cầu giữ nguyên delivered | | | |
-| API3-TC-025 | FR-10 / FR-18 | Yêu cầu giữ nguyên canceled | | | |
-| API3-TC-026 | FR-10 / FR-18 | Chuỗi pending → confirmed → shipping | | | |
-| API3-TC-027 | FR-10 / FR-18 | Chuỗi pending → confirmed → canceled | | | |
-| API3-TC-028 | FR-10 / FR-18 | Chuỗi confirmed → shipping → delivered | | | |
-| API3-TC-029 | FR-10 / FR-18 | Thiếu trường status | | | |
-| API3-TC-030 | FR-10 / FR-18 | Status null | | | |
-| API3-TC-031 | FR-10 / FR-18 | Status rỗng | | | |
-| API3-TC-032 | FR-10 / FR-18 | Status sai kiểu | | | |
-| API3-TC-033 | FR-10 / FR-18 | Status sai chữ hoa thường | | | |
-| API3-TC-034 | FR-10 / FR-18 | Status có khoảng trắng | | | |
-| API3-TC-035 | FR-10 / FR-18 | Status Unicode | | | |
-| API3-TC-036 | FR-10 / FR-18 | Status quá dài để thăm dò | | | |
-| API3-TC-037 | FR-10 / FR-18 | ID chưa cấp | | | |
-| API3-TC-038 | FR-10 / FR-18 | ID bằng 0 | | | |
-| API3-TC-039 | FR-10 / FR-18 | ID dạng chữ | | | |
-| API3-TC-040 | SEC-02/03 | Guard yêu cầu JWT hợp lệ và role admin | | | |
-| API3-TC-041 | SEC-05 | Truy vấn cập nhật dùng tham số bind | | | |
-| API3-TC-042 | FR-10 / FR-18 | Trạng thái đọc lại sau cạnh hợp lệ | | | |
+| API3-TC-001 | FR-10 / FR-18 | Chuyển pending → confirmed | VALID | Cạnh nằm trong FR-10, vai trò admin theo FR-18 và có bước đọc lại. | — |
+| API3-TC-002 | FR-10 / FR-18 | Chuyển pending → canceled | VALID | Cạnh nằm trong FR-10, vai trò admin theo FR-18 và có bước đọc lại. | — |
+| API3-TC-003 | FR-10 / FR-18 | Chuyển confirmed → shipping | VALID | Cạnh nằm trong FR-10, vai trò admin theo FR-18 và có bước đọc lại. | — |
+| API3-TC-004 | FR-10 / FR-18 | Chuyển confirmed → canceled | VALID | Cạnh nằm trong FR-10, vai trò admin theo FR-18 và có bước đọc lại. | — |
+| API3-TC-005 | FR-10 / FR-18 | Chuyển shipping → delivered | VALID | Cạnh nằm trong FR-10, vai trò admin theo FR-18 và có bước đọc lại. | — |
+| API3-TC-006 | FR-10 / FR-18 | Kiểm quy tắc pending → shipping | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-007 | FR-10 / FR-18 | Kiểm quy tắc pending → delivered | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-008 | FR-10 / FR-18 | Kiểm quy tắc confirmed → pending | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-009 | FR-10 / FR-18 | Kiểm quy tắc confirmed → delivered | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-010 | FR-10 / FR-18 | Kiểm quy tắc shipping → pending | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-011 | FR-10 / FR-18 | Kiểm quy tắc shipping → confirmed | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-012 | FR-10 / FR-18 | Kiểm quy tắc delivered → pending | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-013 | FR-10 / FR-18 | Kiểm quy tắc delivered → confirmed | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-014 | FR-10 / FR-18 | Kiểm quy tắc delivered → shipping | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-015 | FR-10 / FR-18 | Kiểm quy tắc delivered → canceled | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-016 | FR-10 / FR-18 | Kiểm quy tắc canceled → pending | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-017 | FR-10 / FR-18 | Kiểm quy tắc canceled → confirmed | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-018 | FR-10 / FR-18 | Kiểm quy tắc canceled → shipping | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-019 | FR-10 / FR-18 | Kiểm quy tắc canceled → delivered | INCOMPLETE | FR-10 yêu cầu lỗi và giữ trạng thái. Chỉ review guard chưa kiểm được hành vi qua HTTP. | Dựng đơn độc lập ở trạng thái nguồn. Gửi PUT bằng admin tới đích trong tiêu đề. Kỳ vọng bị từ chối và đọc lại thấy trạng thái nguồn. Ghi status thực đo. |
+| API3-TC-020 | FR-10 / FR-18 | Làm rõ cạnh admin shipping → canceled | INCOMPLETE | FR-10 nêu user không được hủy khi shipping nhưng sơ đồ thiếu cạnh admin tương ứng. | Giữ ca ở trạng thái chờ thống nhất cạnh admin shipping → canceled. Chốt hợp đồng FR-10/FR-18 trước khi đặt oracle. |
+| API3-TC-021 | FR-10 / FR-18 | Yêu cầu giữ nguyên pending | INCOMPLETE | FR-10 chưa nêu chính sách yêu cầu giữ nguyên trạng thái. | Dùng fixture đúng trạng thái nguồn, xác nhận đọc lại vẫn như cũ. Ghi status và sự kiện phát sinh. Chờ hợp đồng để chốt no-op hoặc lỗi. |
+| API3-TC-022 | FR-10 / FR-18 | Yêu cầu giữ nguyên confirmed | INCOMPLETE | FR-10 chưa nêu chính sách yêu cầu giữ nguyên trạng thái. | Dùng fixture đúng trạng thái nguồn, xác nhận đọc lại vẫn như cũ. Ghi status và sự kiện phát sinh. Chờ hợp đồng để chốt no-op hoặc lỗi. |
+| API3-TC-023 | FR-10 / FR-18 | Yêu cầu giữ nguyên shipping | INCOMPLETE | FR-10 chưa nêu chính sách yêu cầu giữ nguyên trạng thái. | Dùng fixture đúng trạng thái nguồn, xác nhận đọc lại vẫn như cũ. Ghi status và sự kiện phát sinh. Chờ hợp đồng để chốt no-op hoặc lỗi. |
+| API3-TC-024 | FR-10 / FR-18 | Yêu cầu giữ nguyên delivered | INCOMPLETE | FR-10 chưa nêu chính sách yêu cầu giữ nguyên trạng thái. | Dùng fixture đúng trạng thái nguồn, xác nhận đọc lại vẫn như cũ. Ghi status và sự kiện phát sinh. Chờ hợp đồng để chốt no-op hoặc lỗi. |
+| API3-TC-025 | FR-10 / FR-18 | Yêu cầu giữ nguyên canceled | INCOMPLETE | FR-10 chưa nêu chính sách yêu cầu giữ nguyên trạng thái. | Dùng fixture đúng trạng thái nguồn, xác nhận đọc lại vẫn như cũ. Ghi status và sự kiện phát sinh. Chờ hợp đồng để chốt no-op hoặc lỗi. |
+| API3-TC-026 | FR-10 / FR-18 | Chuỗi pending → confirmed → shipping | VALID | Chuỗi gồm các cạnh FR-10 hợp lệ và kiểm trạng thái sau từng bước. | — |
+| API3-TC-027 | FR-10 / FR-18 | Chuỗi pending → confirmed → canceled | VALID | Chuỗi gồm các cạnh FR-10 hợp lệ và kiểm trạng thái sau từng bước. | — |
+| API3-TC-028 | FR-10 / FR-18 | Chuỗi confirmed → shipping → delivered | VALID | Chuỗi gồm các cạnh FR-10 hợp lệ và kiểm trạng thái sau từng bước. | — |
+| API3-TC-029 | FR-10 / FR-18 | Thiếu trường status | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-030 | FR-10 / FR-18 | Status null | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-031 | FR-10 / FR-18 | Status rỗng | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-032 | FR-10 / FR-18 | Status sai kiểu | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-033 | FR-10 / FR-18 | Status sai chữ hoa thường | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-034 | FR-10 / FR-18 | Status có khoảng trắng | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-035 | FR-10 / FR-18 | Status Unicode | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-036 | FR-10 / FR-18 | Status quá dài để thăm dò | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
+| API3-TC-037 | FR-10 / FR-18 | ID chưa cấp | INCOMPLETE | FR-18 cập nhật đơn theo ID. P-14 đã có mẫu ID chưa cấp. | Xác minh ID chưa cấp và dùng admin với đích hợp lệ. Kỳ vọng 404 JSON có error theo baseline mẫu; đơn đối chứng giữ nguyên. |
+| API3-TC-038 | FR-10 / FR-18 | ID bằng 0 | INCOMPLETE | FR-18 không nêu quy tắc phản hồi cụ thể cho lớp ID này. | Xác minh ID không trỏ tới đơn hợp lệ. Gửi với admin và status hợp lệ. Kỳ vọng không cập nhật đơn, đọc lại đơn đối chứng và ghi HTTP thực đo. |
+| API3-TC-039 | FR-10 / FR-18 | ID dạng chữ | INCOMPLETE | FR-18 không nêu quy tắc phản hồi cụ thể cho lớp ID này. | Xác minh ID không trỏ tới đơn hợp lệ. Gửi với admin và status hợp lệ. Kỳ vọng không cập nhật đơn, đọc lại đơn đối chứng và ghi HTTP thực đo. |
+| API3-TC-040 | SEC-02/03 | Guard yêu cầu JWT hợp lệ và role admin | VALID | SEC-02/03 yêu cầu đồng thời JWT hợp lệ và role admin. Phù hợp với review guard. | — |
+| API3-TC-041 | SEC-05 | Truy vấn cập nhật dùng tham số bind | VALID | SEC-05 yêu cầu tham số hóa truy vấn. Review các lệnh đọc/cập nhật kiểm trực tiếp yêu cầu. | — |
+| API3-TC-042 | FR-10 / FR-18 | Trạng thái đọc lại sau cạnh hợp lệ | INVALID | Cùng fixture, request và oracle đọc lại như API3-TC-001. Đếm riêng sẽ tăng độ phủ giả. | Gộp bước đọc lại vào TC-001. Dùng ID 042 để kiểm hợp đồng quan sát của response: 200 JSON và message chuỗi trong mẫu P-14, rồi đọc lại confirmed. |
 
-## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
-| Nhận xét AI | Quyết định | Lý do |
-|---|---|---|
+Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
