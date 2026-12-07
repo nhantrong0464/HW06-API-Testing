@@ -1,0 +1,70 @@
+newman
+
+HW06 EShop API Tests
+
+❏ API1
+↳ API1-TC-001 · Đăng nhập
+  ┌
+  │ '[X-Student-Id] header đã được gắn'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 32ms]
+  ✓  API1-TC-001 • HTTP
+  ✓  API1-TC-001 • < 2000 ms
+  ✓  API1-TC-001 • Content-Type
+  ✓  API1-TC-001 • schema
+  -  [skipped] API1-TC-001 • không có trường nhạy cảm trong user [known bug #4]
+
+❏ API2
+↳ API2-TC-001 · Áp mã
+  ┌
+  │ '[X-Student-Id] header đã được gắn'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 9ms]
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 4ms]
+  ✓  API2-TC-001 • HTTP
+  ✓  API2-TC-001 • < 2000 ms
+  ✓  API2-TC-001 • Content-Type
+  ✓  API2-TC-001 • schema
+  -  [skipped] API2-TC-001 • kết quả tính [known bug #1]
+
+❏ API3
+↳ API3-TC-003 · Chuyển trạng thái
+  ┌
+  │ '[X-Student-Id] header đã được gắn'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3000/api/cart [200 OK, 334B, 4ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 15ms]
+  PUT http://localhost:3000/api/admin/orders/1/status [200 OK, 301B, 6ms]
+  GET http://localhost:3000/api/orders/1 [200 OK, 423B, 2ms]
+  ┌
+  │ 'Đã chuẩn bị đơn fixture ở trạng thái confirmed.'
+  └
+  PUT http://localhost:3000/api/admin/orders/1/status [200 OK, 301B, 6ms]
+  ✓  API3-TC-003 • HTTP
+  ✓  API3-TC-003 • < 2000 ms
+  GET http://localhost:3000/api/orders/1 [200 OK, 422B, 2ms]
+  ✓  API3-TC-003 • đọc lại trạng thái
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              13 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               3 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              13 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 273ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.08kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 7ms [min: 2ms, max: 32ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘
