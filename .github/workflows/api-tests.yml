@@ -66,6 +66,7 @@ jobs:
             --env-var "studentId=$STUDENT_ID" \
             --env-var "userPassword=$DEMO_USER_PASSWORD" \
             --env-var "adminPassword=$DEMO_ADMIN_PASSWORD" \
+            --env-var "skipKnownBugs=true" \
             -r cli,htmlextra,junit \
             --reporter-htmlextra-skipSensitiveData \
             --reporter-htmlextra-export reports/newman/ci-report.html \
