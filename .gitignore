@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.env
+postman/environments/*secret*
+
+# Tài liệu đề bài của giảng viên – không đưa lên repo công khai
+2026.HW06.API Testing_En.pdf

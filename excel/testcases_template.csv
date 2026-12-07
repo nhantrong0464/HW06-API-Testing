@@ -1,0 +1,1 @@
+TC_ID,API,Source,Technique,Requirement,Title,Preconditions,Method,Endpoint,Headers,Request,Expected status,Expected body/schema,Audit label,Audit reason,Corrected version,Actual result,Status,Bug ID
