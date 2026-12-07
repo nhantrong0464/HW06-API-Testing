@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "HW06 – Coupon mock and monitor",
+    "description": "Demo on Postman mock data. The response is a contract example and does not represent a call to the EShop SUT.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "mockBaseUrl",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "SAVE10 · mock contract",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE10\",\n  \"total_amount\": 400000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{mockBaseUrl}}/api/apply-coupon"
+      },
+      "response": [
+        {
+          "name": "SAVE10 · 400000 produces 40000 discount",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE10\",\n  \"total_amount\": 400000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "https://example.invalid/api/apply-coupon"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"discount_amount\": 40000,\n  \"final_amount\": 360000\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Mock returns HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Mock matches SAVE10 contract', () => {",
+              "  pm.expect(pm.response.json()).to.deep.equal({ discount_amount: 40000, final_amount: 360000 });",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
