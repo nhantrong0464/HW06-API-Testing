@@ -1,44 +1,44 @@
-# HW06 – API Testing (EShop SUT)
+# HW06 · API Testing với EShop SUT
 
-- Sinh viên: {Họ tên} – {StudentID}
-- GitHub repo (public): {link}
-- SUT: https://github.com/ttbhanh/eshop-sut (backend `http://localhost:3000`)
-- Video demo Agent Skill (tùy chọn): {YouTube link}
+- **Sinh viên:** Nguyễn Ngọc Nhân Trọng · 23120382
+- **Repo công khai:** [nhantrong0464/HW06-API-Testing](https://github.com/nhantrong0464/HW06-API-Testing)
+- **SUT:** EShop `85af3ba`, backend `http://localhost:3000`. [Mã nguồn SUT](https://github.com/ttbhanh/eshop-sut)
 
-## Bản đồ thư mục
-| Thư mục / file | Nội dung |
+## Kết quả
+
+| API | AI gốc | VALID | INVALID | INCOMPLETE | Bổ sung | TC có Newman | TC pass | TC fail | Bug |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| API1 | 40 | 8 | 0 | 32 | 5 | 4 | 3 | 1 | 1 |
+| API2 | 40 | 11 | 0 | 29 | 5 | 2 | 0 | 2 | 3 |
+| API3 | 42 | 10 | 1 | 31 | 5 | 2 | 2 | 0 | 0 |
+| **Tổng** | **122** | **29** | **1** | **92** | **15** | **8** | **5** | **3** | **4** |
+
+Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixture, và ghi 52 assertion với 42 pass, 10 fail. Cột TC có Newman đếm ID duy nhất có assertion tương ứng. Trong 4 bug, BUG-003 được ghi nhận ngoài Newman. 15 ca EXT là đề xuất có AI hỗ trợ và chưa chạy.
+
+## Tài liệu và bằng chứng
+
+| Nội dung | Tệp |
 |---|---|
-| `docs/00_phan_tich_yeu_cau.md` | Phân tích đề |
-| `TASKS.md`, `PROMPTS.md` | Kế hoạch & khung prompt |
-| `docs/01_api_selection.md` | 3 API đã chọn |
-| `apis/API{1,2,3}_*/` | Pipeline từng API |
-| `postman/` | Collection, environment, data, scripts |
-| `reports/newman/`, `reports/cicd/` | Newman HTML, CI/CD report |
-| `excel/` | Test cases + summary |
-| `bugs/` | Bug report + screenshot Issues |
-| `agent-skill/` | Sơ đồ tự vẽ, pseudocode, skill |
-| `ai-audit/` | AI Audit Report, AI Critique, logs |
-| `report/main_report.md` | Báo cáo chính |
-| `git_commit_log.txt` | Git log |
+| Báo cáo chính | [Markdown](report/main_report.md), [PDF](report/main_report.pdf) |
+| Test case và Summary | [Excel workbook](excel/HW06_TestCases.xlsx), [CSV theo API](excel/) |
+| Bộ TC gốc, audit và mở rộng | [API1](apis/API1_PoolA/), [API2](apis/API2_PoolB/), [API3](apis/API3_PoolC/) |
+| Đối chiếu schema và quyết định khoảng trống | [P-14](ai-audit/inputs/P-14_responses.md), [P-17](ai-audit/inputs/P-17_gap_confirmation.md) |
+| Thực thi | [Collection chính](postman/collections/HW06.postman_collection.json), [Environment](postman/environments/), [Lệnh Newman](postman/data/README.md), [Báo cáo HTML](reports/newman/) |
+| Postman features | [Bảng tính năng và trạng thái bằng chứng](docs/postman_features.md) |
+| CI/CD và bug | [Hai lần chạy CI/CD](reports/cicd/cicd_report.md), [Bug report và ảnh issue](bugs/bug_report.md) |
+| AI test generator | [Thiết kế](agent-skill/design.md), [Pseudocode](agent-skill/pseudocode.py) |
+| Phụ lục AI | [Audit Markdown](ai-audit/ai_audit_report.md), [Audit PDF](ai-audit/ai_audit_report.pdf), [Critique Markdown](ai-audit/ai_critique.md), [Critique PDF](ai-audit/ai_critique.pdf) |
 
-## Test summary
-| API | Generated (AI) | VALID | INVALID→sửa | INCOMPLETE→sửa | Added (human) | Executed | Passed | Failed | Bugs |
-|---|---|---|---|---|---|---|---|---|---|
-| API1 |  |  |  |  |  |  |  |  |  |
-| API2 |  |  |  |  |  |  |  |  |  |
-| API3 |  |  |  |  |  |  |  |  |  |
-| **Tổng (3 API)** |  |  |  |  |  |  |  |  |  |
+Còn chờ ảnh Postman Console, Mock Server và Monitor, URL Mock, sơ đồ người làm bài tự vẽ và xác nhận phần nhận xét cá nhân.
 
-## Self-assessment
-| No. | Criteria | Grade | Self-Assessed |
-|---|---|---|---|
-| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 |  |
-| 2 | API 2 — full pipeline | 30 |  |
-| 3 | API 3 — full pipeline | 30 |  |
-| 4 | Agent Skills (AI-driven test generator) | 10 |  |
-|  | **Total** | **100** |  |
+## Bảng tự đánh giá dự thảo
 
-## Xuất git log
-```bash
-git log --reverse --pretty=format:"%h | %ad | %an | %s" --date=iso > git_commit_log.txt
-```
+Mức điểm tham khảo dưới đây dựa trên bằng chứng đang có và cần người làm bài chốt.
+
+| Tiêu chí | Điểm tối đa | Tự đánh giá dự thảo | Căn cứ |
+|---|---:|---:|---|
+| API1 — Generate / Audit / Extend / Execute / Bugs | 30 | 18 | Có 40 ca và audit đầy đủ. Newman mới phủ một số ca, có BUG-004. |
+| API2 — Generate / Audit / Extend / Execute / Bugs | 30 | 18 | Có 40 ca và audit đầy đủ. Newman có hai ca được đối chiếu theo ID, ba bug đã xác minh. |
+| API3 — Generate / Audit / Extend / Execute / Bugs | 30 | 15 | Có 42 ca và audit đầy đủ. Hai cạnh hợp lệ đã chạy, các cạnh còn lại cần mở rộng thực thi. |
+| Agent Skill — AI test generator | 10 | 4 | Có thiết kế và pseudocode. Sơ đồ tự vẽ còn chờ. |
+| **Tổng** | **100** | **55** | **Dự thảo** |
