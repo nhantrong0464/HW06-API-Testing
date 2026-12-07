@@ -1,0 +1,83 @@
+name: API Tests (Newman)
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout bài làm
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout EShop SUT
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: sut
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cài và chạy backend
+        working-directory: sut/backend
+        run: |
+          npm ci
+          nohup node server.js > "$GITHUB_WORKSPACE/backend.log" 2>&1 &
+
+      - name: Chờ API trên cổng 3000
+        run: |
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 2 http://localhost:3000/api/products > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Backend chưa sẵn sàng; xem backend.log."
+          exit 1
+
+      - name: Cài Newman và reporter
+        run: npm install --global newman@6 newman-reporter-htmlextra@1
+
+      - name: Chạy luồng chính
+        env:
+          STUDENT_ID: ${{ secrets.STUDENT_ID }}
+          # Tài khoản demo được khai báo công khai trong SRS của SUT.
+          DEMO_USER_PASSWORD: 'Test1234!'
+          DEMO_ADMIN_PASSWORD: 'Admin123!'
+        run: |
+          if [ -z "$STUDENT_ID" ]; then
+            echo "::error::Thiếu secret STUDENT_ID."
+            exit 1
+          fi
+          mkdir -p reports/newman
+          newman run postman/collections/HW06.postman_collection.json \
+            -e postman/environments/ci.postman_environment.json \
+            --folder API1 --folder API2 --folder API3 \
+            --env-var "studentId=$STUDENT_ID" \
+            --env-var "userPassword=$DEMO_USER_PASSWORD" \
+            --env-var "adminPassword=$DEMO_ADMIN_PASSWORD" \
+            -r cli,htmlextra,junit \
+            --reporter-htmlextra-skipSensitiveData \
+            --reporter-htmlextra-export reports/newman/ci-report.html \
+            --reporter-junit-export reports/newman/ci-report.xml
+
+      - name: Upload báo cáo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports
+          if-no-files-found: warn
+          path: |
+            reports/newman/ci-report.html
+            reports/newman/ci-report.xml
+            backend.log
