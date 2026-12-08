@@ -1,6 +1,6 @@
 # Bug Report
 
-> Mọi bug dưới đây đã tái hiện bằng Newman và/hoặc curl trên `http://localhost:3000` (eshop-sut `85af3ba`) ngày 2026-12-07 (BUG-001…004) và 2026-12-08 (BUG-005…008). Các liên kết dẫn đến GitHub Issue tương ứng.
+> Mọi bug dưới đây đã tái hiện bằng Newman và/hoặc curl trên `http://localhost:3000` (eshop-sut `85af3ba`) ngày 2026-12-07 (BUG-001…004) và 2026-12-08 (BUG-005…010). Các liên kết dẫn đến GitHub Issue tương ứng.
 > Screenshot GitHub Issue: `screenshots/BUG-00x.png`, danh sách issue: `screenshots/issues_list.png`.
 
 | Bug ID | API | Title | Severity | Requirement | GitHub Issue | AI bắt được? |
@@ -13,6 +13,8 @@
 | BUG-006 | API1 | Khóa tài khoản sau 2 lần sai và khóa quá 30 giây | Major | FR-02 | [#6](https://github.com/nhantrong0464/HW06-API-Testing/issues/6) | Có, qua EXT có AI hỗ trợ |
 | BUG-007 | API3 | JWT role user đổi được trạng thái đơn qua API admin | Critical | SEC-03, FR-12, FR-18 | [#7](https://github.com/nhantrong0464/HW06-API-Testing/issues/7) | Có, qua EXT có AI hỗ trợ |
 | BUG-008 | API3 | Admin chuyển được đơn canceled sang delivered | Major | FR-10, FR-18 | [#8](https://github.com/nhantrong0464/HW06-API-Testing/issues/8) | Có, qua TC AI sau khi sửa thành ca HTTP |
+| BUG-009 | API2 | apply-coupon xét lượt dùng mã theo user_id trong body, không theo token | Major | FR-09 C5, SEC-02 | [#9](https://github.com/nhantrong0464/HW06-API-Testing/issues/9) | Không |
+| BUG-010 | API3 (endpoint hủy của user) | User hủy được đơn đang shipping qua endpoint hủy | Major | FR-10 | [#10](https://github.com/nhantrong0464/HW06-API-Testing/issues/10) | Không |
 
 Ở BUG-005–008, cột “AI bắt được?” ghi nguồn của ca có bằng chứng phát hiện, gồm ca AI bổ sung, ca AI đã sửa và ca EXT có AI hỗ trợ. Bộ AI gốc được đánh giá riêng.
 
@@ -340,11 +342,86 @@ HTTP 200:
 ### Evidence
 Newman report `reports/newman/API3-extended.html`; `apis/API3_PoolC/04_execution.md` (mục Lần chạy 2026-12-08).
 
-## Ứng viên chưa báo cáo
+---
 
-Phát hiện bởi ca EXT tự viết trong lần chạy Newman 2026-12-08 (thư mục `API*-SelfWritten`). Chưa lập GitHub Issue; người làm bài quyết định có báo cáo hay không.
+## BUG-009: apply-coupon xét lượt dùng mã theo user_id trong body, không theo token
 
-| ID | API | Hiện tượng | Ca phát hiện | Căn cứ có thể dùng | Ghi chú |
-|---|---|---|---|---|---|
-| CAND-05 | API2 | Gửi token của user A kèm `user_id` của user B: server kiểm lượt dùng theo B (400 "Bạn đã sử dụng mã này 1 lần"). Server lấy `user_id` từ body, không từ token, nên có thể dò hoặc dùng hạn mức của người khác. | API2-EXT-016 | FR-09 C5 (lượt dùng tính theo user đăng nhập), SEC-02 | Liên quan BUG-003 (không kiểm JWT). |
-| CAND-06 | API3 (endpoint hủy của user) | User tự hủy được đơn đang `shipping` qua `PUT /api/orders/:id/cancel` (200, đơn chuyển canceled). | API3-EXT-024 | FR-10: "Khi đơn hàng đã ở trạng thái `shipping`, User không được phép tự hủy" | Lỗi ở endpoint hủy của user, không phải API3 admin. |
+- GitHub Issue: [#9](https://github.com/nhantrong0464/HW06-API-Testing/issues/9)
+- Screenshot: `screenshots/BUG-009.png`
+- Trước khi lập issue ghi là ứng viên CAND-05; phát hiện bởi ca EXT tự viết.
+
+**API / TC:** `POST /api/apply-coupon` – API2-EXT-016 (ca EXT tự viết, thư mục Newman `API2-SelfWritten`)
+**Severity / Priority:** Major / P2 – server xét lượt dùng mã theo `user_id` client gửi lên, không theo người dùng trong token. Người dùng có thể dò trạng thái dùng mã của người khác, hoặc né giới hạn lượt của mình bằng `user_id` khác hay bỏ trống `user_id`.
+**Requirement violated:** FR-09 C5 – "Số lần đã dùng mã này của user < `max_uses_per_user`" (lượt tính theo người dùng đang đăng nhập); SEC-02 – "Các API có tính bảo mật phải yêu cầu JWT Token hợp lệ".
+
+### Environment
+- SUT: `eshop-sut` commit `85af3ba`, backend `http://localhost:3000` (DB seed lại khi khởi động)
+- Node v22.23.2, Newman 6.2.3, ngày chạy 2026-12-08
+- Tài khoản: hai user mới đăng ký qua `/api/register` (A và B)
+
+### Preconditions
+User A chưa dùng `SAVE10`. User B đã dùng hết lượt `SAVE10` (apply-coupon → checkout → `POST /api/coupon-usage`).
+
+### Steps to reproduce
+```bash
+curl -s -i -X POST http://localhost:3000/api/apply-coupon \
+  -H "Content-Type: application/json" -H "X-Student-Id: <StudentID>" \
+  -H "Authorization: Bearer <JWT của user A>" \
+  -d '{"code":"SAVE10","total_amount":400000,"user_id":<id của user B>}'
+```
+
+### Expected
+Server xét lượt theo user A (người sở hữu token): áp mã cho A, hoặc từ chối thao tác hộ người khác bằng 400/403. Kết quả không phản ánh trạng thái dùng mã của B.
+
+### Actual
+HTTP 400:
+```json
+{"error":"Bạn đã sử dụng mã này 1 lần (đã đạt giới hạn)"}
+```
+Đây là trạng thái hết lượt của B. Đối chứng: cùng token A với `user_id` của A trả 200 và áp mã (số tiền sai do #1). Mã nguồn SUT phù hợp với hiện tượng: `user_id` lấy từ `req.body`, và lượt chỉ được kiểm khi body có `user_id`.
+Tái hiện bằng Newman (API2-EXT-016) và script ngày 2026-12-08.
+
+### Evidence
+Newman report `reports/newman/API2-selfwritten.html`; `apis/API2_PoolB/04_execution.md` (mục Lần chạy 2026-12-08 · ca EXT tự viết). Liên quan #3 (apply-coupon không yêu cầu JWT).
+
+---
+
+## BUG-010: User hủy được đơn đang shipping qua endpoint hủy
+
+- GitHub Issue: [#10](https://github.com/nhantrong0464/HW06-API-Testing/issues/10)
+- Screenshot: `screenshots/BUG-010.png`
+- Trước khi lập issue ghi là ứng viên CAND-06; phát hiện bởi ca EXT tự viết.
+
+**API / TC:** `PUT /api/orders/:id/cancel` (endpoint hủy của user) – API3-EXT-024 (ca EXT tự viết, thư mục Newman `API3-SelfWritten`)
+**Severity / Priority:** Major / P2 – user hủy được đơn đã giao cho vận chuyển, làm sai luồng trạng thái đơn hàng.
+**Requirement violated:** FR-10 – "Khi đơn hàng đã ở trạng thái `shipping`, **User không được phép tự hủy** — chỉ Admin mới có thể thao tác. Mọi chuyển đổi không hợp lệ phải trả về lỗi với thông báo phù hợp."
+
+### Environment
+- SUT: `eshop-sut` commit `85af3ba`, backend `http://localhost:3000` (DB seed lại khi khởi động)
+- Node v22.23.2, Newman 6.2.3, ngày chạy 2026-12-08
+- Tài khoản: user mới đăng ký để tạo đơn; `admin@eshop.com` (tài khoản mặc định trong SRS) để chuyển đơn sang `shipping`
+
+### Preconditions
+Đơn của user đã được admin chuyển `pending` → `confirmed` → `shipping`.
+
+### Steps to reproduce
+```bash
+curl -s -i -X PUT http://localhost:3000/api/orders/<orderId>/cancel \
+  -H "Content-Type: application/json" -H "X-Student-Id: <StudentID>" \
+  -H "Authorization: Bearer <JWT của user sở hữu đơn>" -d '{}'
+```
+Sau đó đọc trạng thái đơn bằng `GET /api/admin/orders` với token admin.
+
+### Expected
+400 hoặc 403 với thông báo không được hủy; đơn giữ `shipping`.
+
+### Actual
+HTTP 200:
+```json
+{"message":"Order canceled successfully"}
+```
+Trạng thái đơn đổi từ `shipping` sang `canceled`. Mã nguồn SUT chỉ chặn hủy khi đơn đã `delivered` hoặc `canceled`.
+Tái hiện bằng Newman (API3-EXT-024) và script ngày 2026-12-08. Đối chứng: API3-EXT-010 cho thấy user hủy đơn `confirmed` thành công, đúng FR-10.
+
+### Evidence
+Newman report `reports/newman/API3-selfwritten.html`; `apis/API3_PoolC/04_execution.md` (mục Lần chạy 2026-12-08 · ca EXT tự viết).

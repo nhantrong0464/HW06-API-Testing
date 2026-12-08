@@ -77,6 +77,6 @@ BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi l
 |---|---|---|---|---|
 | API3-EXT-021 | 2/2 | PASS | — | Token sửa `role` thành admin không ký lại: 403 Forbidden, đơn giữ pending. |
 | API3-EXT-022 | 1/3 | FAIL | — | Hai request song song đều 200, trạng thái cuối canceled. pending → confirmed → canceled là chuỗi hợp lệ nên hai request chạy tuần tự đều thành công; không chứng minh được race condition. |
-| API3-EXT-024 | 0/2 | FAIL | CAND-06 | User hủy được đơn đang shipping: 200 "Order canceled successfully", đơn chuyển canceled. |
+| API3-EXT-024 | 0/2 | FAIL | BUG-010 | User hủy được đơn đang shipping: 200 "Order canceled successfully", đơn chuyển canceled. |
 | API3-EXT-025 | 3/3 | PASS | — | ord_1 sang confirmed; ord_2 giữ nguyên trạng thái và dữ liệu. |
 | API3-EXT-023 | — | BLOCKED | — | SUT không có endpoint dashboard hay doanh thu (FR-13 chưa có API), nên không kiểm được kỳ vọng. |

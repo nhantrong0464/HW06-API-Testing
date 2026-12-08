@@ -62,7 +62,7 @@ BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi l
 
 | TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
 |---|---|---|---|---|
-| API2-EXT-016 | 1/2 | FAIL | CAND-05 | Token A + `user_id` của B: 400 "Bạn đã sử dụng mã này 1 lần". Server dùng `user_id` trong body thay vì người dùng trong token. |
+| API2-EXT-016 | 1/2 | FAIL | BUG-009 | Token A + `user_id` của B: 400 "Bạn đã sử dụng mã này 1 lần". Server dùng `user_id` trong body thay vì người dùng trong token. |
 | API2-EXT-017 | 2/2 | PASS | — | 400 "Đơn hàng chưa đủ giá trị tối thiểu…": SUT báo lỗi ngưỡng trước lỗi hết hạn. FR-09 không quy định thứ tự ưu tiên. |
 | API2-EXT-018 | 1/2 | FAIL | — | Mã fixed 50000 trên đơn 30000: 200, `final_amount` -20000. Công thức FR-09 (`final = total - discount`) không quy định chặn ở 0 nên chưa coi là bug. |
 | API2-EXT-019 | 2/2 | PASS | — | BIGBUY với tổng 9007199254739991: giảm 50000, còn 9007199254689991, chính xác. |

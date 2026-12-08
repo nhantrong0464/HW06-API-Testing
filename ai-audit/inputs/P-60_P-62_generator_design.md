@@ -25,8 +25,8 @@ Số liệu thực tế có thể dùng làm baseline cho D8 (điền sau khi au
 | API | TC AI | VALID | INVALID | INCOMPLETE | TC tự thêm | Bug tìm được bởi TC AI / tự thêm |
 |---|---|---|---|---|---|---|
 | API1 | 40 | 7 | 0 | 33 | 5 tự viết (EXT-011…015); ngoài ra 8 EXT có AI hỗ trợ (3 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-004 (TC-037), BUG-005 (P-17 TC-042). EXT có AI hỗ trợ: BUG-006 từ EXT-003/004 (đợt 1), có quan sát bổ sung ở EXT-007 (đợt 2). Tự viết: không phát hiện bug mới (API1-EXT-015 FAIL là quan sát, SRS không quy định). |
-| API2 | 40 | 11 | 0 | 29 | 5 tự viết (EXT-016…020); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-001 (TC-001), BUG-002 (TC-018), BUG-003 một phần, BUG-005 (P-17 TC-041…043). Tự viết: CAND-05 (API2-EXT-016), tái hiện BUG-003 (API2-EXT-020). |
-| API3 | 42 | 11 | 1 | 30 | 5 tự viết (EXT-021…025); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-008 (TC-019 chạy bản sửa G3-9), quan sát thêm BUG-005 (P-17 TC-050). EXT có AI hỗ trợ: BUG-007 từ EXT-001 (đợt 1). Tự viết: CAND-06 (API3-EXT-024). |
+| API2 | 40 | 11 | 0 | 29 | 5 tự viết (EXT-016…020); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-001 (TC-001), BUG-002 (TC-018), BUG-003 một phần, BUG-005 (P-17 TC-041…043). Tự viết: BUG-009 (API2-EXT-016), tái hiện BUG-003 (API2-EXT-020). |
+| API3 | 42 | 11 | 1 | 30 | 5 tự viết (EXT-021…025); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-008 (TC-019 chạy bản sửa G3-9), quan sát thêm BUG-005 (P-17 TC-050). EXT có AI hỗ trợ: BUG-007 từ EXT-001 (đợt 1). Tự viết: BUG-010 (API3-EXT-024). |
 
 - [x] Sơ đồ đã tự vẽ, lưu trong `agent-skill/diagram/` (PNG + nguồn) — **trước** khi chạy P-60
 - Đoạn dán vào P-60: bảng D1–D9 (không dán sơ đồ).
