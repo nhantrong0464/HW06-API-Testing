@@ -6,14 +6,14 @@
 
 ## Kết quả
 
-| API | AI gốc | VALID | INVALID | INCOMPLETE | Bổ sung | TC có Newman | TC pass | TC fail | Bug |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 8 | 0 | 32 | 5 | 4 | 3 | 1 | 1 |
-| API2 | 40 | 11 | 0 | 29 | 5 | 2 | 0 | 2 | 3 |
-| API3 | 42 | 10 | 1 | 31 | 5 | 2 | 2 | 0 | 0 |
-| **Tổng** | **122** | **29** | **1** | **92** | **15** | **8** | **5** | **3** | **4** |
+| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (CHƯA AUDIT) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| API1 | 40 | 8 | 0 | 32 | 2 | 3 | 4 | 3 | 1 | 1 |
+| API2 | 40 | 9 | 0 | 31 | 4 | 4 | 2 | 0 | 2 | 3 |
+| API3 | 42 | 10 | 1 | 31 | 8 | 4 | 2 | 2 | 0 | 0 |
+| **Tổng** | **122** | **27** | **1** | **94** | **14** | **11** | **8** | **5** | **3** | **4** |
 
-Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixture, và ghi 52 assertion với 42 pass, 10 fail. Cột TC có Newman đếm ID duy nhất có assertion tương ứng. Trong 4 bug, BUG-003 được ghi nhận ngoài Newman. 15 ca EXT là đề xuất có AI hỗ trợ và chưa chạy.
+Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixture, và ghi 52 assertion với 42 pass, 10 fail. Cột TC có Newman đếm ID duy nhất có assertion tương ứng. Trong 4 bug, BUG-003 được ghi nhận ngoài Newman. Các ca EXT chưa chạy. Bộ AI có 136 ID: 122 ca P-15 đã audit và 14 ca P-17 có trạng thái CHƯA AUDIT. Tỷ lệ nhãn tính trên mẫu số 122: VALID 27/122 (22,1%). Cột EXT đếm 11 ca đề xuất có AI hỗ trợ còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Các ca EXT chưa được tính vào chỉ tiêu ca tự viết.
 
 ## Tài liệu và bằng chứng
 

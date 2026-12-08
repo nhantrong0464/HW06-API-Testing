@@ -1,4 +1,4 @@
-# AI Audit Report
+| Dùng design.md điền D1–D9; bảng chờ xác nhận. || Ca EXT có AI hỗ trợ, chưa tính vào chỉ tiêu tự viết. || Chấp nhận R1-1, R2-2, R1-4 (API2-TC-034/035 → INCOMPLETE; BUG-004 dùng FR-19 suy diễn). Các nhận xét khác chưa quyết định. || Giữ API3-TC-047, bỏ API3-EXT-004 khỏi số đếm EXT; ca mới CHƯA AUDIT. || Giữ API2-TC-043, bỏ API2-EXT-004 khỏi số đếm EXT; ca mới CHƯA AUDIT. || Giữ API1-TC-041/042, bỏ API1-EXT-002/001 khỏi số đếm EXT; ca mới CHƯA AUDIT. |# AI Audit Report
 
 **Declaration:** I use AI tools for the following tasks.
 
@@ -6,7 +6,7 @@
 | Tool | Phiên bản/model | Mục đích |
 |---|---|---|
 | OpenAI Codex | GPT-6 | Phân tích spec, thiết kế test case, Postman và GitHub Actions. |
-| Claude Code (VS Code) | Claude Opus 5.5 | Chuẩn bị đầu vào prompt, thu response thật, chạy Newman, xác minh và báo bug, Git/GitHub/CI, xử lý ảnh bằng chứng, xuất báo cáo. Chi tiết: log CLAUDE-01…11; chạy lại P-14, P-17, P-20, P-25, P-60 ở các log `*_r2.md`. |
+| Claude Code (VS Code) | Claude Opus 5.5 | Chuẩn bị đầu vào prompt, thu response thật, chạy Newman, xác minh và báo bug, Git/GitHub/CI, xử lý ảnh bằng chứng, xuất báo cáo. Chi tiết: log CLAUDE-01…12; chạy lại P-14, P-17, P-20, P-25, P-60 ở các log `*_r2.md`. |
 | Postman + Newman | | Thực thi |
 
 ## Nhật ký tương tác
@@ -71,3 +71,4 @@
 | 57 | Claude Code (Claude Opus 5.5) | 2026-12-08 | P-20 (chạy lại, 3 API) | [Nguyên văn](logs/P-20_r2.md#prompt) | 29 nhận xét reviewer (R1-1…R1-10, R2-1…R2-10, R3-1…R3-9) có trích FR/SEC, chép vào `02_audit.md`; cột Quyết định/Lý do để trống. [Xem log](logs/P-20_r2.md#ai-output) | Chờ người làm bài ghi nhận xét. |
 | 58 | Claude Code (Claude Opus 5.5) | 2026-12-08 | P-25 (chạy lại, 3 API) | [Nguyên văn](logs/P-25_r2.md#prompt) | Phân tích (a)/(b)/(c) cho 15 ca EXT, chép vào `03_extend.md`; 4/15 ca được P-17 sinh lại; lưu ý ca EXT ghi là có AI hỗ trợ. [Xem log](logs/P-25_r2.md#ai-output) | Chờ người làm bài ghi nhận xét. |
 | 59 | Claude Code (Claude Opus 5.5) | 2026-12-08 | P-60 (chạy lại) | [Nguyên văn](logs/P-60_r2.md#prompt) | Phản biện design.md/sơ đồ/pseudocode: 6 điểm yếu, 6 rủi ro hallucination, 4 điểm duyệt cần thêm, bảng chỉ số chất lượng, 7 đề xuất. Không vẽ sơ đồ. [Xem log](logs/P-60_r2.md#ai-output) | Chờ người làm bài ghi nhận xét. |
+| 60 | Claude Code (Claude Opus 5.5) | 2026-12-08 | Áp dụng quyết định sau P-17/P-20/P-25/P-60 | [Nguyên văn](logs/CLAUDE-12.md#prompt) | Gộp 4 ca EXT trùng vào P-17, đánh dấu 14 ca CHƯA AUDIT, đổi API2-TC-034/035 sang INCOMPLETE (27/1/94 trên 122), sửa căn cứ BUG-004 và issue #4, cập nhật README/report/CSV/xlsx, điền D1–D9 chờ xác nhận. [Xem log](logs/CLAUDE-12.md#ai-output) | Chờ người làm bài ghi nhận xét. |

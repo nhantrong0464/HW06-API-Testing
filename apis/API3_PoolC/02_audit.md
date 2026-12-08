@@ -53,6 +53,21 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 
 Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
 
+## Ca P-17 chờ audit
+
+Bộ AI hiện có 50 ID: 42 ca P-15 đã audit và 8 ca P-17 chờ audit. Tỷ lệ nhãn ở bảng tổng kết vẫn tính trên 42 ca gốc (mẫu số 122 cho cả bộ).
+
+| TC_ID | Yêu cầu | Ca kiểm thử | Trạng thái |
+|---|---|---|---|
+| API3-TC-043 | FR-18 | ID là chuỗi số rất dài | CHƯA AUDIT |
+| API3-TC-044 | FR-18 | ID số âm | CHƯA AUDIT |
+| API3-TC-045 | FR-18 | ID số thập phân | CHƯA AUDIT |
+| API3-TC-046 | FR-10 | Status kiểu boolean | CHƯA AUDIT |
+| API3-TC-047 | FR-10 | Status kiểu mảng | CHƯA AUDIT |
+| API3-TC-048 | FR-10 | Status kiểu object | CHƯA AUDIT |
+| API3-TC-049 | FR-18 | Trường dư trong body | CHƯA AUDIT |
+| API3-TC-050 | FR-18 | Body JSON với media type text/plain | CHƯA AUDIT |
+
 ## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
 
 Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). AI không sửa bảng. Cột Quyết định và Lý do do người làm bài điền.

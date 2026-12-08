@@ -2,7 +2,7 @@
 
 | VALID | INVALID | INCOMPLETE | Tổng |
 |---|---|---|---|
-| 11 | 0 | 29 | 40 |
+| 9 | 0 | 31 | 40 |
 
 Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất để chuẩn hóa fixture và oracle. Kết quả thực thi xem trong [báo cáo Newman](04_execution.md). Những ca review mã nguồn được kiểm bằng nguồn hoặc kết quả phân tích tĩnh.
 
@@ -41,8 +41,8 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 | API2-TC-031 | FR-09 | Mã còn hạn | VALID | C2 dùng trước expired_at và C5 dùng số lượt nhỏ hơn max. Ca xác định tiền điều kiện đúng phía biên. | — |
 | API2-TC-032 | FR-09 | Mã hết hạn | VALID | FR-09 yêu cầu toàn bộ các điều kiện C1–C5 cùng đạt. Ca này cô lập một điều kiện không đạt. | — |
 | API2-TC-033 | FR-09 | Mã đúng thời điểm hết hạn | INCOMPLETE | C2 loại thời điểm bằng expired_at nhưng chưa có fixture kiểm soát múi giờ và đồng hồ. | Cố định cả server time và expired_at cùng instant UTC. Cô lập C2 bằng C1/C3/C4/C5 hợp lệ. Kỳ vọng không áp mã. |
-| API2-TC-034 | FR-09 | Còn một lượt | VALID | C2 dùng trước expired_at và C5 dùng số lượt nhỏ hơn max. Ca xác định tiền điều kiện đúng phía biên. | — |
-| API2-TC-035 | FR-09 | Hết lượt | VALID | FR-09 yêu cầu toàn bộ các điều kiện C1–C5 cùng đạt. Ca này cô lập một điều kiện không đạt. | — |
+| API2-TC-034 | FR-09 | Còn một lượt | INCOMPLETE | C5 tính theo số lượt user đã dùng mã. Chưa có fixture xác nhận lượt dùng qua checkout (G2-4 đang hoãn). | Dùng VIP100 (tối đa 2 lượt): hoàn tất một checkout có mã bằng user thử và xác nhận lượt đã ghi. Áp mã lần nữa với cùng JWT, kỳ vọng giảm 100000. |
+| API2-TC-035 | FR-09 | Hết lượt | INCOMPLETE | C5 tính theo số lượt user đã dùng mã. Chưa có fixture xác nhận lượt dùng qua checkout (G2-4 đang hoãn). | Dùng SAVE10 (tối đa 1 lượt): hoàn tất một checkout có mã và xác nhận lượt đã ghi. Áp lại với cùng JWT, kỳ vọng không áp mã. |
 | API2-TC-036 | FR-09 | Dùng lượt cuối rồi áp lại | INCOMPLETE | C5 đặt giới hạn theo lượt đã dùng. Chưa chỉ rõ cách xác nhận lượt cuối được ghi nhận. | Hoàn tất checkout fixture dùng lượt cuối, xác nhận lượt tăng. Áp lại cùng mã bằng cùng JWT, kỳ vọng bị từ chối. |
 | API2-TC-037 | SEC-02 | Guard đánh giá C4 | VALID | FR-09 C4 và SEC-02 yêu cầu JWT. Review guard phù hợp, cần bổ sung bằng chứng runtime khi đánh giá kết quả. | — |
 | API2-TC-038 | SEC-05 | Truy vấn mã dùng tham số bind | VALID | SEC-05 yêu cầu truy vấn theo code được tham số hóa. | — |
@@ -51,6 +51,17 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 
 Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
 
+## Ca P-17 chờ audit
+
+Bộ AI hiện có 44 ID: 40 ca P-15 đã audit và 4 ca P-17 chờ audit. Tỷ lệ nhãn ở bảng tổng kết vẫn tính trên 40 ca gốc (mẫu số 122 cho cả bộ).
+
+| TC_ID | Yêu cầu | Ca kiểm thử | Trạng thái |
+|---|---|---|---|
+| API2-TC-041 | FR-09 | Thiếu header Content-Type | CHƯA AUDIT |
+| API2-TC-042 | FR-09 | Content-Type rỗng | CHƯA AUDIT |
+| API2-TC-043 | FR-09 | Content-Type text/plain | CHƯA AUDIT |
+| API2-TC-044 | FR-09 | Trường dư cố ghi đè số tiền | CHƯA AUDIT |
+
 ## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
 
 Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). AI không sửa bảng. Cột Quyết định và Lý do do người làm bài điền.
@@ -58,7 +69,7 @@ Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên
 | # | TC | Nhận xét AI | Quyết định | Lý do |
 |---|---|---|---|---|
 | R2-1 | API2-TC-001 | Căn cứ ghi "Tiền điều kiện hiện thiếu JWT", nhưng dòng TC ở P-15 đã có `Authorization: Bearer {{token_user}}`. Chỗ thiếu thật là C5: SAVE10 chỉ 1 lượt/người, cần user chưa dùng mã (FR-09). | | |
-| R2-2 | API2-TC-034, API2-TC-035 | Gán VALID trong khi P-17 (G2-4) ghi API2-TC-034–036 cần fixture lượt dùng được xác nhận qua checkout. Tiền điều kiện "used = max−1" không nêu mã nào và cách đạt trạng thái đó qua API. Với SAVE10 (max 1) TC-034 là user chưa dùng; với VIP100 (max 2) cần một checkout trước (FR-09 C5). Nhãn và quyết định hoãn đang mâu thuẫn. | | |
+| R2-2 | API2-TC-034, API2-TC-035 | Gán VALID trong khi P-17 (G2-4) ghi API2-TC-034–036 cần fixture lượt dùng được xác nhận qua checkout. Tiền điều kiện "used = max−1" không nêu mã nào và cách đạt trạng thái đó qua API. Với SAVE10 (max 1) TC-034 là user chưa dùng; với VIP100 (max 2) cần một checkout trước (FR-09 C5). Nhãn và quyết định hoãn đang mâu thuẫn. | Chấp nhận | Đổi API2-TC-034/035 từ VALID sang INCOMPLETE cho đến khi có fixture xác nhận lượt dùng qua checkout. Giữ quyết định hoãn G2-4. |
 | R2-3 | API2-TC-015 | Lý do nói "oracle làm tròn không cần thiết" và bản sửa có expected đầy đủ (30000/270000), nhưng nhãn là INCOMPLETE. Nếu chỗ thiếu chỉ là cụm "chính sách làm tròn" ở expected gốc, cần ghi rõ; nếu không, ca đủ điều kiện VALID theo FR-09 C3 và công thức. | | |
 | R2-4 | API2-TC-037 | Căn cứ "Review guard phù hợp" đọc như guard JWT có tồn tại, trong khi P-14 và BUG-003 cho thấy gọi không token vẫn 200. Nhãn VALID đánh giá ca kiểm, không đánh giá SUT, nhưng câu căn cứ cần sửa để không mâu thuẫn với BUG-003 (FR-09 C4, SEC-02). Ca này nên chạy qua HTTP thay vì chỉ review. | | |
 | R2-5 | API2-TC-038 | Review SEC-05 không thực thi qua API; tách khỏi tỉ lệ VALID của ca HTTP. | | |

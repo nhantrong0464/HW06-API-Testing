@@ -8,7 +8,7 @@
 | BUG-001 | API2 | Tính sai discount_amount cho mã percent | Critical | FR-09 (công thức) | [#1](https://github.com/nhantrong0464/HW06-API-Testing/issues/1) | Có |
 | BUG-002 | API2 | Từ chối đơn có tổng đúng bằng min_order_amount | Major | FR-09 C3 | [#2](https://github.com/nhantrong0464/HW06-API-Testing/issues/2) | Có |
 | BUG-003 | API2 | Không yêu cầu JWT – gọi không token vẫn áp mã | Critical | FR-09 C4, SEC-02 | [#3](https://github.com/nhantrong0464/HW06-API-Testing/issues/3) | Một phần |
-| BUG-004 | API1 | Login trả về mật khẩu plaintext trong object user | Critical | SEC-01 | [#4](https://github.com/nhantrong0464/HW06-API-Testing/issues/4) | Có |
+| BUG-004 | API1 | Login trả về mật khẩu plaintext trong object user | Critical | FR-19 (suy diễn) | [#4](https://github.com/nhantrong0464/HW06-API-Testing/issues/4) | Có |
 
 ---
 
@@ -133,9 +133,11 @@ Tái hiện 2/2 lần (script capture P-14 ngày 2026-12-04 và curl ngày 2026-
 - GitHub Issue: [#4](https://github.com/nhantrong0464/HW06-API-Testing/issues/4)
 - Screenshot: `screenshots/BUG-004.png`
 
-**API / TC:** `POST /api/login` – API1-TC-037 (SEC-01), chạy dưới dạng assertion `không có trường nhạy cảm trong user` của request API1-TC-001 trong Newman
-**Severity / Priority:** Critical / P1 – mật khẩu lưu dạng plaintext và bị trả về client sau mỗi lần đăng nhập.
-**Requirement violated:** SEC-01 – "Mật khẩu **không** được lưu dưới dạng plaintext."
+**API / TC:** `POST /api/login` – API1-TC-037 (kiểm lộ dữ liệu qua response), chạy dưới dạng assertion `không có trường nhạy cảm trong user` của request API1-TC-001 trong Newman
+**Severity / Priority:** Critical / P1 – mật khẩu của người dùng bị trả về client sau mỗi lần đăng nhập.
+**Requirement violated:** FR-19 (căn cứ bảo mật suy diễn) – "Admin xem danh sách tất cả người dùng (không lộ mật khẩu)". Yêu cầu này viết cho màn quản trị; bug áp dụng nó cho login theo suy diễn vì response login cũng trả object người dùng.
+**Bằng chứng trực tiếp:** response login trả trường `user.password` chứa mật khẩu vừa gửi.
+**Ngoài phạm vi bug này:** SEC-01 (không lưu mật khẩu plaintext) cần bằng chứng riêng về cách lưu trữ. SEC-07 chỉ liên hệ với kiểm tra dữ liệu khôi phục; `reset_token: null` chưa chứng minh vi phạm SEC-07.
 
 ### Environment
 - SUT: `eshop-sut` commit `85af3ba`, backend `http://localhost:3000` (DB seed lại khi khởi động)
@@ -148,7 +150,7 @@ curl -s -X POST http://localhost:3000/api/login   -H "Content-Type: application/
 ```
 
 ### Expected
-Response chỉ có `token` và thông tin công khai của `user`; không có trường `password`. Giá trị lưu trữ là hash.
+Response chỉ có `token` và thông tin công khai của `user`; không có trường `password`.
 
 ### Actual
 HTTP 200; object `user` có trường `password` mà giá trị **trùng khớp nguyên văn** mật khẩu vừa gửi (đã so sánh bằng script cho cả user và admin). Response còn lộ `login_attempts`, `locked_until`, `reset_token`:

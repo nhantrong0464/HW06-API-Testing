@@ -39,4 +39,4 @@ Tổng sau P-17: 42 ca P-15 + 8 ca đề xuất = 50 ID. Tám ca mới chưa có
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Quyết định ngày 2026-12-08: giữ API3-TC-047, bỏ API3-EXT-004 khỏi số đếm EXT; bước đối chứng hữu ích từ ca EXT đã gộp vào ca P-17. Ca P-17 mới có trạng thái CHƯA AUDIT, không tính vào mẫu số 122.

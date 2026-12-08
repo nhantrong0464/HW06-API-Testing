@@ -8,7 +8,7 @@
 
 | Pool | Endpoint | Yêu cầu chính |
 |---|---|---|
-| A | `POST /api/login` | FR-02 khóa sau 3 lần sai trong 30 giây, SEC-01 bảo vệ mật khẩu, SEC-05 truy vấn tham số hóa |
+| A | `POST /api/login` | FR-02 khóa 30 giây sau lần sai thứ ba liên tiếp, FR-19 (suy diễn) không lộ mật khẩu, SEC-05 truy vấn tham số hóa |
 | B | `POST /api/apply-coupon` | FR-09 điều kiện C1–C5 và công thức tiền, SEC-02 yêu cầu JWT |
 | C | `PUT /api/admin/orders/:id/status` | FR-10/18 chuyển trạng thái đơn, SEC-02/03 xác thực và vai trò admin |
 
@@ -22,15 +22,15 @@ P-14 ghi nhận API1 trả error JSON khi sai thông tin và HTML chứa stack t
 
 ## 3. API1 · Đăng nhập
 
-Bộ 40 ca bao phủ kiểu dữ liệu, media type, khóa tài khoản và schema. Audit giữ 8 ca VALID, các ca còn lại cần fixture cụ thể hoặc oracle được xác nhận. Năm ca bổ sung đề xuất kiểm parser, sự độc lập của bộ đếm, thao tác kích hoạt khóa và dữ liệu trả về theo role. Newman xác nhận HTTP/JSON/JWT của ca thành công và phát hiện trường nhạy cảm trong user ở cả bốn lượt chạy. [Audit API1](../apis/API1_PoolA/02_audit.md), [Extend API1](../apis/API1_PoolA/03_extend.md), [Kết quả API1](../reports/newman/API1.html)
+Bộ 40 ca bao phủ kiểu dữ liệu, media type, khóa tài khoản và schema. Audit giữ 8 ca VALID, các ca còn lại cần fixture cụ thể hoặc oracle được xác nhận. Các ca bổ sung đề xuất kiểm parser (đã gộp vào API1-TC-041/042), sự độc lập của bộ đếm, thao tác kích hoạt khóa và dữ liệu trả về theo role. Newman xác nhận HTTP/JSON/JWT của ca thành công và phát hiện trường nhạy cảm trong user ở cả bốn lượt chạy. [Audit API1](../apis/API1_PoolA/02_audit.md), [Extend API1](../apis/API1_PoolA/03_extend.md), [Kết quả API1](../reports/newman/API1.html)
 
 ## 4. API2 · Áp mã giảm giá
 
-Bộ 40 ca bao phủ bảng C1–C5, các mốc 300000 và 500000, loại mã phần trăm và cố định. Audit giữ 11 ca VALID. Năm ca bổ sung đề xuất đối chiếu tỷ lệ ở hai tổng, giới hạn lượt VIP100, lượt theo từng user, parser và mã inactive. Newman ghi nhận sai công thức SAVE10 và từ chối BIGBUY ở đúng ngưỡng. P-14 và xác minh ngoài Newman ghi nhận API áp mã khi thiếu JWT. [Audit API2](../apis/API2_PoolB/02_audit.md), [Extend API2](../apis/API2_PoolB/03_extend.md), [Kết quả API2](../reports/newman/API2.html)
+Bộ 40 ca bao phủ bảng C1–C5, các mốc 300000 và 500000, loại mã phần trăm và cố định. Audit giữ 9 ca VALID; API2-TC-034/035 chuyển sang INCOMPLETE vì chưa có fixture xác nhận lượt dùng qua checkout. Các ca bổ sung đề xuất đối chiếu tỷ lệ ở hai tổng, giới hạn lượt VIP100, lượt theo từng user và mã inactive; ca parser đã gộp vào API2-TC-043. Newman ghi nhận sai công thức SAVE10 và từ chối BIGBUY ở đúng ngưỡng. P-14 và xác minh ngoài Newman ghi nhận API áp mã khi thiếu JWT. [Audit API2](../apis/API2_PoolB/02_audit.md), [Extend API2](../apis/API2_PoolB/03_extend.md), [Kết quả API2](../reports/newman/API2.html)
 
 ## 5. API3 · Cập nhật trạng thái đơn
 
-Bộ 42 ca bao phủ cạnh, URL ID, tham số status và guard. Audit giữ 10 ca VALID, phát hiện một ca trùng và đề xuất chuyển các cạnh cấm từ review thành ca HTTP có bước đọc lại đơn. Năm ca bổ sung đề xuất kiểm role trên cạnh hợp lệ, khôi phục sau cạnh cấm, đơn đối chứng, status sai kiểu và trạng thái kết thúc. Newman xác nhận confirmed → shipping và confirmed → canceled, gồm đọc lại đơn. [Audit API3](../apis/API3_PoolC/02_audit.md), [Extend API3](../apis/API3_PoolC/03_extend.md), [Kết quả API3](../reports/newman/API3.html)
+Bộ 42 ca bao phủ cạnh, URL ID, tham số status và guard. Audit giữ 10 ca VALID, phát hiện một ca trùng và đề xuất chuyển các cạnh cấm từ review thành ca HTTP có bước đọc lại đơn. Các ca bổ sung đề xuất kiểm role trên cạnh hợp lệ, khôi phục sau cạnh cấm, đơn đối chứng và trạng thái kết thúc; ca status sai kiểu đã gộp vào API3-TC-047. Newman xác nhận confirmed → shipping và confirmed → canceled, gồm đọc lại đơn. [Audit API3](../apis/API3_PoolC/02_audit.md), [Extend API3](../apis/API3_PoolC/03_extend.md), [Kết quả API3](../reports/newman/API3.html)
 
 ## 6. Postman, Newman và CI/CD
 
@@ -62,14 +62,14 @@ Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu r
 
 ## 9. Test summary
 
-| API | AI gốc | VALID | INVALID | INCOMPLETE | Bổ sung | TC có Newman | TC pass | TC fail | Bug |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 8 | 0 | 32 | 5 | 4 | 3 | 1 | 1 |
-| API2 | 40 | 11 | 0 | 29 | 5 | 2 | 0 | 2 | 3 |
-| API3 | 42 | 10 | 1 | 31 | 5 | 2 | 2 | 0 | 0 |
-| **Tổng** | **122** | **29** | **1** | **92** | **15** | **8** | **5** | **3** | **4** |
+| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (CHƯA AUDIT) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| API1 | 40 | 8 | 0 | 32 | 2 | 3 | 4 | 3 | 1 | 1 |
+| API2 | 40 | 9 | 0 | 31 | 4 | 4 | 2 | 0 | 2 | 3 |
+| API3 | 42 | 10 | 1 | 31 | 8 | 4 | 2 | 2 | 0 | 0 |
+| **Tổng** | **122** | **27** | **1** | **94** | **14** | **11** | **8** | **5** | **3** | **4** |
 
-TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Phạm vi thực thi này chưa bao gồm 15 ca EXT đề xuất có AI hỗ trợ. [Workbook](../excel/HW06_TestCases.xlsx)
+TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Phạm vi thực thi này chưa bao gồm ca EXT và ca P-17. Bộ AI có 136 ID: 122 ca P-15 đã audit và 14 ca P-17 có trạng thái CHƯA AUDIT. Tỷ lệ nhãn tính trên mẫu số 122: VALID 27/122 (22,1%). Cột EXT đếm 11 ca đề xuất có AI hỗ trợ còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Các ca EXT chưa được tính vào chỉ tiêu ca tự viết. [Workbook](../excel/HW06_TestCases.xlsx)
 
 ## Phụ lục
 
