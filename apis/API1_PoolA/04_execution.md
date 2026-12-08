@@ -46,3 +46,21 @@
 | API1-EXT-010 | 2/2 | PASS | — | — |
 
 BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi là ứng viên CAND-01…04); xem [bug report](../../bugs/bug_report.md).
+
+## Lần chạy 2026-12-08 · ca EXT tự viết
+
+- Thư mục `API1-SelfWritten`, sinh bởi [build_extended.js](../../postman/scripts/build_extended.js); assertion bám cột Kỳ vọng trong [03_extend.md](03_extend.md#ca-ext-tự-viết). Mỗi ca dùng user mới đăng ký.
+- Lệnh: `newman run postman/collections/HW06.postman_collection.json -e postman/environments/local.postman_environment.json --folder API1-SelfWritten --env-var studentId=<StudentID> --env-var userPassword=... --env-var adminPassword=... -r cli,htmlextra,junit --reporter-htmlextra-skipSensitiveData --reporter-htmlextra-export reports/newman/API1-selfwritten.html --reporter-junit-export reports/newman/API1-selfwritten.xml`
+- Báo cáo: [API1-selfwritten.html](../../reports/newman/API1-selfwritten.html), JUnit [API1-selfwritten.xml](../../reports/newman/API1-selfwritten.xml). SUT `eshop-sut` `85af3ba`, Newman 6.2.3. Thư mục API1 chạy sau cùng vì API1-EXT-013 khóa admin seed 180 giây.
+
+| Requests | Assertions | Pass | Fail | Ca PASS | Ca FAIL |
+|---|---|---|---|---|---|
+| 30 (gồm request dựng fixture) | 18 | 17 | 1 | 4 | 1 |
+
+| TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
+|---|---|---|---|---|
+| API1-EXT-011 | 3/3 | PASS | — | Cả hai trả 401 `{"error":"Invalid email or password"}`, không có token. |
+| API1-EXT-012 | 6/6 | PASS | — | SQLi ở email và mật khẩu đều trả 401, không token, không lộ lỗi CSDL. |
+| API1-EXT-013 | 3/3 | PASS | — | Admin sau 3 lượt sai nhận 403 "Tài khoản đã bị khóa…", giống user thường đang khóa. |
+| API1-EXT-014 | 3/3 | PASS | — | Khóa + mật khẩu đúng và khóa + sai đều 403 cùng thông điệp. |
+| API1-EXT-015 | 2/3 | FAIL | — | Hai lần login trong cùng một giây trả token trùng nhau (JWT chỉ có `iat` theo giây); token_1 dùng được với `/api/users/me` (200). SRS không quy định token phải khác nhau nên chưa coi là bug. |

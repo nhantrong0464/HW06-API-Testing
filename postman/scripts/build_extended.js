@@ -495,10 +495,209 @@ API3.push({ id: "API3-EXT-010", name: "Đơn user đã hủy không thể chuy�
     pm.test("API3-EXT-010 • admin chuyển canceled → shipping bị từ chối (HTTP " + pm.response.code + ")", () => pm.expect(pm.response.code).to.be.within(400, 499));
     ${statusIs("API3-EXT-010", "đọc lại", "t", "canceled")}` });
 
+// ================= Ca EXT tự viết (người làm bài soạn trong apis/*/03_extend.md, mục "Ca EXT tự viết") =================
+// Assertion bám cột Kỳ vọng của từng ca. API3-EXT-023 BLOCKED (SUT không có endpoint dashboard) nên không có request.
+const S1 = [], S2 = [], S3 = [];
+const JWT = `
+    const b64u = (o) => btoa(JSON.stringify(o)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
+    const dec = (s) => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)));`;
+const same = (id, a, b) => `pm.test("${id} • hai phản hồi cùng status (" + ${a}.code + " / " + ${b}.code + ")", () => pm.expect(${a}.code).to.equal(${b}.code));
+    pm.test("${id} • hai phản hồi cùng nội dung lỗi", () => pm.expect(JSON.stringify(${a}.json)).to.equal(JSON.stringify(${b}.json)));`;
+const cur = `({ code: pm.response.code, json: (() => { try { return pm.response.json(); } catch (_) { return null; } })(), text: pm.response.text() })`;
+
+S1.push({ id: "API1-EXT-011", name: "So sánh thông báo lỗi giữa email chưa đăng ký và sai mật khẩu", method: "POST", ct: J, auth: false, pre: `
+    const u = await H.newUser("EXT011"); H.save("u", u); H.save("tok", ""); H.save("route", "/api/login");
+    H.save("body", JSON.stringify({ email: "ghost." + Date.now() + "@test.local", password: "Hw06-ghost!A1" }));`,
+  test: `
+    const a = ${cur}; const u = H.load("u");
+    const b = await H.login(u.email, "Hw06-wrong!A1");
+    console.log("API1-EXT-011 quan sát: chưa đăng ký HTTP " + a.code + " " + JSON.stringify(a.json) + " | sai mật khẩu HTTP " + b.code + " " + JSON.stringify(b.json));
+    ${same("API1-EXT-011", "a", "b")}
+    pm.test("API1-EXT-011 • cả hai không cấp token", () => { pm.expect(a.text).to.not.match(/"token"/); pm.expect(b.text).to.not.match(/"token"/); });` });
+
+S1.push({ id: "API1-EXT-012", name: "Gửi chuỗi SQL injection qua HTTP vào email và mật khẩu", method: "POST", ct: J, auth: false, pre: `
+    const u = await H.newUser("EXT012"); H.save("u", u); H.save("tok", ""); H.save("route", "/api/login");
+    H.save("body", JSON.stringify({ email: "' OR 1=1 --", password: "Hw06-any!A1" }));`,
+  test: `
+    const a = ${cur}; const u = H.load("u");
+    const b = await H.login(u.email, "' OR 'a'='a");
+    for (const [k, r] of [["email", a], ["password", b]]) {
+      console.log("API1-EXT-012 quan sát (" + k + "): HTTP " + r.code);
+      pm.test("API1-EXT-012 • SQLi ở " + k + " bị từ chối 400/401 (HTTP " + r.code + ")", () => pm.expect([400, 401]).to.include(r.code));
+      pm.test("API1-EXT-012 • SQLi ở " + k + " không cấp token", () => pm.expect(r.text).to.not.match(/"token"/));
+      pm.test("API1-EXT-012 • SQLi ở " + k + " không lộ stack trace hay lỗi CSDL", () => { pm.expect(H.leaks(r.text)).to.equal(false); pm.expect(r.text).to.not.match(/SQLITE|syntax error/i); });
+    }` });
+
+S1.push({ id: "API1-EXT-013", name: "Kiểm tra khóa tài khoản áp dụng cho admin tương tự user thường", method: "POST", ct: J, auth: false, pre: `
+    const ae = H.env("adminEmail");
+    for (let i = 0; i < 3; i++) await H.login(ae, "Hw06-wrong-" + i + "!A1");
+    const u = await H.newUser("EXT013");
+    for (let i = 0; i < 3; i++) await H.login(u.email, "Hw06-wrong-" + i + "!A1");
+    H.save("ctl", await H.login(u.email, u.password));
+    H.save("tok", ""); H.save("route", "/api/login");
+    H.save("body", JSON.stringify({ email: ae, password: H.env("adminPassword") }));`,
+  test: `
+    const a = ${cur}; const c = H.load("ctl");
+    console.log("API1-EXT-013 quan sát: admin bị khóa HTTP " + a.code + " " + JSON.stringify(a.json) + " | user thường bị khóa HTTP " + c.code + " " + JSON.stringify(c.json));
+    pm.test("API1-EXT-013 • admin đang khóa không được cấp token", () => pm.expect(a.text).to.not.match(/"token"/));
+    pm.test("API1-EXT-013 • admin bị chặn bằng mã lỗi (HTTP " + a.code + ")", () => pm.expect(a.code).to.be.within(400, 499));
+    pm.test("API1-EXT-013 • admin bị chặn giống user thường đang khóa", () => { pm.expect(a.code).to.equal(c.code); pm.expect(JSON.stringify(a.json)).to.equal(JSON.stringify(c.json)); });` });
+
+S1.push({ id: "API1-EXT-014", name: "So sánh response khi tài khoản đang khóa với mật khẩu đúng và sai", method: "POST", ct: J, auth: false, pre: `
+    const u = await H.newUser("EXT014"); H.save("u", u);
+    for (let i = 0; i < 3; i++) await H.login(u.email, "Hw06-wrong-" + i + "!A1");
+    H.save("tok", ""); H.save("route", "/api/login");
+    H.save("body", JSON.stringify({ email: u.email, password: u.password }));`,
+  test: `
+    const a = ${cur}; const u = H.load("u");
+    const b = await H.login(u.email, "Hw06-wrong-x!A1");
+    console.log("API1-EXT-014 quan sát: khóa + đúng HTTP " + a.code + " " + JSON.stringify(a.json) + " | khóa + sai HTTP " + b.code + " " + JSON.stringify(b.json));
+    ${same("API1-EXT-014", "a", "b")}
+    pm.test("API1-EXT-014 • cả hai không cấp token", () => { pm.expect(a.text).to.not.match(/"token"/); pm.expect(b.text).to.not.match(/"token"/); });` });
+
+S1.push({ id: "API1-EXT-015", name: "Đăng nhập liên tiếp hai lần: tính duy nhất và hiệu lực token đầu", method: "POST", ct: J, auth: false, pre: `
+    const u = await H.newUser("EXT015"); H.save("u", u);
+    const l1 = await H.login(u.email, u.password); H.save("t1", l1.json && l1.json.token);
+    H.save("tok", ""); H.save("route", "/api/login");
+    H.save("body", JSON.stringify({ email: u.email, password: u.password }));`,
+  test: `
+    const t1 = pm.variables.get("t1"); const t2 = pm.response.json().token;
+    pm.test("API1-EXT-015 • lần 2 cấp token", () => pm.expect(t2).to.be.a("string"));
+    console.log("API1-EXT-015 quan sát: token_1 " + (t1 === t2 ? "TRÙNG" : "khác") + " token_2");
+    pm.test("API1-EXT-015 • token_1 và token_2 không trùng", () => pm.expect(t1).to.not.equal(t2));
+    const me = await H.call("GET", "/api/users/me", undefined, t1);
+    console.log("API1-EXT-015 quan sát: dùng token_1 gọi /api/users/me HTTP " + me.code);
+    pm.test("API1-EXT-015 • dùng token_1 theo chính sách phiên, không lỗi 500 (HTTP " + me.code + ")", () => pm.expect([200, 401, 403]).to.include(me.code));` });
+
+S2.push({ id: "API2-EXT-016", name: "Token user A nhưng user_id của user B đã hết lượt", method: "POST", ct: J, pre: `
+    const a = await H.newUser("EXT016A"); const b = await H.newUser("EXT016B");
+    await H.useCoupon(b, "SAVE10", 400000);
+    H.save("tok", a.token); H.save("route", "/api/apply-coupon");
+    H.save("body", JSON.stringify({ code: "SAVE10", total_amount: 400000, user_id: b.id }));`,
+  test: `
+    const r = ${cur};
+    console.log("API2-EXT-016 quan sát: HTTP " + r.code + " " + JSON.stringify(r.json));
+    pm.test("API2-EXT-016 • không lỗi 500", () => pm.expect(r.code).to.be.below(500));
+    pm.test("API2-EXT-016 • từ chối thao tác hộ (403/400) hoặc áp theo A, không dùng trạng thái hết lượt của B", () => {
+      if (r.code === 200) return;
+      pm.expect([400, 403]).to.include(r.code);
+      pm.expect(String(r.json && r.json.error)).to.not.match(/đã sử dụng mã này|giới hạn/i);
+    });` });
+
+S2.push({ id: "API2-EXT-017", name: "Nhiều điều kiện cùng sai: mã hết hạn và tổng dưới ngưỡng", method: "POST", ct: J, pre: `
+    const u = await H.newUser("EXT017");
+    H.save("tok", u.token); H.save("route", "/api/apply-coupon");
+    H.save("body", JSON.stringify({ code: "EXPIRED", total_amount: 50000, user_id: u.id }));`,
+  test: `
+    const r = ${cur};
+    console.log("API2-EXT-017 quan sát: HTTP " + r.code + " " + JSON.stringify(r.json) + " (SRS FR-09 không quy định thứ tự ưu tiên)");
+    pm.test("API2-EXT-017 • bị từ chối bằng lỗi 4xx, không 500 (HTTP " + r.code + ")", () => pm.expect(r.code).to.be.within(400, 499));
+    pm.test("API2-EXT-017 • body lỗi rõ ràng, không áp mã", () => { pm.expect(r.json && r.json.error).to.be.a("string"); pm.expect(r.json.discount_amount).to.be.undefined; });` });
+
+S2.push({ id: "API2-EXT-018", name: "Mã giảm cố định lớn hơn tổng giá trị đơn hàng", method: "POST", ct: J, pre: `
+    const adm = await H.admin(); const code = "HW06FIX" + Date.now();
+    const c = await H.ok("POST", "/api/admin/coupons", { code, type: "fixed", discount_value: 50000, min_order_amount: 0, expired_at: "2099-12-31", max_uses_per_user: 1 }, adm);
+    H.save("adm", adm); H.save("cid", String(c.id));
+    const u = await H.newUser("EXT018");
+    H.save("tok", u.token); H.save("route", "/api/apply-coupon");
+    H.save("body", JSON.stringify({ code, total_amount: 30000, user_id: u.id }));`,
+  test: `
+    const r = ${cur};
+    console.log("API2-EXT-018 quan sát: HTTP " + r.code + " " + JSON.stringify(r.json));
+    pm.test("API2-EXT-018 • áp mã thành công", () => pm.expect(r.code).to.equal(200));
+    pm.test("API2-EXT-018 • tổng thanh toán chặn ở 0, giảm tối đa bằng giá trị đơn", () => { pm.expect(r.json.final_amount).to.equal(0); pm.expect(r.json.discount_amount).to.equal(30000); });
+    await H.call("DELETE", "/api/admin/coupons/" + pm.variables.get("cid"), undefined, H.load("adm"));` });
+
+S2.push({ id: "API2-EXT-019", name: "Tổng đơn hàng rất lớn gần Number.MAX_SAFE_INTEGER", method: "POST", ct: J, pre: `
+    const u = await H.newUser("EXT019");
+    H.save("tok", u.token); H.save("route", "/api/apply-coupon");
+    H.save("body", JSON.stringify({ code: "BIGBUY", total_amount: Number.MAX_SAFE_INTEGER - 1000, user_id: u.id }));`,
+  test: `
+    const r = ${cur}; const total = Number.MAX_SAFE_INTEGER - 1000;
+    console.log("API2-EXT-019 quan sát: HTTP " + r.code + " " + r.text);
+    pm.test("API2-EXT-019 • không lỗi 500 (HTTP " + r.code + ")", () => pm.expect(r.code).to.be.below(500));
+    pm.test("API2-EXT-019 • kết quả chính xác hoặc lỗi giới hạn hợp lệ", () => {
+      if (r.code !== 200) { pm.expect(r.json && r.json.error).to.be.a("string"); return; }
+      pm.expect(Number.isSafeInteger(r.json.final_amount)).to.equal(true);
+      pm.expect(r.json.discount_amount).to.equal(50000);
+      pm.expect(r.json.final_amount).to.equal(total - 50000);
+    });` });
+
+S2.push({ id: "API2-EXT-020", name: "Token sai chữ ký hoặc token đã hết hạn", method: "POST", ct: J, pre: `${JWT}
+    const u = await H.newUser("EXT020"); const [h, p, s] = u.token.split(".");
+    const bad = h + "." + p + "." + (s.slice(0, -2) + (s.slice(-2) === "AA" ? "BB" : "AA"));
+    const pl = dec(p); pl.iat = 1600000000; pl.exp = 1600000600;
+    H.save("expired", h + "." + b64u(pl) + "." + s);
+    H.save("uid", String(u.id));
+    H.save("tok", bad); H.save("route", "/api/apply-coupon");
+    H.save("body", JSON.stringify({ code: "SAVE10", total_amount: 400000, user_id: u.id }));`,
+  test: `
+    const a = ${cur};
+    const b = await H.call("POST", "/api/apply-coupon", { code: "SAVE10", total_amount: 400000, user_id: Number(pm.variables.get("uid")) }, pm.variables.get("expired"));
+    for (const [k, r] of [["sai chữ ký", a], ["hết hạn (exp quá khứ, không ký lại được)", b]]) {
+      console.log("API2-EXT-020 quan sát (" + k + "): HTTP " + r.code);
+      pm.test("API2-EXT-020 • token " + k + " bị từ chối 401 (HTTP " + r.code + ") [bug #3]", () => pm.expect(r.code).to.equal(401));
+      pm.test("API2-EXT-020 • token " + k + " không được áp mã [bug #3]", () => pm.expect((r.json || {}).discount_amount).to.be.undefined);
+    }` });
+
+S3.push({ id: "API3-EXT-021", name: "Sửa payload JWT đổi role thành admin mà không ký lại", method: "PUT", ct: J, pre: `${JWT}
+    const adm = await H.admin(); const u = await H.newUser("EXT021"); const t = await H.order(u);
+    const [h, p, s] = u.token.split("."); const pl = dec(p); pl.role = "admin";
+    H.save("adm", adm); H.save("t", t);
+    ${put('h + "." + b64u(pl) + "." + s', "t", 'JSON.stringify({ status: "confirmed" })')}`,
+  test: `
+    console.log("API3-EXT-021 quan sát: HTTP " + pm.response.code + " " + pm.response.text());
+    pm.test("API3-EXT-021 • token giả mạo bị từ chối 401/403 (HTTP " + pm.response.code + ")", () => pm.expect([401, 403]).to.include(pm.response.code));
+    ${statusIs("API3-EXT-021", "đơn đọc lại", "t", "pending")}` });
+
+S3.push({ id: "API3-EXT-022", name: "Hai request đổi trạng thái cùng lúc trên một đơn", method: "GET", ct: J, pre: `
+    const adm = await H.admin(); const u = await H.newUser("EXT022"); const t = await H.order(u);
+    const route = "/api/admin/orders/" + t + "/status";
+    const [x, y] = await Promise.all([H.call("PUT", route, { status: "confirmed" }, adm), H.call("PUT", route, { status: "canceled" }, adm)]);
+    H.save("rx", String(x.code)); H.save("ry", String(y.code)); H.save("adm", adm); H.save("t", t);
+    H.save("tok", adm); H.save("route", "/api/admin/orders"); H.save("body", "");`,
+  test: `
+    const cx = Number(pm.variables.get("rx")), cy = Number(pm.variables.get("ry"));
+    const o = pm.response.json().find((z) => String(z.id) === String(H.load("t")));
+    console.log("API3-EXT-022 quan sát: confirmed HTTP " + cx + ", canceled HTTP " + cy + ", trạng thái cuối " + (o && o.status));
+    pm.test("API3-EXT-022 • đơn chốt ở một trạng thái hợp lệ", () => pm.expect(["confirmed", "canceled"]).to.include(o && o.status));
+    pm.test("API3-EXT-022 • đúng một request thắng (200), request thua nhận 409/400", () => {
+      const codes = [cx, cy].sort();
+      pm.expect(codes.filter((c) => c === 200).length).to.equal(1);
+      pm.expect([400, 409]).to.include(codes.find((c) => c !== 200));
+    });
+    pm.test("API3-EXT-022 • trạng thái cuối khớp request thắng", () => pm.expect(o.status).to.equal(cx === 200 && cy !== 200 ? "confirmed" : cy === 200 && cx !== 200 ? "canceled" : "(không xác định được request thắng)"));` });
+
+S3.push({ id: "API3-EXT-024", name: "User tự hủy đơn đang shipping qua endpoint hủy", method: "PUT", ct: J, pre: `
+    const adm = await H.admin(); const u = await H.newUser("EXT024"); const t = await H.order(u);
+    await H.move(adm, t, ["confirmed", "shipping"]);
+    H.save("adm", adm); H.save("t", t);
+    H.save("tok", u.token); H.save("route", "/api/orders/" + t + "/cancel"); H.save("body", "{}");`,
+  test: `
+    console.log("API3-EXT-024 quan sát: HTTP " + pm.response.code + " " + pm.response.text());
+    pm.test("API3-EXT-024 • user hủy đơn shipping bị từ chối 400/403 (HTTP " + pm.response.code + ")", () => pm.expect([400, 403]).to.include(pm.response.code));
+    ${statusIs("API3-EXT-024", "đơn đọc lại", "t", "shipping")}` });
+
+S3.push({ id: "API3-EXT-025", name: "Admin đổi trạng thái một đơn, đơn của user khác giữ nguyên", method: "PUT", ct: J, pre: `
+    const adm = await H.admin(); const a = await H.newUser("EXT025A"); const b = await H.newUser("EXT025B");
+    const o1 = await H.order(a, 410000); const o2 = await H.order(b, 420000);
+    H.save("before2", await H.read(adm, o2)); H.save("adm", adm); H.save("t", o1); H.save("t2", o2);
+    ${put("adm", "o1", 'JSON.stringify({ status: "confirmed" })')}`,
+  test: `
+    pm.test("API3-EXT-025 • cập nhật ord_1 thành công (HTTP " + pm.response.code + ")", () => pm.response.to.have.status(200));
+    ${statusIs("API3-EXT-025", "ord_1 đọc lại", "t", "confirmed")}
+    const before = H.load("before2"); const o2 = await H.read(H.load("adm"), H.load("t2"));
+    pm.test("API3-EXT-025 • ord_2 giữ nguyên trạng thái và dữ liệu", () => {
+      for (const k of ["id", "user_id", "total_amount", "status", "shipping_address"]) pm.expect(o2[k], k).to.equal(before[k]);
+    });` });
+
 const col = JSON.parse(fs.readFileSync(FILE, "utf8"));
-col.item = col.item.filter((f) => !/-Extended$/.test(f.name));
+col.item = col.item.filter((f) => !/-(Extended|SelfWritten)$/.test(f.name));
 for (const [name, list] of [["API1-Extended", API1], ["API2-Extended", API2], ["API3-Extended", API3]]) {
   col.item.push({ name, description: "Ca P-17, ca sửa G3-9 và ca EXT. Sinh bởi postman/scripts/build_extended.js.", item: list.map(item) });
+}
+for (const [name, list] of [["API1-SelfWritten", S1], ["API2-SelfWritten", S2], ["API3-SelfWritten", S3]]) {
+  col.item.push({ name, description: "Ca EXT tự viết (mục \"Ca EXT tự viết\" trong apis/*/03_extend.md). API1-EXT-013 khóa admin seed 180 giây: chạy thư mục này sau cùng.", item: list.map(item) });
 }
 for (const k of ["tok", "route", "body"]) if (!col.variable.some((v) => v.key === k)) col.variable.push({ key: k, value: "" });
 fs.writeFileSync(FILE, JSON.stringify(col, null, 2) + "\n");

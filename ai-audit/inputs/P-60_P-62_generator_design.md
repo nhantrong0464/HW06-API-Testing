@@ -17,16 +17,16 @@ AI hỗ trợ diễn đạt D1–D9 từ thiết kế, sơ đồ Mermaid và pse
 | D5 | Thứ tự bước; bước nào ứng với kỹ thuật nào (EP/BVA, state, security, schema) | Tôi đọc giao diện và yêu cầu (P-10), dựng EP/BVA và bảng quyết định (P-11), cạnh trạng thái (P-12), kiểm tra phòng thủ (P-13) và schema (P-14). Sau đó sinh ca (P-15), rà trùng và lập ma trận phủ (P-16). Ca bổ sung ở P-17 được đối chiếu lại trước khi duyệt. | §4 |
 | D6 | Điểm human-in-the-loop: dừng ở đâu, người duyệt cái gì, tiêu chí cho qua | Tôi duyệt ba lần. Lần đầu chốt yêu cầu và fixture. Lần hai xác nhận khoảng trống cần bổ sung. Lần cuối kiểm expected và khả năng tái lập fixture trước khi xuất Postman. | §4 |
 | D7 | Chống hallucination: ràng buộc expected vào FR/SEC thế nào, xử lý chỗ SRS im lặng | Mỗi kết quả dùng để chấm phải truy được về yêu cầu hoặc đặc tả. Khi tài liệu chưa quy định mã lỗi hay schema, tôi ghi mẫu quan sát riêng và chấm phần hành vi nghiệp vụ đã có căn cứ. | §5 |
-| D8 | Đo chất lượng: độ phủ (đếm theo gì), tỉ lệ VALID sau audit, số TC tự thêm | Tôi đo tỷ lệ FR/SEC được ca đã duyệt bao phủ, rồi đếm lớp tương đương, điểm biên và cạnh trạng thái theo mẫu số riêng. Tôi tính tỷ lệ VALID theo từng nhóm ca đã audit. Nhóm EXT đợt hai có 5 ca/API do AI hỗ trợ; số ca tự viết được xác nhận là 0/0/0. Kết quả thực thi được thống kê riêng. | §5 |
+| D8 | Đo chất lượng: độ phủ (đếm theo gì), tỉ lệ VALID sau audit, số TC tự thêm | Tôi đo tỷ lệ FR/SEC được ca đã duyệt bao phủ, rồi đếm lớp tương đương, điểm biên và cạnh trạng thái theo mẫu số riêng. Tôi tính tỷ lệ VALID theo từng nhóm ca đã audit. Nhóm EXT đợt hai có 5 ca/API do AI hỗ trợ; nhóm EXT tự viết có 15 ca (5/5/5), tự soạn nội dung, ý tưởng tham khảo gợi ý của AI; 8 PASS, 6 FAIL, 1 BLOCKED. Kết quả thực thi được thống kê riêng. | §5 |
 | D9 | Giới hạn đã biết (vd không chạy được SUT, không biết dữ liệu thật) | Kết quả phụ thuộc vào đặc tả và khả năng dựng lại fixture. Đồng hồ thật có thể làm nhiễu ca sát biên. Response mẫu có thể phản ánh lỗi SUT, vì vậy tôi xác minh căn cứ và dữ liệu trước khi kết luận. | §6 |
 
 Số liệu thực tế có thể dùng làm baseline cho D8 (điền sau khi audit xong):
 
 | API | TC AI | VALID | INVALID | INCOMPLETE | TC tự thêm | Bug tìm được bởi TC AI / tự thêm |
 |---|---|---|---|---|---|---|
-| API1 | 40 | 7 | 0 | 33 | 0 (8 EXT có AI hỗ trợ: 3 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-004 (TC-037), BUG-005 (P-17 TC-042). EXT có AI hỗ trợ: BUG-006 từ EXT-003/004 (đợt 1), có quan sát bổ sung ở EXT-007 (đợt 2). Tự viết: 0. |
-| API2 | 40 | 11 | 0 | 29 | 0 (9 EXT có AI hỗ trợ: 4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-001 (TC-001), BUG-002 (TC-018), BUG-003 một phần, BUG-005 (P-17 TC-041…043). Tự viết: 0. |
-| API3 | 42 | 11 | 1 | 30 | 0 (9 EXT có AI hỗ trợ: 4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-008 (TC-019 chạy bản sửa G3-9), quan sát thêm BUG-005 (P-17 TC-050). EXT có AI hỗ trợ: BUG-007 từ EXT-001 (đợt 1). Tự viết: 0. |
+| API1 | 40 | 7 | 0 | 33 | 5 tự viết (EXT-011…015); ngoài ra 8 EXT có AI hỗ trợ (3 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-004 (TC-037), BUG-005 (P-17 TC-042). EXT có AI hỗ trợ: BUG-006 từ EXT-003/004 (đợt 1), có quan sát bổ sung ở EXT-007 (đợt 2). Tự viết: không phát hiện bug mới (API1-EXT-015 FAIL là quan sát, SRS không quy định). |
+| API2 | 40 | 11 | 0 | 29 | 5 tự viết (EXT-016…020); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-001 (TC-001), BUG-002 (TC-018), BUG-003 một phần, BUG-005 (P-17 TC-041…043). Tự viết: CAND-05 (API2-EXT-016), tái hiện BUG-003 (API2-EXT-020). |
+| API3 | 42 | 11 | 1 | 30 | 5 tự viết (EXT-021…025); ngoài ra 9 EXT có AI hỗ trợ (4 đợt 1, 5 đợt 2, chưa tính) | TC AI: BUG-008 (TC-019 chạy bản sửa G3-9), quan sát thêm BUG-005 (P-17 TC-050). EXT có AI hỗ trợ: BUG-007 từ EXT-001 (đợt 1). Tự viết: CAND-06 (API3-EXT-024). |
 
 - [x] Sơ đồ đã tự vẽ, lưu trong `agent-skill/diagram/` (PNG + nguồn) — **trước** khi chạy P-60
 - Đoạn dán vào P-60: bảng D1–D9 (không dán sơ đồ).

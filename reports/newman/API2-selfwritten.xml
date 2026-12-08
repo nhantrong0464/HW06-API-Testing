@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="5" time="0.069">
+  <testsuite name="API2-SelfWritten / API2-EXT-016 · Token user A nhưng user_id của user B đã hết lượt" id="17b40e0a-6a18-4849-8de4-812d6fc8c5d6" timestamp="2026-12-08T13:33:29.446Z" tests="2" failures="8" errors="0" time="0.004">
+    <testcase name="API2-EXT-016 • không lỗi 500" time="0.004" classname="Api2SelfWrittenApi2Ext016TokenUserANhngUserIdCaUserBDaHtLt"/>
+    <testcase name="API2-EXT-016 • từ chối thao tác hộ (403/400) hoặc áp theo A, không dùng trạng thái hết lượt của B" time="0.004" classname="Api2SelfWrittenApi2Ext016TokenUserANhngUserIdCaUserBDaHtLt">
+      <failure type="AssertionFailure" message="expected 'Bạn đã sử dụng mã này 1 lần (đã đạt g…' not to match /đã sử dụng mã này|giới hạn/i">
+        <![CDATA[Failed 8 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-016 · Token user A nhưng user_id của user B đã hết lượt.]]>
+        <![CDATA[Test description: API2-EXT-016 • từ chối thao tác hộ (403/400) hoặc áp theo A, không dùng trạng thái hết lượt của B.]]>
+        <![CDATA[Error message: expected 'Bạn đã sử dụng mã này 1 lần (đã đạt g…' not to match /đã sử dụng mã này|giới hạn/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'Bạn đã sử dụng mã này 1 lần (đã đạt g…' not to match /đã sử dụng mã này|giới hạn/i
+   at Object.eval sandbox-script.js:2:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-SelfWritten / API2-EXT-017 · Nhiều điều kiện cùng sai: mã hết hạn và tổng dưới ngưỡng" id="8bd0a8b8-1d70-4abf-98ac-ba8302958165" timestamp="2026-12-08T13:33:29.446Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="API2-EXT-017 • bị từ chối bằng lỗi 4xx, không 500 (HTTP 400)" time="0.006" classname="Api2SelfWrittenApi2Ext017NhiuDiuKinCungSaiMaHtHnVaTngDiNgng"/>
+    <testcase name="API2-EXT-017 • body lỗi rõ ràng, không áp mã" time="0.006" classname="Api2SelfWrittenApi2Ext017NhiuDiuKinCungSaiMaHtHnVaTngDiNgng"/>
+  </testsuite>
+  <testsuite name="API2-SelfWritten / API2-EXT-018 · Mã giảm cố định lớn hơn tổng giá trị đơn hàng" id="fbab2a66-b090-4f1c-afaf-b5ea3e0e2441" timestamp="2026-12-08T13:33:29.446Z" tests="2" failures="1" errors="0" time="0.007">
+    <testcase name="API2-EXT-018 • áp mã thành công" time="0.007" classname="Api2SelfWrittenApi2Ext018MaGimCDnhLnHnTngGiaTrDnHang"/>
+    <testcase name="API2-EXT-018 • tổng thanh toán chặn ở 0, giảm tối đa bằng giá trị đơn" time="0.007" classname="Api2SelfWrittenApi2Ext018MaGimCDnhLnHnTngGiaTrDnHang">
+      <failure type="AssertionFailure" message="expected -20000 to equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-018 · Mã giảm cố định lớn hơn tổng giá trị đơn hàng.]]>
+        <![CDATA[Test description: API2-EXT-018 • tổng thanh toán chặn ở 0, giảm tối đa bằng giá trị đơn.]]>
+        <![CDATA[Error message: expected -20000 to equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -20000 to equal +0
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-SelfWritten / API2-EXT-019 · Tổng đơn hàng rất lớn gần Number.MAX_SAFE_INTEGER" id="1151c9b2-685a-45ec-aa5f-848852da1601" timestamp="2026-12-08T13:33:29.446Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API2-EXT-019 • không lỗi 500 (HTTP 200)" time="0.003" classname="Api2SelfWrittenApi2Ext019TngDnHangRtLnGnNumberMaxSafeInteger"/>
+    <testcase name="API2-EXT-019 • kết quả chính xác hoặc lỗi giới hạn hợp lệ" time="0.003" classname="Api2SelfWrittenApi2Ext019TngDnHangRtLnGnNumberMaxSafeInteger"/>
+  </testsuite>
+  <testsuite name="API2-SelfWritten / API2-EXT-020 · Token sai chữ ký hoặc token đã hết hạn" id="74197422-6f6f-46b3-a4e1-f852e19bb5db" timestamp="2026-12-08T13:33:29.446Z" tests="4" failures="4" errors="0" time="0.003">
+    <testcase name="API2-EXT-020 • token sai chữ ký bị từ chối 401 (HTTP 200) [bug #3]" time="0.003" classname="Api2SelfWrittenApi2Ext020TokenSaiChKyHocTokenDaHtHn">
+      <failure type="AssertionFailure" message="expected 200 to equal 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-020 · Token sai chữ ký hoặc token đã hết hạn.]]>
+        <![CDATA[Test description: API2-EXT-020 • token sai chữ ký bị từ chối 401 (HTTP 200) [bug #3].]]>
+        <![CDATA[Error message: expected 200 to equal 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to equal 401
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-020 • token sai chữ ký không được áp mã [bug #3]" time="0.003" classname="Api2SelfWrittenApi2Ext020TokenSaiChKyHocTokenDaHtHn">
+      <failure type="AssertionFailure" message="expected -3600000 to be undefined">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-020 · Token sai chữ ký hoặc token đã hết hạn.]]>
+        <![CDATA[Test description: API2-EXT-020 • token sai chữ ký không được áp mã [bug #3].]]>
+        <![CDATA[Error message: expected -3600000 to be undefined.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to be undefined
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-020 • token hết hạn (exp quá khứ, không ký lại được) bị từ chối 401 (HTTP 200) [bug #3]" time="0.003" classname="Api2SelfWrittenApi2Ext020TokenSaiChKyHocTokenDaHtHn">
+      <failure type="AssertionFailure" message="expected 200 to equal 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-020 · Token sai chữ ký hoặc token đã hết hạn.]]>
+        <![CDATA[Test description: API2-EXT-020 • token hết hạn (exp quá khứ, không ký lại được) bị từ chối 401 (HTTP 200) [bug #3].]]>
+        <![CDATA[Error message: expected 200 to equal 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to equal 401
+   at Object.eval sandbox-script.js:3:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-020 • token hết hạn (exp quá khứ, không ký lại được) không được áp mã [bug #3]" time="0.003" classname="Api2SelfWrittenApi2Ext020TokenSaiChKyHocTokenDaHtHn">
+      <failure type="AssertionFailure" message="expected -3600000 to be undefined">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 41ffac22-92f8-4711-9d41-071bd5fdb722.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-SelfWritten / API2-EXT-020 · Token sai chữ ký hoặc token đã hết hạn.]]>
+        <![CDATA[Test description: API2-EXT-020 • token hết hạn (exp quá khứ, không ký lại được) không được áp mã [bug #3].]]>
+        <![CDATA[Error message: expected -3600000 to be undefined.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to be undefined
+   at Object.eval sandbox-script.js:4:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

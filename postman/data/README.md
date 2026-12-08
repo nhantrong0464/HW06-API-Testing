@@ -34,3 +34,7 @@ Nguồn tham khảo [Postman Newman command reference](https://learning.postman.
 ## Kiểm tra cấu hình
 
 Đã đối chiếu 122 mã TC giữa bảng Markdown và CSV, kiểm tra 39 liên kết audit và chạy thử script collection với response mô phỏng. Cả 9 lượt mô phỏng, gồm 3 ca luồng chính và 6 dòng CSV, hoàn thành 39 assertion. Kết quả này xác nhận cấu hình script và ánh xạ dữ liệu trong mô phỏng. Kết quả API thật và Newman cần được thu từ lần chạy SUT với MSSV và tài khoản fixture đã cấu hình.
+
+## Thư mục *-SelfWritten
+
+`API1-SelfWritten`, `API2-SelfWritten`, `API3-SelfWritten` chứa 14 ca EXT tự viết (API3-EXT-023 BLOCKED, không có request), cũng sinh bởi `postman/scripts/build_extended.js`. Chạy `API1-SelfWritten` sau cùng: API1-EXT-013 khóa tài khoản admin seed 180 giây. CI không chạy các thư mục này.

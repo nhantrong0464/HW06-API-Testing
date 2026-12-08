@@ -46,6 +46,10 @@ Collection thực thi có environment local/CI, pre-request gắn X-Student-Id, 
 | API2-Extended (08/12) | 66 | 29 | 14 | 15 |
 | API3-Extended (08/12) | 246 | 78 | 74 | 4 |
 | **Tổng 08/12** | **371** | **134** | **109** | **25** |
+| API1-SelfWritten (08/12) | 30 | 18 | 17 | 1 |
+| API2-SelfWritten (08/12) | 24 | 12 | 6 | 6 |
+| API3-SelfWritten (08/12) | 32 | 10 | 6 | 4 |
+| **Tổng ca tự viết** | **86** | **40** | **29** | **11** |
 
 Số request có bước dựng fixture. CI chạy scope luồng chính và bỏ qua hai assertion gắn known bug trong lần pass. Lần demo thứ hai chủ động tạo một ca fail bằng cách đổi kỳ vọng HTTP của API3-TC-003. [CI/CD report](../reports/cicd/cicd_report.md), [Run A](https://github.com/nhantrong0464/HW06-API-Testing/actions/runs/47760785094), [Run B](https://github.com/nhantrong0464/HW06-API-Testing/actions/runs/47760901778)
 
@@ -70,14 +74,14 @@ Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu r
 
 ## 9. Test summary
 
-| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (đã audit) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 14 | 9 | 5 | 3 |
-| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 14 | 3 | 11 | 4 |
-| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 33 | 31 | 2 | 3 |
-| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **61** | **43** | **18** | **8** |
+| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (đã audit) | EXT đề xuất (AI hỗ trợ) | EXT tự viết | TC có Newman | TC pass | TC fail | Bug |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 5 | 19 | 13 | 6 | 3 |
+| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 5 | 19 | 5 | 14 | 4 |
+| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 5 | 37 | 33 | 4 | 3 |
+| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **15** | **75** | **51** | **24** | **8** |
 
-TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 bug mới, đã lập issue #5…#8 (BUG-005…008: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Cột Bug đếm bug theo API; BUG-005 xuất hiện ở cả ba API nên tổng là 8 bug duy nhất. Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Nhóm EXT đợt hai có 15 ca do AI hỗ trợ (5/5/5). Đối chiếu P-25 trong ba file 03_extend.md cho thấy 10 dự đoán khớp và 5 khớp một phần. Số ca tự viết được xác nhận là 0/0/0. BUG-006 được ghi nhận ở API1-EXT-003/004 đợt đầu, với quan sát bổ sung ở API1-EXT-007 đợt hai. BUG-007 được ghi nhận ở API3-EXT-001 đợt đầu. [Workbook](../excel/HW06_TestCases.xlsx)
+TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 bug mới, đã lập issue #5…#8 (BUG-005…008: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Cột Bug đếm bug theo API; BUG-005 xuất hiện ở cả ba API nên tổng là 8 bug duy nhất. Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Nhóm EXT đợt hai có 15 ca do AI hỗ trợ (5/5/5). Đối chiếu P-25 trong ba file 03_extend.md cho thấy 10 dự đoán khớp và 5 khớp một phần. Nhóm EXT tự viết có 15 ca (5/5/5: API1-EXT-011…015, API2-EXT-016…020, API3-EXT-021…025), do người làm bài tự soạn nội dung, ý tưởng hướng kiểm thử tham khảo gợi ý của AI. Lần chạy thư mục `API*-SelfWritten` ngày 08/12/2026: 86 request, 40 assertion với 29 pass, 11 fail; 8 ca PASS, 6 ca FAIL, API3-EXT-023 BLOCKED vì SUT không có endpoint dashboard. Ca tự viết phát hiện 2 ứng viên bug chưa lập issue: CAND-05 (apply-coupon lấy `user_id` từ body thay vì token, API2-EXT-016) và CAND-06 (user hủy được đơn đang shipping, API3-EXT-024); API2-EXT-020 tái hiện BUG-003. BUG-006 được ghi nhận ở API1-EXT-003/004 đợt đầu, với quan sát bổ sung ở API1-EXT-007 đợt hai. BUG-007 được ghi nhận ở API3-EXT-001 đợt đầu. [Workbook](../excel/HW06_TestCases.xlsx)
 
 ## Phụ lục
 

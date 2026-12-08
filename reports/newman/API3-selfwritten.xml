@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="4" time="0.070">
+  <testsuite name="API3-SelfWritten / API3-EXT-021 · Sửa payload JWT đổi role thành admin mà không ký lại" id="c606f965-7df6-4727-ab91-622dc8ec2875" timestamp="2026-12-08T13:33:32.340Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="API3-EXT-021 • token giả mạo bị từ chối 401/403 (HTTP 403)" time="0.007" classname="Api3SelfWrittenApi3Ext021SaPayloadJwtDiRoleThanhAdminMaKhongKyLi"/>
+    <testcase name="API3-EXT-021 • đơn đọc lại là pending" time="0.007" classname="Api3SelfWrittenApi3Ext021SaPayloadJwtDiRoleThanhAdminMaKhongKyLi"/>
+  </testsuite>
+  <testsuite name="API3-SelfWritten / API3-EXT-022 · Hai request đổi trạng thái cùng lúc trên một đơn" id="5fbff83f-3293-4008-bb57-e1fdbbbdd034" timestamp="2026-12-08T13:33:32.340Z" tests="3" failures="14" errors="0" time="0.008">
+    <testcase name="API3-EXT-022 • đơn chốt ở một trạng thái hợp lệ" time="0.008" classname="Api3SelfWrittenApi3Ext022HaiRequestDiTrngThaiCungLucTrenMtDn"/>
+    <testcase name="API3-EXT-022 • đúng một request thắng (200), request thua nhận 409/400" time="0.008" classname="Api3SelfWrittenApi3Ext022HaiRequestDiTrngThaiCungLucTrenMtDn">
+      <failure type="AssertionFailure" message="expected 2 to equal 1">
+        <![CDATA[Failed 7 times.]]>
+        <![CDATA[Collection JSON ID: 5764dda7-059c-4ae0-8cce-c927e3e05fc1.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-SelfWritten / API3-EXT-022 · Hai request đổi trạng thái cùng lúc trên một đơn.]]>
+        <![CDATA[Test description: API3-EXT-022 • đúng một request thắng (200), request thua nhận 409/400.]]>
+        <![CDATA[Error message: expected 2 to equal 1.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 2 to equal 1
+   at Object.eval sandbox-script.js:2:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API3-EXT-022 • trạng thái cuối khớp request thắng" time="0.008" classname="Api3SelfWrittenApi3Ext022HaiRequestDiTrngThaiCungLucTrenMtDn">
+      <failure type="AssertionFailure" message="expected 'canceled' to equal '(không xác định được request thắng)'">
+        <![CDATA[Failed 7 times.]]>
+        <![CDATA[Collection JSON ID: 5764dda7-059c-4ae0-8cce-c927e3e05fc1.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-SelfWritten / API3-EXT-022 · Hai request đổi trạng thái cùng lúc trên một đơn.]]>
+        <![CDATA[Test description: API3-EXT-022 • trạng thái cuối khớp request thắng.]]>
+        <![CDATA[Error message: expected 'canceled' to equal '(không xác định được request thắng)'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to equal '(không xác định được request thắng)'
+   at Object.eval sandbox-script.js:3:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API3-SelfWritten / API3-EXT-024 · User tự hủy đơn đang shipping qua endpoint hủy" id="2f3a41cc-27e6-4543-a420-55a7da1b95cd" timestamp="2026-12-08T13:33:32.340Z" tests="2" failures="2" errors="0" time="0.004">
+    <testcase name="API3-EXT-024 • user hủy đơn shipping bị từ chối 400/403 (HTTP 200)" time="0.004" classname="Api3SelfWrittenApi3Ext024UserTHyDnDangShippingQuaEndpointHy">
+      <failure type="AssertionFailure" message="expected [ 400, 403 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 5764dda7-059c-4ae0-8cce-c927e3e05fc1.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-SelfWritten / API3-EXT-024 · User tự hủy đơn đang shipping qua endpoint hủy.]]>
+        <![CDATA[Test description: API3-EXT-024 • user hủy đơn shipping bị từ chối 400/403 (HTTP 200).]]>
+        <![CDATA[Error message: expected [ 400, 403 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400, 403 ] to include 200
+   at Object.eval sandbox-script.js:1:3).]]>
+      </failure>
+    </testcase>
+    <testcase name="API3-EXT-024 • đơn đọc lại là shipping" time="0.004" classname="Api3SelfWrittenApi3Ext024UserTHyDnDangShippingQuaEndpointHy">
+      <failure type="AssertionFailure" message="expected 'canceled' to equal 'shipping'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 5764dda7-059c-4ae0-8cce-c927e3e05fc1.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-SelfWritten / API3-EXT-024 · User tự hủy đơn đang shipping qua endpoint hủy.]]>
+        <![CDATA[Test description: API3-EXT-024 • đơn đọc lại là shipping.]]>
+        <![CDATA[Error message: expected 'canceled' to equal 'shipping'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to equal 'shipping'
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API3-SelfWritten / API3-EXT-025 · Admin đổi trạng thái một đơn, đơn của user khác giữ nguyên" id="2da6e228-a6c7-4215-ad65-7338008aab47" timestamp="2026-12-08T13:33:32.340Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-025 • cập nhật ord_1 thành công (HTTP 200)" time="0.003" classname="Api3SelfWrittenApi3Ext025AdminDiTrngThaiMtDnDnCaUserKhacGiNguyen"/>
+    <testcase name="API3-EXT-025 • ord_1 đọc lại là confirmed" time="0.003" classname="Api3SelfWrittenApi3Ext025AdminDiTrngThaiMtDnDnCaUserKhacGiNguyen"/>
+    <testcase name="API3-EXT-025 • ord_2 giữ nguyên trạng thái và dữ liệu" time="0.003" classname="Api3SelfWrittenApi3Ext025AdminDiTrngThaiMtDnDnCaUserKhacGiNguyen"/>
+  </testsuite>
+</testsuites>

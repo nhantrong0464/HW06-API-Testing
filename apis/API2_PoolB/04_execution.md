@@ -49,3 +49,21 @@
 | API2-EXT-005 | — | BLOCKED | — | Không có API tạo hoặc vô hiệu hóa mã (`is_active = 0`); seed không có mã inactive. |
 
 BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi là ứng viên CAND-01…04); xem [bug report](../../bugs/bug_report.md).
+
+## Lần chạy 2026-12-08 · ca EXT tự viết
+
+- Thư mục `API2-SelfWritten`, sinh bởi [build_extended.js](../../postman/scripts/build_extended.js); assertion bám cột Kỳ vọng trong [03_extend.md](03_extend.md#ca-ext-tự-viết). Mỗi ca dùng user mới đăng ký.
+- Lệnh: `newman run postman/collections/HW06.postman_collection.json -e postman/environments/local.postman_environment.json --folder API2-SelfWritten --env-var studentId=<StudentID> --env-var userPassword=... --env-var adminPassword=... -r cli,htmlextra,junit --reporter-htmlextra-skipSensitiveData --reporter-htmlextra-export reports/newman/API2-selfwritten.html --reporter-junit-export reports/newman/API2-selfwritten.xml`
+- Báo cáo: [API2-selfwritten.html](../../reports/newman/API2-selfwritten.html), JUnit [API2-selfwritten.xml](../../reports/newman/API2-selfwritten.xml). SUT `eshop-sut` `85af3ba`, Newman 6.2.3.
+
+| Requests | Assertions | Pass | Fail | Ca PASS | Ca FAIL |
+|---|---|---|---|---|---|
+| 24 (gồm request dựng fixture) | 12 | 6 | 6 | 2 | 3 |
+
+| TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
+|---|---|---|---|---|
+| API2-EXT-016 | 1/2 | FAIL | CAND-05 | Token A + `user_id` của B: 400 "Bạn đã sử dụng mã này 1 lần". Server dùng `user_id` trong body thay vì người dùng trong token. |
+| API2-EXT-017 | 2/2 | PASS | — | 400 "Đơn hàng chưa đủ giá trị tối thiểu…": SUT báo lỗi ngưỡng trước lỗi hết hạn. FR-09 không quy định thứ tự ưu tiên. |
+| API2-EXT-018 | 1/2 | FAIL | — | Mã fixed 50000 trên đơn 30000: 200, `final_amount` -20000. Công thức FR-09 (`final = total - discount`) không quy định chặn ở 0 nên chưa coi là bug. |
+| API2-EXT-019 | 2/2 | PASS | — | BIGBUY với tổng 9007199254739991: giảm 50000, còn 9007199254689991, chính xác. |
+| API2-EXT-020 | 0/4 | FAIL | BUG-003 | Token sai chữ ký và token có `exp` quá khứ (không ký lại được) đều được áp mã (200). |

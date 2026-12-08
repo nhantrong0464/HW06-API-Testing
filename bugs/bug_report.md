@@ -339,3 +339,12 @@ HTTP 200:
 
 ### Evidence
 Newman report `reports/newman/API3-extended.html`; `apis/API3_PoolC/04_execution.md` (mục Lần chạy 2026-12-08).
+
+## Ứng viên chưa báo cáo
+
+Phát hiện bởi ca EXT tự viết trong lần chạy Newman 2026-12-08 (thư mục `API*-SelfWritten`). Chưa lập GitHub Issue; người làm bài quyết định có báo cáo hay không.
+
+| ID | API | Hiện tượng | Ca phát hiện | Căn cứ có thể dùng | Ghi chú |
+|---|---|---|---|---|---|
+| CAND-05 | API2 | Gửi token của user A kèm `user_id` của user B: server kiểm lượt dùng theo B (400 "Bạn đã sử dụng mã này 1 lần"). Server lấy `user_id` từ body, không từ token, nên có thể dò hoặc dùng hạn mức của người khác. | API2-EXT-016 | FR-09 C5 (lượt dùng tính theo user đăng nhập), SEC-02 | Liên quan BUG-003 (không kiểm JWT). |
+| CAND-06 | API3 (endpoint hủy của user) | User tự hủy được đơn đang `shipping` qua `PUT /api/orders/:id/cancel` (200, đơn chuyển canceled). | API3-EXT-024 | FR-10: "Khi đơn hàng đã ở trạng thái `shipping`, User không được phép tự hủy" | Lỗi ở endpoint hủy của user, không phải API3 admin. |

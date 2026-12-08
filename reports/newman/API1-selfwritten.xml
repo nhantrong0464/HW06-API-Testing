@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="5" time="0.098">
+  <testsuite name="API1-SelfWritten / API1-EXT-011 · So sánh thông báo lỗi giữa email chưa đăng ký và sai mật khẩu" id="213d244a-9d2c-40c9-b8fe-13a308fb93d7" timestamp="2026-12-08T13:33:35.931Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API1-EXT-011 • hai phản hồi cùng status (401 / 401)" time="0.004" classname="Api1SelfWrittenApi1Ext011SoSanhThongBaoLiGiaEmailChaDangKyVaSaiMtKhu"/>
+    <testcase name="API1-EXT-011 • hai phản hồi cùng nội dung lỗi" time="0.004" classname="Api1SelfWrittenApi1Ext011SoSanhThongBaoLiGiaEmailChaDangKyVaSaiMtKhu"/>
+    <testcase name="API1-EXT-011 • cả hai không cấp token" time="0.004" classname="Api1SelfWrittenApi1Ext011SoSanhThongBaoLiGiaEmailChaDangKyVaSaiMtKhu"/>
+  </testsuite>
+  <testsuite name="API1-SelfWritten / API1-EXT-012 · Gửi chuỗi SQL injection qua HTTP vào email và mật khẩu" id="7943c110-79c4-4b20-8405-b45df8631207" timestamp="2026-12-08T13:33:35.931Z" tests="6" failures="0" errors="0" time="0.004">
+    <testcase name="API1-EXT-012 • SQLi ở email bị từ chối 400/401 (HTTP 401)" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+    <testcase name="API1-EXT-012 • SQLi ở email không cấp token" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+    <testcase name="API1-EXT-012 • SQLi ở email không lộ stack trace hay lỗi CSDL" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+    <testcase name="API1-EXT-012 • SQLi ở password bị từ chối 400/401 (HTTP 401)" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+    <testcase name="API1-EXT-012 • SQLi ở password không cấp token" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+    <testcase name="API1-EXT-012 • SQLi ở password không lộ stack trace hay lỗi CSDL" time="0.004" classname="Api1SelfWrittenApi1Ext012GiChuiSqlInjectionQuaHttpVaoEmailVaMtKhu"/>
+  </testsuite>
+  <testsuite name="API1-SelfWritten / API1-EXT-013 · Kiểm tra khóa tài khoản áp dụng cho admin tương tự user thường" id="098ae0aa-2127-48c6-861b-baa6bb790508" timestamp="2026-12-08T13:33:35.931Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="API1-EXT-013 • admin đang khóa không được cấp token" time="0.008" classname="Api1SelfWrittenApi1Ext013KimTraKhoaTaiKhonApDngChoAdminTngTUserThng"/>
+    <testcase name="API1-EXT-013 • admin bị chặn bằng mã lỗi (HTTP 403)" time="0.008" classname="Api1SelfWrittenApi1Ext013KimTraKhoaTaiKhonApDngChoAdminTngTUserThng"/>
+    <testcase name="API1-EXT-013 • admin bị chặn giống user thường đang khóa" time="0.008" classname="Api1SelfWrittenApi1Ext013KimTraKhoaTaiKhonApDngChoAdminTngTUserThng"/>
+  </testsuite>
+  <testsuite name="API1-SelfWritten / API1-EXT-014 · So sánh response khi tài khoản đang khóa với mật khẩu đúng và sai" id="6ac62055-ea04-4240-b0c7-ac7aeec5c34a" timestamp="2026-12-08T13:33:35.931Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="API1-EXT-014 • hai phản hồi cùng status (403 / 403)" time="0.002" classname="Api1SelfWrittenApi1Ext014SoSanhResponseKhiTaiKhonDangKhoaViMtKhuDungVaSai"/>
+    <testcase name="API1-EXT-014 • hai phản hồi cùng nội dung lỗi" time="0.002" classname="Api1SelfWrittenApi1Ext014SoSanhResponseKhiTaiKhonDangKhoaViMtKhuDungVaSai"/>
+    <testcase name="API1-EXT-014 • cả hai không cấp token" time="0.002" classname="Api1SelfWrittenApi1Ext014SoSanhResponseKhiTaiKhonDangKhoaViMtKhuDungVaSai"/>
+  </testsuite>
+  <testsuite name="API1-SelfWritten / API1-EXT-015 · Đăng nhập liên tiếp hai lần: tính duy nhất và hiệu lực token đầu" id="47bcafbb-5f8b-4ea1-b845-8a97ac6567da" timestamp="2026-12-08T13:33:35.931Z" tests="3" failures="1" errors="0" time="0.008">
+    <testcase name="API1-EXT-015 • lần 2 cấp token" time="0.008" classname="Api1SelfWrittenApi1Ext015DangNhpLienTipHaiLnTinhDuyNhtVaHiuLcTokenDu"/>
+    <testcase name="API1-EXT-015 • token_1 và token_2 không trùng" time="0.008" classname="Api1SelfWrittenApi1Ext015DangNhpLienTipHaiLnTinhDuyNhtVaHiuLcTokenDu">
+      <failure type="AssertionFailure" message="expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to not equal 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: b72dbd17-ae81-4649-8325-d86d5c7abd42.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-SelfWritten / API1-EXT-015 · Đăng nhập liên tiếp hai lần: tính duy nhất và hiệu lực token đầu.]]>
+        <![CDATA[Test description: API1-EXT-015 • token_1 và token_2 không trùng.]]>
+        <![CDATA[Error message: expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to not equal 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…' to not equal 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…'
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-EXT-015 • dùng token_1 theo chính sách phiên, không lỗi 500 (HTTP 200)" time="0.008" classname="Api1SelfWrittenApi1Ext015DangNhpLienTipHaiLnTinhDuyNhtVaHiuLcTokenDu"/>
+  </testsuite>
+</testsuites>
