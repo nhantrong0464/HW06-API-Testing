@@ -52,3 +52,19 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 | API3-TC-042 | FR-10 / FR-18 | Trạng thái đọc lại sau cạnh hợp lệ | INVALID | Cùng fixture, request và oracle đọc lại như API3-TC-001. Đếm riêng sẽ tăng độ phủ giả. | Gộp bước đọc lại vào TC-001. Dùng ID 042 để kiểm hợp đồng quan sát của response: 200 JSON và message chuỗi trong mẫu P-14, rồi đọc lại confirmed. |
 
 Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
+
+## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
+
+Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). AI không sửa bảng. Cột Quyết định và Lý do do người làm bài điền.
+
+| # | TC | Nhận xét AI | Quyết định | Lý do |
+|---|---|---|---|---|
+| R3-1 | API3-TC-020 | Lý do INCOMPLETE là sơ đồ "thiếu cạnh admin shipping → canceled". FR-10 nói đơn "phải tuân theo sơ đồ", và FR-20 chỉ cho hủy khi `pending` hoặc `confirmed`. Không có cạnh nghĩa là cạnh cấm, nên expected "từ chối" suy được từ SRS như API3-TC-006…019. | | |
+| R3-2 | API3-TC-021…025 | Lập luận giống R3-1: sơ đồ FR-10 không có vòng X → X. Nếu cạnh không có trong sơ đồ được coi là cấm ở TC-006…019 thì no-op cũng nên theo cùng quy tắc, hoặc ghi rõ vì sao no-op được đối xử khác. | | |
+| R3-3 | API3-TC-040 | VALID dựa trên review guard. P-14 chưa có bằng chứng runtime cho SEC-03 (ca role user dùng cạnh no-op). Nhãn của ca review có thể giữ, nhưng không nên coi SEC-03 đã được kiểm qua API cho tới khi chạy API3-EXT-001. | | |
+| R3-4 | API3-TC-041 | Review SEC-05 không thực thi qua API; tách khỏi tỉ lệ VALID của ca HTTP. | | |
+| R3-5 | API3-TC-042 | INVALID vì trùng TC-001, nhưng bản sửa tái dùng ID 042 cho một ca mới. Nếu ca 042 được dùng lại thì không còn là INVALID trong tổng kết sau sửa. Cần ghi rõ con số 1 INVALID là của bản gốc. Tiêu chí trùng cũng cần áp dụng đều cho API1-TC-039/040 và API2-TC-039/040 (R1-9, R2-10). | | |
+| R3-6 | API3-TC-003, API3-TC-005 | Tiền điều kiện "đơn fixture confirmed/shipping" cần chuỗi PUT hợp lệ trước đó. Nếu bước dựng dùng chính API đang kiểm thì lỗi ở cạnh trước làm hỏng ca sau. Nên ghi rõ thứ tự dựng và kiểm đọc lại sau mỗi bước (FR-10). | | |
+| R3-7 | API3-TC-001…005, API3-TC-026…028 | Expected chỉ kiểm đơn đích. FR-18 cập nhật theo ID; nên đọc lại một đơn đối chứng để phát hiện cập nhật nhầm đơn (đã có ở API3-EXT-003). | | |
+| R3-8 | API3-TC-029…036 | Lý do "Oracle hiện tập trung vào đơn khác" đúng với dòng P-15 ("không làm đổi đơn khác"). Bản sửa hợp lý. P-14 cho biết thêm `not_a_status` trả 400 với thông điệp chuyển trạng thái, có thể dùng làm baseline quan sát. | | |
+| R3-9 | API3-TC-037 | P-14 có 404 `Order not found`. Lý do vẫn INCOMPLETE vì FR-18 không định nghĩa mã. Expected "không cập nhật đơn đối chứng" suy được từ FR-18; xem quy ước chung ở R1-8. | | |

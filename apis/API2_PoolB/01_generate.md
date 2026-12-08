@@ -63,29 +63,62 @@ Trong Postman, chỉ chạy assertion trên dữ liệu thử thành công và k
 
 ## 1.5. Schema (P-14)
 
-Chưa có response thực tế trong hồ sơ. Đối chiếu runtime và schema lỗi còn chờ response đã loại bỏ token, mật khẩu và thông tin cá nhân. API spec không công bố một envelope lỗi ổn định, nên chưa chốt schema lỗi.
+Chạy lại P-14 ngày 2026-12-08 với 3 response thật trong [P-14_responses.md](../../ai-audit/inputs/P-14_responses.md) (Claude Code, [log](../../ai-audit/logs/API2_P-14_r2.md)). Bản chạy 2026-12-03 được giữ trong [log cũ](../../ai-audit/logs/API2_P-14.md).
+
+### Đối chiếu response thật với spec/SRS
+
+Request mẫu: `SAVE10`, `total_amount = 500000`.
+
+| Field | Spec §5.1 / FR-09 | Response thật (200) | Nhận xét |
+|---|---|---|---|
+| `discount_amount` | Có, số. FR-09: `500000 × 10 / 100 = 50000` | `-4500000` | Đúng kiểu, sai giá trị và âm: BUG-001. |
+| `final_amount` | Có, số. FR-09: `500000 − 50000 = 450000` | `5000000` | Đúng kiểu, sai giá trị (lớn hơn tổng ban đầu). |
+| `success`, `coupon_id`, `message` | Không nhắc | Có | Thừa nhưng không nhạy cảm. |
+
+Lỗi: mã không tồn tại trả 404 `{"error":"..."}`. Ca thiếu JWT trả 200 với body thành công, trái FR-09 C4 và SEC-02 (BUG-003). Response không lộ field nhạy cảm.
+
+### Schema response thành công (theo spec)
 
 ```json
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "API2 POST /api/apply-coupon – áp mã thành công",
   "type": "object",
-  "required": [
-    "discount_amount",
-    "final_amount"
-  ],
+  "required": ["discount_amount", "final_amount"],
   "properties": {
-    "discount_amount": {
-      "type": "number"
-    },
-    "final_amount": {
-      "type": "number"
-    }
+    "discount_amount": { "type": "number", "minimum": 0 },
+    "final_amount": { "type": "number", "minimum": 0 },
+    "success": { "const": true },
+    "coupon_id": { "type": "integer", "minimum": 1 },
+    "message": { "type": "string" }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }
 ```
 
-Schema dựa trên hai trường kết quả trong API spec §5.1. Spec chưa công bố mã HTTP thành công. Kiểm Content-Type JSON, hai trường số và so sánh công thức FR-09.
+`minimum: 0` suy từ công thức FR-09 với tổng dương. Quan hệ `discount_amount + final_amount = total_amount` và giá trị đúng theo loại mã không biểu diễn được bằng schema; kiểm bằng assertion riêng (API2-SCH-04). `additionalProperties: false` đã liệt kê ba field quan sát được; người duyệt có thể nới thành `true` nếu không muốn chốt field ngoài spec.
+
+### Schema response lỗi
+
+Dùng chung [schema lỗi ở API1 §1.5](../API1_PoolA/01_generate.md#schema-response-lỗi-chung-cho-3-api-theo-mẫu-quan-sát). Thêm điều kiện: body lỗi không chứa `discount_amount` hoặc `final_amount`.
+
+### Kiểm schema trên response thật (Ajv 8, draft-07)
+
+| Response | Status | Schema | Kết quả | Lý do |
+|---|---|---|---|---|
+| `API2_ok_apply` | 200 | thành công | FAIL | `discount_amount = -4500000 < 0`. |
+| `API2_err_code_not_found` | 404 | lỗi | PASS | — |
+| `API2_err_no_token` | 200 | thành công | FAIL | Như trên. Status 200 cũng sai kỳ vọng từ chối theo C4 (kiểm ở assertion status, không phải schema). |
+
+### Ca kiểm schema đề xuất
+
+| ID | Gắn vào | Kiểm | Expected | Căn cứ |
+|---|---|---|---|---|
+| API2-SCH-01 | API2-TC-039 | Đúng kiểu, đủ field bắt buộc | Body khớp schema thành công. | Spec §5.1 |
+| API2-SCH-02 | API2-TC-040 | Content-Type | `application/json`. | Spec §5.1 |
+| API2-SCH-03 | API2-TC-002, API2-TC-014 | Lỗi khớp schema lỗi | `error` chuỗi; không có field tiền. | FR-09 C1, C3 |
+| API2-SCH-04 | API2-TC-001, API2-TC-018 | Bất biến công thức | `discount + final = total`; `0 ≤ discount ≤ total`. | FR-09 công thức |
+| API2-SCH-05 | API2-TC-037 (chạy HTTP) | Thiếu JWT | Không trả body thành công. | FR-09 C4, SEC-02 |
 
 ## 1.6. Bảng test case AI (P-15)
 
@@ -171,4 +204,17 @@ Các ca có cùng request nhưng kiểm điều kiện khác, như response JSON
 
 ## 1.8. Bổ sung có xác nhận (P-17)
 
-P-16 đã liệt kê các mục đề xuất. Chưa có hạng mục nào được người làm bài xác nhận để thêm theo P-17. Số ca ở P-15 vẫn là 40.
+Chạy P-17 ngày 2026-12-08 với mục người làm bài xác nhận "Thiếu thật" trong [P-17_gap_confirmation.md](../../ai-audit/inputs/P-17_gap_confirmation.md): G2-2 (B-H2/B-H3/B-Q1), 4 ca (Claude Code, [log](../../ai-audit/logs/API2_P-17_r2.md)). Các mục hoãn (G2-1, G2-3, G2-4) không sinh ca.
+
+Fixture chung: JWT user hợp lệ chưa dùng SAVE10, mã SAVE10 đang hoạt động, `total_amount = 400000`. Request đối chứng JSON chuẩn phải cho `discount_amount = 40000`, `final_amount = 360000` (FR-09).
+
+| TC_ID | Kỹ thuật | Yêu cầu | Tên | Tiền điều kiện | Method và endpoint | Headers | Request hoặc thao tác | Status | Expected body/schema |
+|---|---|---|---|---|---|---|---|---|---|
+| API2-TC-041 | EP | FR-09 | Thiếu header Content-Type | Fixture chung. Tắt tự động thêm Content-Type. | `POST /api/apply-coupon` | X-Student-Id: {{studentId}}; Authorization: Bearer {{token_user}} | Body JSON chuẩn, không gửi Content-Type | Chưa xác định | Characterization. Nếu áp mã thì số tiền phải bằng đối chứng (40000/360000). Nếu từ chối thì body khớp schema lỗi, không có field tiền. |
+| API2-TC-042 | EP | FR-09 | Content-Type rỗng | Fixture chung. Tắt tự động thêm Content-Type. | `POST /api/apply-coupon` | Content-Type: (giá trị rỗng); X-Student-Id: {{studentId}}; Authorization: Bearer {{token_user}} | Body JSON chuẩn | Chưa xác định | Như API2-TC-041. Ghi riêng để phân biệt header rỗng và header vắng. |
+| API2-TC-043 | EP | FR-09 | Content-Type text/plain | Fixture chung | `POST /api/apply-coupon` | Content-Type: text/plain; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_user}} | Body là chuỗi JSON chuẩn | Chưa xác định | Như API2-TC-041. Không được áp mã với số tiền sai do body không được parse (ví dụ `total_amount` bị coi là 0 hoặc thiếu). |
+| API2-TC-044 | EP / Security | FR-09 | Trường dư cố ghi đè số tiền | Fixture chung | `POST /api/apply-coupon` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_user}} | Body chuẩn thêm `"discount_amount": 400000, "discount_value": 100` | 200 hoặc lỗi theo chính sách | Server bỏ qua giá trị client gửi: nếu 200 thì `discount_amount = 40000`, `final_amount = 360000`. Không được giảm 100%. |
+
+Lưu ý trùng lặp cho người duyệt: API2-TC-043 trùng mục tiêu với API2-EXT-004 (JSON so với text/plain) trong [03_extend.md](03_extend.md).
+
+Tổng sau P-17: 40 ca P-15 + 4 ca đề xuất = 44 ID. Bốn ca mới chưa có nhãn audit.

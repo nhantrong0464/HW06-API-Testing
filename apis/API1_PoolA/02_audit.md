@@ -50,3 +50,20 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 | API1-TC-040 | FR-02 | Kiểu của token | VALID | API spec ghi nhận phản hồi 200 có token JWT và user. Kiểm JSON và kiểu token phù hợp. | — |
 
 Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
+
+## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
+
+Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). AI không sửa bảng. Cột Quyết định và Lý do do người làm bài điền.
+
+| # | TC | Nhận xét AI | Quyết định | Lý do |
+|---|---|---|---|---|
+| R1-1 | API1-TC-033, API1-TC-034, API1-TC-035 | Căn cứ ghi "khóa sau ba lần sai liên tiếp trong 30 giây". FR-02 nói khóa khi sai từ 3 lần liên tiếp, và **thời gian khóa** là 30 giây. SRS không có cửa sổ đếm 30 giây. Lý do cần viết lại theo đúng FR-02. | | |
+| R1-2 | API1-TC-035 | Nhãn VALID không nhất quán với API1-TC-034 (INCOMPLETE vì cần đồng hồ kiểm soát). Ca "sau giây 31" có cùng vấn đề đo mốc từ lượt sai thứ ba phía server (FR-02). Có thể cùng là INCOMPLETE, hoặc cả hai VALID nếu chấp nhận sai số đồng hồ thật. | | |
+| R1-3 | API1-TC-033 | Tiền điều kiện "Fixture có 2 lần sai liên tiếp" thiếu bước reset bộ đếm trước đó. Response P-14 cho thấy `login_attempts` còn giữ giá trị 2 sau chuỗi capture, nên chạy lại có thể thành 3 lần sai và khóa (FR-02). | | |
+| R1-4 | API1-TC-037 | Căn cứ SEC-01 nói về lưu trữ mật khẩu, không nói về response. Căn cứ trực tiếp hơn là FR-19 ("không lộ mật khẩu") và SEC-07 cho `reset_token`. Nhãn VALID có thể giữ, nhưng cần ghi rõ yêu cầu suy diễn. BUG-004 dùng cùng căn cứ nên cũng nên xem lại. | | |
+| R1-5 | API1-TC-038 | Review mã nguồn theo SEC-05 không thực thi được qua API. VALID là hợp lý với tư cách kiểm tra tĩnh, nhưng không nên đếm chung với ca HTTP khi tính tỉ lệ VALID hay độ phủ thực thi. | | |
+| R1-6 | API1-TC-029 | Căn cứ chép nguyên văn của API1-TC-001 và không nói về Authorization. FR-02 chỉ yêu cầu gửi token ở "các yêu cầu có xác thực"; nên nêu rõ login là tuyến không cần xác thực. | | |
+| R1-7 | API1-TC-003, API1-TC-015 | INCOMPLETE với bản sửa 401 là "baseline SUT". Riêng thông điệp `Invalid email or password` có căn cứ SRS: FR-02 yêu cầu "không để lộ chi tiết nguyên nhân". Phần assertion thông điệp có thể chấm Pass/Fail, phần mã 401 vẫn là quan sát. | | |
+| R1-8 | API1-TC-002, API1-TC-004…010, API1-TC-016…022, API1-TC-025 | 16 dòng dùng chung một câu lý do và một bản sửa. Expected "không cấp JWT" đã suy được từ FR-02, chỉ status HTTP bỏ ngỏ. Nếu quy ước nhãn chấp nhận "status quan sát + invariant FR-02" thì một số ca có thể là VALID; nếu không, cần ghi quy ước này rõ một lần ở đầu bảng. | | |
+| R1-9 | API1-TC-039, API1-TC-040 | Hai ca dùng cùng request với API1-TC-001 và chỉ khác assertion. Đây là trường hợp tương tự API3-TC-042 (bị gán INVALID vì trùng). Cần thống nhất tiêu chí trùng giữa hai API. | | |
+| R1-10 | API1-TC-023 | Tiền điều kiện cần tạo tài khoản mật khẩu Unicode, nhưng spec chỉ có API đăng ký ở §1.1; nên ghi rõ dùng `POST /api/register` làm bước dựng fixture để ca thực thi được qua API. | | |

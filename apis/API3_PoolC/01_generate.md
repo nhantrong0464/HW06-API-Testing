@@ -76,9 +76,60 @@ Trong Postman, chỉ chạy assertion trên dữ liệu thử thành công và k
 
 ## 1.5. Schema (P-14)
 
-Chưa có response thực tế trong hồ sơ. Đối chiếu runtime và schema lỗi còn chờ response đã loại bỏ token, mật khẩu và thông tin cá nhân. API spec không công bố một envelope lỗi ổn định, nên chưa chốt schema lỗi.
+Chạy lại P-14 ngày 2026-12-08 với 5 response thật trong [P-14_responses.md](../../ai-audit/inputs/P-14_responses.md) (Claude Code, [log](../../ai-audit/logs/API3_P-14_r2.md)). Bản chạy 2026-12-03 được giữ trong [log cũ](../../ai-audit/logs/API3_P-14.md).
 
-API spec §6.2 chỉ công bố body request. Chưa đủ căn cứ để viết schema response thành công. Với ca luồng chính, dùng dữ liệu đọc lại qua quyền admin để kiểm trạng thái mới và đối chiếu Content-Type khi có body.
+### Đối chiếu response thật với spec/SRS
+
+| Mục | Spec §6.2 / FR-10, FR-18, SEC-02/03 | Response thật | Nhận xét |
+|---|---|---|---|
+| Body thành công | Spec không định nghĩa | 200 `{"message":"Order status updated"}` | Không có field nhạy cảm. Oracle chính vẫn là đọc lại trạng thái đơn. |
+| Status ngoài enum | FR-10: chỉ 5 trạng thái | 400 `{"error":"Invalid state transition from confirmed to not_a_status"}` | Từ chối đúng hướng. Thông điệp nhắc trạng thái hiện tại của đơn. |
+| Đơn không tồn tại | Không định nghĩa | 404 `{"error":"Order not found"}` | Hợp lý. |
+| Thiếu JWT | SEC-02 | 401 `{"error":"Unauthorized"}` | Đạt. |
+| JWT role user | SEC-03 | 400 lỗi chuyển trạng thái confirmed → confirmed | Chưa chứng minh guard role: lỗi có thể đến từ kiểm cạnh. Cần API3-EXT-001. |
+
+### Schema response thành công
+
+Spec im lặng về body, nên schema chỉ đặt ràng buộc tối thiểu và cấm dấu hiệu lỗi:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "API3 PUT /api/admin/orders/:id/status – 2xx (body chưa được spec định nghĩa)",
+  "type": "object",
+  "properties": {
+    "message": { "type": "string", "minLength": 1 }
+  },
+  "not": {
+    "anyOf": [ { "required": ["error"] }, { "required": ["stack"] } ]
+  },
+  "additionalProperties": true
+}
+```
+
+### Schema response lỗi
+
+Dùng chung [schema lỗi ở API1 §1.5](../API1_PoolA/01_generate.md#schema-response-lỗi-chung-cho-3-api-theo-mẫu-quan-sát).
+
+### Kiểm schema trên response thật (Ajv 8, draft-07)
+
+| Response | Status | Schema | Kết quả |
+|---|---|---|---|
+| `API3_ok_update` | 200 | thành công | PASS |
+| `API3_err_bad_status` | 400 | lỗi | PASS |
+| `API3_err_order_not_found` | 404 | lỗi | PASS |
+| `API3_err_no_token` | 401 | lỗi | PASS |
+| `API3_err_user_role` | 400 | lỗi | PASS (schema đúng, nhưng ca không cô lập SEC-03) |
+
+### Ca kiểm schema đề xuất
+
+| ID | Gắn vào | Kiểm | Expected | Căn cứ |
+|---|---|---|---|---|
+| API3-SCH-01 | API3-TC-001 | Body và Content-Type khi thành công | JSON, khớp schema thành công; đọc lại thấy `confirmed`. | FR-10, FR-18 |
+| API3-SCH-02 | API3-TC-006…019 | Lỗi cạnh cấm | JSON khớp schema lỗi; trạng thái đọc lại không đổi. | FR-10 |
+| API3-SCH-03 | API3-TC-029…036 | Lỗi status ngoài enum | JSON khớp schema lỗi. | FR-10 |
+| API3-SCH-04 | API3-TC-037 | Đơn không tồn tại | JSON khớp schema lỗi. | FR-18 |
+| API3-SCH-05 | API3-EXT-001 | JWT role user | JSON khớp schema lỗi, không có `message` thành công. | SEC-03 |
 
 ## 1.6. Bảng test case AI (P-15)
 
@@ -184,4 +235,27 @@ Các ca có cùng request nhưng kiểm điều kiện khác, như response JSON
 
 ## 1.8. Bổ sung có xác nhận (P-17)
 
-P-16 đã liệt kê các mục đề xuất. Chưa có hạng mục nào được người làm bài xác nhận để thêm theo P-17. Số ca ở P-15 vẫn là 42.
+Chạy P-17 ngày 2026-12-08 với các mục người làm bài xác nhận "Thiếu thật" trong [P-17_gap_confirmation.md](../../ai-audit/inputs/P-17_gap_confirmation.md): G3-2 (1 ca), G3-3 (2), G3-4 (3), G3-5 (2) và G3-9 (sửa ca hiện có) (Claude Code, [log](../../ai-audit/logs/API3_P-17_r2.md)). Mục bác bỏ (G3-1, G3-6) và hoãn (G3-7, G3-8) không sinh ca.
+
+Fixture chung: đơn mục tiêu ở `pending` tạo bằng `POST /api/checkout` của user thử, đơn đối chứng độc lập ở `pending`. Sau mỗi request, đọc lại cả hai qua `GET /api/admin/orders` bằng JWT admin.
+
+| TC_ID | Kỹ thuật | Yêu cầu | Tên | Tiền điều kiện | Method và endpoint | Headers | Request hoặc thao tác | Status | Expected body/schema |
+|---|---|---|---|---|---|---|---|---|---|
+| API3-TC-043 | EP | FR-18 | ID là chuỗi số rất dài | Admin và đơn đối chứng | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `:id` = chuỗi 300 chữ số `9`, `status = confirmed` | Chưa xác định | Characterization. Không có đơn nào đổi trạng thái; đơn đối chứng vẫn `pending`. Nếu lỗi thì body khớp schema lỗi, không stack trace. |
+| API3-TC-044 | EP / BVA | FR-18 | ID số âm | Admin và đơn đối chứng | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `:id = -1`, `status = confirmed` | Chưa xác định | Không cập nhật đơn nào; đơn đối chứng vẫn `pending`. Body lỗi khớp schema lỗi. |
+| API3-TC-045 | EP | FR-18 | ID số thập phân | Admin và đơn mục tiêu id = N | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `:id = N.5`, `status = confirmed` | Chưa xác định | Không cập nhật đơn N hay N+1 do làm tròn hoặc cắt chuỗi; cả hai vẫn `pending`. |
+| API3-TC-046 | EP | FR-10 | Status kiểu boolean | Admin và đơn mục tiêu `pending` | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `{"status": true}` | 4xx | Bị từ chối, body khớp schema lỗi. Đọc lại đơn vẫn `pending`. |
+| API3-TC-047 | EP | FR-10 | Status kiểu mảng | Admin và đơn mục tiêu `pending` | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `{"status": ["confirmed"]}` | 4xx | Bị từ chối, body khớp schema lỗi. Đọc lại đơn vẫn `pending`. |
+| API3-TC-048 | EP | FR-10 | Status kiểu object | Admin và đơn mục tiêu `pending` | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `{"status": {"value": "confirmed"}}` | 4xx | Bị từ chối, body khớp schema lỗi. Đọc lại đơn vẫn `pending`. |
+| API3-TC-049 | EP / Security | FR-18 | Trường dư trong body | Admin và đơn mục tiêu `pending`, ghi lại `total_amount` và `user_id` ban đầu | `PUT /api/admin/orders/:id/status` | Content-Type: application/json; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | `{"status": "confirmed", "total_amount": 0, "user_id": 1}` | Chưa xác định | Characterization. Nếu chấp nhận thì chỉ `status` đổi thành `confirmed`; `total_amount` và `user_id` giữ nguyên khi đọc lại. |
+| API3-TC-050 | EP | FR-18 | Body JSON với media type text/plain | Admin và đơn mục tiêu `pending`. Tắt tự động thêm Content-Type. | `PUT /api/admin/orders/:id/status` | Content-Type: text/plain; X-Student-Id: {{studentId}}; Authorization: Bearer {{token_admin}} | Body là chuỗi `{"status":"confirmed"}` | Chưa xác định | Characterization. Ghi status và trạng thái đọc lại. Nếu không đổi trạng thái thì response không được báo thành công. |
+
+### Sửa bước chạy theo G3-9 (giữ nguyên ID, không tính thêm)
+
+| Ca | Bản cũ | Bản sửa |
+|---|---|---|
+| API3-TC-006…019 (14 cạnh cấm) | Review guard, không gửi HTTP | Dựng đơn riêng tới trạng thái nguồn bằng chuỗi cạnh hợp lệ (checkout → confirmed → shipping → delivered, hoặc → canceled). Gửi PUT bằng JWT admin tới trạng thái đích cấm. Expected: 4xx, body khớp schema lỗi, đọc lại vẫn là trạng thái nguồn (FR-10). |
+
+Lưu ý trùng lặp cho người duyệt: API3-TC-047 trùng mục tiêu với API3-EXT-004 (mảng một phần tử) trong [03_extend.md](03_extend.md).
+
+Tổng sau P-17: 42 ca P-15 + 8 ca đề xuất = 50 ID. Tám ca mới chưa có nhãn audit.
