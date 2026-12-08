@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API3_PoolC/01_generate.md](../../apis/API3_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng 42 ca gốc làm baseline. Ca trùng mục tiêu được ghi nhận trong audit và chỉ tính một lần khi tổng hợp thực thi.

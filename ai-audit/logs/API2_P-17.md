@@ -16,4 +16,4 @@ P-16 đã liệt kê các mục đề xuất. Chưa có hạng mục nào đư�
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Lượt chạy lại bổ sung bốn ca cho G2-2. Các mục chưa đủ căn cứ hoặc fixture giữ nguyên quyết định hoãn.

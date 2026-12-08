@@ -23,4 +23,4 @@ Liệt kê việc còn lại theo phase. Hướng dẫn cách điền 4 câu qua
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng checklist để theo dõi phần còn thiếu. P-20 và P-25 có mục đích và dữ liệu đầu vào riêng.

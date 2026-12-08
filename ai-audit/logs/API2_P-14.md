@@ -38,4 +38,4 @@ Schema dựa trên hai trường kết quả trong API spec §5.1. Spec chưa c�
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Lượt chạy lại dùng phản hồi thật để đối chiếu schema. Công thức FR-09 vẫn cần assertion riêng cho hai trường tiền.

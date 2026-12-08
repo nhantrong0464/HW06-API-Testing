@@ -25,4 +25,4 @@ hoàn thành việc này và phần A tôi đã hoàn thành kiểm tra lại ch
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Dùng kết quả Extended để đối chiếu PASS, FAIL và BLOCKED theo từng ID. Bốn ứng viên lỗi có bằng chứng và trạng thái riêng trong báo cáo lỗi.

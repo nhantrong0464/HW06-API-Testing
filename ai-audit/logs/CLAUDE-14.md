@@ -24,4 +24,4 @@ Lập issue cho CAND-01…04
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Đối chiếu issue #5–#8 với kết quả Newman và ca phát hiện từng lỗi. Giữ severity theo tác động quan sát. BUG-005 dùng CWE-209 để phân loại và FR-02 làm căn cứ suy diễn riêng cho login.

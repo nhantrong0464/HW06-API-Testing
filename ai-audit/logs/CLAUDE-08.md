@@ -32,4 +32,4 @@ Hướng dẫn từng bước: import collection/environment, điền biến, ch
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng hướng dẫn thao tác để lấy bằng chứng Console, Runner, Mock và Monitor. Phân biệt mock với kết quả chạy SUT.

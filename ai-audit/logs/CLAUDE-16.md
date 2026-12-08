@@ -20,4 +20,4 @@ dùng mã gợi ý rồi chạy Newman
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Đối chiếu mã yêu cầu của 12 ca đã sửa và giữ kỳ vọng gốc. Ghi 8 ca PASS, 6 FAIL và API3-EXT-023 BLOCKED vì SUT thiếu endpoint dashboard. Thống kê 40 assertion riêng với số ca.

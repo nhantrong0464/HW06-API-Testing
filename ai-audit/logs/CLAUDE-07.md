@@ -16,4 +16,4 @@ hiện tại còn lại việc gì
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Checklist phản ánh ảnh và hồ sơ còn thiếu tại thời điểm rà soát. Trạng thái nộp mới nhất tra trong README.

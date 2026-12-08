@@ -27,4 +27,4 @@ hãy gợi ý cho tôi ext để tôi tự viết
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Giữ nội dung 15 ca người làm bài tự soạn và ghi AI hỗ trợ ở khâu gợi ý hướng kiểm thử, nhập hồ sơ. Tách bộ EXT-011–025 khỏi nhóm EXT do AI soạn khi thống kê.

@@ -24,4 +24,4 @@ Hướng dẫn cách vẽ bằng draw.io và cú pháp Mermaid (ví dụ giả, 
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng hướng dẫn cú pháp để đối chiếu điểm duyệt trên sơ đồ. Tệp nguồn Mermaid và PNG cung cấp bằng chứng thiết kế.

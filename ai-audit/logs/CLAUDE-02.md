@@ -16,4 +16,4 @@ Khởi động eshop-sut (commit 85af3ba), tạo đơn thử, chạy `capture_p1
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng mẫu đã che dữ liệu để đối chiếu schema và status quan sát. Yêu cầu hợp đồng vẫn là căn cứ chính để chấm.

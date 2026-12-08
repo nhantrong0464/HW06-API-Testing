@@ -40,4 +40,4 @@ FR-10 mô tả admin có thể thao tác ở shipping, nhưng không vẽ cạnh
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng sơ đồ FR-10 làm căn cứ cho cạnh chuyển và trạng thái kết thúc. Đánh dấu riêng cạnh shipping → canceled và thao tác giữ nguyên trạng thái.

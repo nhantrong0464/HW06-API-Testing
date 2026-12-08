@@ -25,4 +25,4 @@ Lập mô hình trạng thái nghiệp vụ của API2, các cạnh và chuỗi 
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng mô hình lượt dùng theo cặp user và mã. Gắn ca cần lượt đã dùng với fixture có bước checkout xác nhận.

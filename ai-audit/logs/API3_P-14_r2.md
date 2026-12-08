@@ -74,4 +74,4 @@ Dùng chung [schema lỗi ở API1 §1.5](../../apis/API1_PoolA/01_generate.md#s
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Giữ schema tối thiểu và ghi giới hạn của mẫu P-14. Dùng bằng chứng thực thi sau đó để đánh giá SEC-03.

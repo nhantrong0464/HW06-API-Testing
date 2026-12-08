@@ -18,4 +18,4 @@ API spec §6.2 chỉ công bố body request. Chưa đủ căn cứ để viết
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Lượt chạy lại giữ schema phản hồi tối thiểu vì đặc tả chưa đầy đủ. Đọc lại trạng thái đơn để chấm kết quả nghiệp vụ.

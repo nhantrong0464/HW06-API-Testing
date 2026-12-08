@@ -25,4 +25,4 @@ Tiền điều kiện cho ca thành công là admin đã xác thực, đơn th�
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng bảng tham số để xác định ID đơn, trạng thái đích và vai trò. Tách giá trị hợp lệ của trường khỏi cạnh được phép của đơn.

@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API1_PoolA/01_generate.md](../../apis/API1_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng ma trận để phân biệt khoảng trống parser thực sự với các biến thể đã có ca đối chứng.

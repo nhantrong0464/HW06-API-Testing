@@ -76,4 +76,4 @@ Dùng chung [schema lỗi ở API1 §1.5](../../apis/API1_PoolA/01_generate.md#s
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Dùng schema để kiểm kiểu dữ liệu. Đối chiếu thêm từng số tiền theo công thức FR-09 vì kiểu số không bảo đảm tính đúng.

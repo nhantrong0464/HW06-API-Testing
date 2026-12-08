@@ -20,4 +20,4 @@ Chạy Newman 3 API. Phát hiện lỗi script `await is not defined` (top-level
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng kết quả Newman để tra request và assertion có bằng chứng. Các ứng viên lỗi cần gắn với đúng ca và lần chạy.

@@ -26,4 +26,4 @@ Trong Postman, chỉ chạy assertion trên dữ liệu thử thành công và k
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng FR-02 để chấm hành vi đăng nhập. Tách kiểm tra rò rỉ dữ liệu trong response khỏi kiểm tra cách lưu mật khẩu.

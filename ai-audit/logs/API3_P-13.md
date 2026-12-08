@@ -26,4 +26,4 @@ Trong Postman, chỉ chạy assertion trên dữ liệu thử thành công và k
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Tách review quyền khỏi bằng chứng thực thi API. Lượt mở rộng cung cấp kết quả cho ca kiểm quyền.

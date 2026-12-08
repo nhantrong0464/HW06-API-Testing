@@ -28,4 +28,4 @@ Cận nghiệp vụ bổ sung gồm thời điểm ngay trước/bằng/sau hạ
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Giữ các điểm ngay dưới, đúng và trên ngưỡng. Kiểm thêm giá trị tiền để phân biệt lỗi ngưỡng với lỗi công thức.

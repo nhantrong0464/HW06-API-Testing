@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API1_PoolA/01_generate.md](../../apis/API1_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng 40 ca AI làm bộ gốc. Đối chiếu nhãn và bản sửa trong bảng audit API1 trước khi tính tỷ lệ.

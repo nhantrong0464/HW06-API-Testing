@@ -26,4 +26,4 @@ Trong Postman, chỉ chạy assertion trên dữ liệu thử thành công và k
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng C4/SEC-02 để chấm điều kiện xác thực. Kết quả kiểm tra tĩnh được thống kê riêng khỏi ca HTTP.

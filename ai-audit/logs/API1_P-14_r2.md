@@ -117,4 +117,4 @@ Token đã che được thay bằng chuỗi dạng JWT giả và email đã che 
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Giữ kiểm payload đăng nhập và kiểm không lộ dữ liệu. Status và định dạng lỗi parser được ghi theo quan sát khi hợp đồng chưa rõ.

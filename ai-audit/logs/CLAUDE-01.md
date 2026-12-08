@@ -16,4 +16,4 @@ Tạo `ai-audit/inputs/` gồm form P-14 (bảng 12 ca response), P-17 (18 kho�
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng các form làm đầu vào theo từng bước. Điền fixture, nguồn yêu cầu và dữ liệu thật trước khi yêu cầu AI kết luận.

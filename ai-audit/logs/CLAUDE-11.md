@@ -16,4 +16,4 @@ Viết các log CLAUDE-01…11 và thêm dòng tương ứng vào AI audit repor
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng các bản xuất làm ảnh chụp tại thời điểm tạo. Các bản Markdown chứa quyết định cập nhật sau đó.

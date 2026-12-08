@@ -27,4 +27,4 @@ Enum dùng EP theo từng trạng thái thay vì BVA số. Cột tương ứng t
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng các lớp kiểu, định dạng ID và giá trị status để rà độ phủ. Chỉ chấm mã HTTP cụ thể khi có căn cứ.

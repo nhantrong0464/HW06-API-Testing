@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API2_PoolB/01_generate.md](../../apis/API2_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng 40 ca làm bộ gốc API2. Chấm lại các ca biên và lượt dùng theo quyết định ở bảng P-20.

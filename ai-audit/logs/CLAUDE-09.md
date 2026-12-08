@@ -20,4 +20,4 @@ Chạy folder API2-Data với `API2_runner.csv` (2 iteration, 10 assertion, 4 fa
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng báo cáo data-driven: hai iteration, mười assertion. Các lỗi tính tiền và tại ngưỡng đã có trong báo cáo bug.

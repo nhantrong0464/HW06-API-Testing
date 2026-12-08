@@ -16,4 +16,4 @@ P-16 đã liệt kê các mục đề xuất. Chưa có hạng mục nào đư�
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Lượt chạy lại bổ sung tám ca P-17 và sửa 14 ca cạnh cấm thành ca HTTP theo G3-9. Ghi hai nhóm riêng khi đếm.

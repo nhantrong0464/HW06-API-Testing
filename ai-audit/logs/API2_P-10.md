@@ -26,4 +26,4 @@ Tiền điều kiện áp mã gồm tài khoản thử có JWT hợp lệ, mã f
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng bảng tham số để nối đầu vào với năm điều kiện C1–C5 của FR-09. Ghi riêng phần fixture và nguồn cho từng điều kiện.

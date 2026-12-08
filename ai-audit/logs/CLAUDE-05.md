@@ -16,4 +16,4 @@ Chụp 4 trang issue và danh sách issue bằng Chrome headless (`bugs/screensh
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng ảnh GitHub bổ sung bằng chứng trực quan cho issue. Liên kết issue và báo cáo lỗi giữ thông tin truy vết chính.

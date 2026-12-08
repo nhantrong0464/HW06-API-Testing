@@ -24,4 +24,4 @@ không sửa kỳ vọng của API1-EXT-015, API2-EXT-018 và API3-EXT-022 và �
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Dùng issue #9 và #10 để truy vết BUG-009/010 tới ca phát hiện. Tổng hợp 10 bug duy nhất. Ghi 100 là điểm tự đánh giá theo quyết định của người làm bài và lưu các bản xuất tại thời điểm chốt.

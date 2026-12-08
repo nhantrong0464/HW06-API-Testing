@@ -23,4 +23,4 @@ có, làm commit C revert luôn đi
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng kết quả workflow sau khi cấu hình secret để xác định assertion fail vì hành vi SUT. Đối chiếu thêm báo cáo CI.

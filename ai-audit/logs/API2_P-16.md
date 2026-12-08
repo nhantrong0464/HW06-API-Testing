@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API2_PoolB/01_generate.md](../../apis/API2_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng ma trận để chọn khoảng trống parser cho P-17. Mục cần fixture lượt dùng và đồng hồ kiểm soát được đánh dấu hoãn.

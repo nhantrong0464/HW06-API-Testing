@@ -16,4 +16,4 @@ Kết quả đầy đủ ở [apis/API3_PoolC/01_generate.md](../../apis/API3_Po
 
 ## Nhận xét của tôi / chỉnh sửa
 
-_Chờ người làm bài ghi nhận xét._
+Dùng ma trận để nhận ra 14 cạnh cấm mới được review tĩnh. Lượt mở rộng chuyển các ca này sang kiểm tra HTTP.

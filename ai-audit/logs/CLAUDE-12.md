@@ -27,4 +27,4 @@
 
 ## Nhận xét của tôi / chỉnh sửa
 
-Chờ người làm bài ghi nhận xét.
+Giữ quyết định gộp EXT và sửa căn cứ BUG-004. Các nhãn P-17 và số tổng hợp mới hơn được lưu trong CSV, workbook và báo cáo chính.
