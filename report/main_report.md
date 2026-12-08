@@ -34,7 +34,7 @@ Bộ 42 ca bao phủ cạnh, URL ID, tham số status và guard. Audit giữ 10 
 
 ## 6. Postman, Newman và CI/CD
 
-Collection thực thi có environment local/CI, pre-request gắn X-Student-Id, test scripts, JSON Schema, chaining và CSV. Collection demo Mock/Monitor dùng ví dụ hợp đồng FR-09 đã tách khỏi kết quả SUT. Bằng chứng Console, URL Mock Server, lần chạy Monitor và ảnh giao diện Runner còn chờ. [Postman features](../docs/postman_features.md)
+Collection thực thi có environment local/CI, pre-request gắn X-Student-Id, test scripts, JSON Schema, chaining và CSV. Collection demo Mock/Monitor dùng ví dụ hợp đồng FR-09 đã tách khỏi kết quả SUT. Bằng chứng đã có: [Console](../evidence/console/console.png) với header X-Student-Id tới localhost, [Collection Runner](../evidence/postman-features/collection-runner.png), [Mock Server](../evidence/postman-features/mock-server.png) tại `https://d6a0fc0f-5bd4-4e23-9cd7-336b805cc510.mock.pstmn.io`, [Monitor](../evidence/postman-features/monitor.png) Healthy 2/2. Gói Postman Free khóa data file trong Runner ([ảnh](../evidence/postman-features/runner-datafile-paywall.png)), nên CSV được chạy bằng Newman: `API2_runner.csv` 2 iteration ([report](../reports/newman/API2-data-driven.html)). [Postman features](../docs/postman_features.md)
 
 | Newman local | Request | Assertion | Pass | Fail |
 |---|---:|---:|---:|---:|
@@ -58,7 +58,7 @@ Chi tiết và ảnh issue nằm trong [bug report](../bugs/bug_report.md).
 
 ## 8. Thiết kế generator
 
-Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu response có thật và trả ma trận độ phủ cho người duyệt. Các điểm duyệt chốt yêu cầu, fixture, khoảng trống và oracle. Thiết kế, pseudocode và phác thảo sơ đồ đã có. Sơ đồ tự vẽ và demo còn chờ. [Thiết kế](../agent-skill/design.md), [Pseudocode](../agent-skill/pseudocode.py)
+Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu response có thật và trả ma trận độ phủ cho người duyệt. Các điểm duyệt chốt yêu cầu, fixture, khoảng trống và oracle. Thiết kế, pseudocode và [sơ đồ tự viết bằng Mermaid](../agent-skill/diagram/generator.png) ([nguồn](../agent-skill/diagram/generator.mmd)) đã có. Video demo (tùy chọn) chưa thực hiện. [Thiết kế](../agent-skill/design.md), [Pseudocode](../agent-skill/pseudocode.py)
 
 ## 9. Test summary
 
