@@ -35,3 +35,6 @@ cfe2b90 | 2026-12-08 14:50:48 +0700 | Nguyễn Ngọc Nhân Trọng | docs: áp 
 accd575 | 2026-12-08 17:11:46 +0700 | Nguyễn Ngọc Nhân Trọng | docs: lập issue #5–#8 cho BUG-005…008, đối chiếu P-25 đợt hai, bảng P-61 [skip ci]
 8f12202 | 2026-12-08 17:12:49 +0700 | Nguyễn Ngọc Nhân Trọng | docs: P-61 pseudocode theo sáu bước đã chốt [skip ci]
 5c69cda | 2026-12-08 18:02:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: xuất lại PDF báo cáo chính, AI audit, AI critique [skip ci]
+0362dce | 2026-12-08 18:02:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: git commit log [skip ci]
+853f64e | 2026-12-08 20:35:03 +0700 | Nguyễn Ngọc Nhân Trọng | test: ca EXT tự viết (15 ca), Newman thư mục *-SelfWritten; ứng viên CAND-05, CAND-06 [skip ci]
+faebce6 | 2026-12-08 20:38:30 +0700 | Nguyễn Ngọc Nhân Trọng | docs: issue #9, #10 (BUG-009, BUG-010), tự đánh giá 100, xuất lại PDF [skip ci]
