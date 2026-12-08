@@ -1,6 +1,6 @@
 # API3 – Test case bổ sung
 
-Năm ca đợt đầu là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
+Năm ca đợt đầu là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Các ca còn mục tiêu riêng đã chạy Newman ngày 2026-12-08 ([kết quả](04_execution.md)).
 
 Quyết định của người làm bài (2026-12-08): các ca này **chưa được tính vào chỉ tiêu ca tự viết**. Chỉ tính những ca người làm bài thực sự tự soạn và có mục tiêu riêng. API3-EXT-004 trùng mục tiêu với API3-TC-047 (P-17) nên đã gộp bước đối chứng vào API3-TC-047 và bỏ khỏi số đếm EXT. Còn 4 ca EXT đề xuất có mục tiêu riêng.
 
@@ -14,7 +14,7 @@ Quyết định của người làm bài (2026-12-08): các ca này **chưa đư
 
 ## Năm ca EXT bổ sung
 
-Bản nháp có AI hỗ trợ, chưa chạy. Dùng tài khoản và dữ liệu thử riêng cho mỗi ca, trừ khi ca cần dùng cùng một fixture để đối chiếu. Gửi X-Student-Id theo cấu hình HW06. Kết quả dưới đây là kỳ vọng.
+Bản nháp có AI hỗ trợ, đã chạy Newman ngày 2026-12-08 ([kết quả](04_execution.md)). Dùng tài khoản và dữ liệu thử riêng cho mỗi ca, trừ khi ca cần dùng cùng một fixture để đối chiếu. Gửi X-Student-Id theo cấu hình HW06. Kết quả dưới đây là kỳ vọng.
 
 | TC_ID | Kỹ thuật | Yêu cầu | Tên ca | Tiền điều kiện và các bước | Kỳ vọng | Khoảng trống của bộ AI ban đầu |
 |---|---|---|---|---|---|---|
