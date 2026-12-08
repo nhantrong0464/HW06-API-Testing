@@ -34,9 +34,9 @@
 
 | TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
 |---|---|---|---|---|
-| API2-TC-041 | 0/2 | FAIL | CAND-01, BUG-001 | SUT trả 500 HTML (không phải lỗi JSON); đối chứng JSON sai công thức. |
-| API2-TC-042 | 0/2 | FAIL | CAND-01, BUG-001 | Như API2-TC-041. |
-| API2-TC-043 | 0/2 | FAIL | CAND-01, BUG-001 | Như API2-TC-041. |
+| API2-TC-041 | 0/2 | FAIL | BUG-005, BUG-001 | SUT trả 500 HTML (không phải lỗi JSON); đối chứng JSON sai công thức. |
+| API2-TC-042 | 0/2 | FAIL | BUG-005, BUG-001 | Như API2-TC-041. |
+| API2-TC-043 | 0/2 | FAIL | BUG-005, BUG-001 | Như API2-TC-041. |
 | API2-TC-044 | 1/2 | FAIL | BUG-001 | Server bỏ qua `discount_amount`/`discount_value` của client (đạt); số tiền sai do công thức. |
 | API2-EXT-001 | 0/3 | FAIL | BUG-001 | Mức giảm âm ở cả hai tổng. |
 | API2-EXT-002 | 2/2 | PASS | — | — |
@@ -48,4 +48,4 @@
 | API2-EXT-010 | 2/4 | FAIL | BUG-001, BUG-002 | 300000 bị từ chối 400 (C3 dùng `>`). |
 | API2-EXT-005 | — | BLOCKED | — | Không có API tạo hoặc vô hiệu hóa mã (`is_active = 0`); seed không có mã inactive. |
 
-CAND-xx là ứng viên bug mới, chưa lập GitHub Issue; xem [bug report](../../bugs/bug_report.md#ứng-viên-chưa-báo-cáo).
+BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi là ứng viên CAND-01…04); xem [bug report](../../bugs/bug_report.md).

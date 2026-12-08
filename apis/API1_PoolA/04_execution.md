@@ -34,15 +34,15 @@
 
 | TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
 |---|---|---|---|---|
-| API1-TC-041 | 2/2 | PASS | — | Quan sát: HTTP 500 `text/html` kèm stack trace (CAND-01). Không cấp JWT; đối chứng JSON cấp JWT. |
-| API1-TC-042 | 3/5 | FAIL | CAND-01 | 400 `text/html` kèm stack trace và đường dẫn máy chủ. |
-| API1-EXT-003 | 1/2 | FAIL | CAND-02 | A bị khóa (403) sau 2 lần sai; FR-02 chỉ khóa từ lần sai thứ 3. |
-| API1-EXT-004 | 2/3 | FAIL | CAND-02 | Lượt đúng sau 3 lần sai bị từ chối (đạt), nhưng tài khoản đối chứng chỉ sai 2 lần cũng bị khóa 403. |
+| API1-TC-041 | 2/2 | PASS | — | Quan sát: HTTP 500 `text/html` kèm stack trace (BUG-005). Không cấp JWT; đối chứng JSON cấp JWT. |
+| API1-TC-042 | 3/5 | FAIL | BUG-005 | 400 `text/html` kèm stack trace và đường dẫn máy chủ. |
+| API1-EXT-003 | 1/2 | FAIL | BUG-006 | A bị khóa (403) sau 2 lần sai; FR-02 chỉ khóa từ lần sai thứ 3. |
+| API1-EXT-004 | 2/3 | FAIL | BUG-006 | Lượt đúng sau 3 lần sai bị từ chối (đạt), nhưng tài khoản đối chứng chỉ sai 2 lần cũng bị khóa 403. |
 | API1-EXT-005 | 2/4 | FAIL | BUG-004 | Cả user và admin đều nhận `password`, `reset_token` trong `user`. |
 | API1-EXT-006 | 2/2 | PASS | — | — |
-| API1-EXT-007 | 3/3 | PASS | CAND-02 | Lượt sai thứ ba, gửi 31 s sau lượt hai, đã nhận 403: khóa kéo dài hơn 30 giây. |
+| API1-EXT-007 | 3/3 | PASS | BUG-006 | Lượt sai thứ ba, gửi 31 s sau lượt hai, đã nhận 403: khóa kéo dài hơn 30 giây. |
 | API1-EXT-008 | 2/2 | PASS | — | — |
 | API1-EXT-009 | 2/2 | PASS | — | — |
 | API1-EXT-010 | 2/2 | PASS | — | — |
 
-CAND-xx là ứng viên bug mới, chưa lập GitHub Issue; xem [bug report](../../bugs/bug_report.md#ứng-viên-chưa-báo-cáo).
+BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi là ứng viên CAND-01…04); xem [bug report](../../bugs/bug_report.md).

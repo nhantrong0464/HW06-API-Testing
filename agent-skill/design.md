@@ -27,9 +27,10 @@ Sinh test case REST/JSON cho một endpoint mỗi lượt. Người dùng là te
 ## 4. Luồng xử lý
 
 1. P-10 lập bảng tham số. Người duyệt chốt nguồn, điều kiện nghiệp vụ và fixture trước khi tạo ứng viên.
-2. P-11–P-14 dựng EP/BVA, bảng trạng thái, kiểm tra bảo mật phòng thủ và schema. P-14 giữ riêng expected theo hợp đồng và actual theo bằng chứng.
+2. P-11–P-14 dựng EP/BVA, bảng quyết định, bảng trạng thái, kiểm tra bảo mật phòng thủ và schema. P-14 giữ riêng expected theo hợp đồng và actual theo bằng chứng. Tester duyệt các mẫu được dùng làm baseline.
 3. P-15 sinh ca, chuẩn hóa dữ liệu, phát hiện trùng. P-16 lập ma trận truy vết. Tester phân loại khoảng trống thành thiếu thật, bác bỏ hoặc hoãn.
-4. P-17 chỉ bổ sung mục xác nhận thiếu. Tester rà soát ca gốc, duyệt bản sửa và ngăn xuất các ca chưa có oracle hoặc fixture. Mọi ca chạy tự động phải có bước dựng lại trạng thái hoặc dữ liệu độc lập.
+4. P-17 chỉ bổ sung mục xác nhận thiếu, tối đa hai vòng, rồi ghi các khoảng trống còn lại. Tester duyệt kết quả kỳ vọng và kế hoạch dựng, reset, dọn fixture.
+5. Generator tạo bản nháp Postman cho các ca đã đủ căn cứ và fixture. Tester đối chiếu script với expected và duyệt các ca được xuất. [Bảng quyết định P-60 và bước P-61](../ai-audit/inputs/P-60_P-62_generator_design.md#p-61--các-bước-đã-chốt-sau-khi-xử-lý-phản-biện-p-60)
 
 ## 5. Kiểm soát chất lượng
 

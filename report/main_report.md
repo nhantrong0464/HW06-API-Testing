@@ -57,6 +57,10 @@ Số request có bước dựng fixture. CI chạy scope luồng chính và bỏ
 | [BUG-002](https://github.com/nhantrong0464/HW06-API-Testing/issues/2) | API2 | Từ chối tại đúng ngưỡng tối thiểu | Major |
 | [BUG-003](https://github.com/nhantrong0464/HW06-API-Testing/issues/3) | API2 | Áp mã khi thiếu JWT | Critical |
 | [BUG-004](https://github.com/nhantrong0464/HW06-API-Testing/issues/4) | API1 | Phản hồi login chứa mật khẩu | Critical |
+| [BUG-005](https://github.com/nhantrong0464/HW06-API-Testing/issues/5) | API1, API2, API3 | Body không parse được trả stack trace | Major |
+| [BUG-006](https://github.com/nhantrong0464/HW06-API-Testing/issues/6) | API1 | Khóa sau 2 lần sai, khóa quá 30 giây | Major |
+| [BUG-007](https://github.com/nhantrong0464/HW06-API-Testing/issues/7) | API3 | Role user gọi được API admin đổi trạng thái | Critical |
+| [BUG-008](https://github.com/nhantrong0464/HW06-API-Testing/issues/8) | API3 | Chuyển được canceled → delivered | Major |
 
 Chi tiết và ảnh issue nằm trong [bug report](../bugs/bug_report.md).
 
@@ -68,12 +72,12 @@ Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu r
 
 | API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (đã audit) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 14 | 9 | 5 | 1 |
-| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 14 | 3 | 11 | 3 |
-| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 33 | 31 | 2 | 0 |
-| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **61** | **43** | **18** | **4** |
+| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 14 | 9 | 5 | 3 |
+| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 14 | 3 | 11 | 4 |
+| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 33 | 31 | 2 | 3 |
+| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **61** | **43** | **18** | **8** |
 
-TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 ứng viên bug chưa lập issue (CAND-01…04: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Ba file 03_extend.md có thêm 15 ca dự thảo đợt hai. Các ca EXT có AI hỗ trợ chưa được tính vào chỉ tiêu ca tự viết. [Workbook](../excel/HW06_TestCases.xlsx)
+TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 bug mới, đã lập issue #5…#8 (BUG-005…008: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Cột Bug đếm bug theo API; BUG-005 xuất hiện ở cả ba API nên tổng là 8 bug duy nhất. Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Nhóm EXT đợt hai có 15 ca do AI hỗ trợ (5/5/5). Đối chiếu P-25 trong ba file 03_extend.md cho thấy 10 dự đoán khớp và 5 khớp một phần. Số ca tự viết được xác nhận là 0/0/0. BUG-006 được ghi nhận ở API1-EXT-003/004 đợt đầu, với quan sát bổ sung ở API1-EXT-007 đợt hai. BUG-007 được ghi nhận ở API3-EXT-001 đợt đầu. [Workbook](../excel/HW06_TestCases.xlsx)
 
 ## Phụ lục
 

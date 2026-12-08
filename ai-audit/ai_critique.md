@@ -1,11 +1,9 @@
 # AI Critique
 
-*Bản nháp do AI hỗ trợ. Người làm bài cần đối chiếu và viết phần phản biện cá nhân theo trải nghiệm của mình.*
+*Bản phân tích có AI hỗ trợ. Phần phản biện cá nhân cần phản ánh trải nghiệm của người làm bài.*
 
-AI sinh nhanh nhiều phân hoạch cho ba API, nhưng số dòng khiến tôi dễ nhầm độ rộng của danh sách với độ phủ thực tế. Nhiều ca điền “4xx” hoặc “chưa xác định” dù SRS chỉ mô tả hành vi nghiệp vụ. Sau khi đối chiếu đặc tả, tôi phải ghi riêng điều kiện có thể kiểm, mã HTTP quan sát và giả định cần xác nhận. Ca đọc lại đơn API3 còn gần như trùng với ca chuyển trạng thái đầu tiên.
+AI sinh nhanh các phân hoạch và giá trị biên cho ba API. Audit chỉ xác nhận 29 trong 122 ca gốc là VALID. Nhiều ca gắn “4xx” dù SRS chỉ mô tả hành vi nghiệp vụ, hoặc cần fixture chưa có cách dựng. Ca đọc lại đơn API3 còn trùng mục tiêu với ca chuyển trạng thái đầu tiên. Bảng audit cho thấy ca nào có căn cứ để chấm, ca nào cần sửa và ca nào đã có bằng chứng thực thi.
 
-Hai ví dụ cho thấy model bỏ sót ngữ cảnh. Ở API2, response có đủ hai trường tiền kiểu số nhưng sai công thức 10%. Kiểm schema đơn thuần sẽ cho pass. Ở API3, ca dùng JWT user nhận 400 khi yêu cầu chuyển confirmed sang confirmed. Lỗi trạng thái có thể che khuất lỗi phân quyền. Cần một đơn đang pending, cạnh hợp lệ, đối chứng admin và bước đọc lại trạng thái. AI có xu hướng suy rộng từ một response khi prompt thiếu chi tiết fixture và điều kiện trước lúc gọi.
+Ở API2, hai trường tiền có đúng kiểu số nhưng kết quả sai công thức giảm 10%. Kiểm kiểu dữ liệu sẽ bỏ sót lỗi này. Ở API3, phản hồi P-14 trả 400 cho thao tác giữ nguyên trạng thái nên chưa phân biệt được lỗi quyền với lỗi chuyển trạng thái. Ca thực thi mở rộng đã cô lập hai điều kiện và xác nhận BUG-007 qua trạng thái đơn lưu lại. Với BUG-005, bằng chứng cho thấy response để lộ chi tiết nội bộ. Căn cứ FR-02 chỉ hỗ trợ suy diễn cho login, còn CWE-209 dùng để phân loại lỗi.
 
-Quy trình phù hợp hơn là chốt nguồn cho mỗi kỳ vọng trước, dùng AI để đề xuất ca và rà độ phủ, rồi duyệt các khoảng trống theo bằng chứng. Với ca bị từ chối, cần kiểm cả dữ liệu giữ nguyên. Báo cáo nên ghi rõ ca nào thực sự chạy và đếm assertion riêng.
-
-Số từ theo khoảng trắng: 236.
+Generator có thể yêu cầu mỗi expected trỏ về yêu cầu hoặc đặc tả, ghi riêng status quan sát và để tester duyệt fixture. Sau khi sinh ca, tester chọn khoảng trống cần bổ sung và kiểm bản nháp Postman trước khi xuất. Báo cáo đếm ID đã thực thi, assertion và ca review tĩnh theo từng nhóm.

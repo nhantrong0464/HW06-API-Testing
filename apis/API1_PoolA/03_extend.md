@@ -24,6 +24,18 @@ Bản nháp có AI hỗ trợ, đã chạy Newman ngày 2026-12-08 ([kết quả
 | API1-EXT-009 | Schema / EP | API spec §1.2 / OpenAPI | Body cấp cao nhất là mảng một object | Với tài khoản thử đang mở, gửi `POST /api/login` có body là mảng chứa một object thông tin hợp lệ. Gửi lại cùng thông tin dưới dạng object theo đặc tả làm đối chứng. Giữ `Content-Type: application/json` ở cả hai lượt. | Body dạng mảng bị từ chối và không cấp JWT. Body dạng object đăng nhập được. Ghi mã lỗi thực đo cho mảng. | TC-008/021 đổi kiểu từng trường. Ca này đổi kiểu của toàn bộ body và giữ nguyên dữ liệu bên trong. |
 | API1-EXT-010 | Quan hệ biến đổi / JSON | FR-02 / API spec §1.2 | Hai cách mã hóa JSON của cùng email | Dùng tài khoản thử có email bắt đầu bằng `a`. Gửi hai request có cùng thông tin hợp lệ, lần đầu ghi ký tự `a` trực tiếp, lần hai biểu diễn ký tự đó bằng escape JSON `\u0061` trong raw body. Giữ nguyên các trường khác. | Cả hai request trả `200`, nhận JWT và thông tin cùng tài khoản. So ID hoặc email đã giải mã. Ghi có JWT mà không so giá trị hai token. | TC-012/013 đổi giá trị email. Ca này đổi cách biểu diễn JSON của cùng một giá trị. |
 
+## Đối chiếu P-25 cho đợt hai
+
+Dùng cột “Khoảng trống của bộ AI ban đầu” trong bảng trên làm dự đoán. Đối chiếu với prompt P-11/P-12/P-15 và bộ ca gốc trong [01_generate.md](01_generate.md). Đây là phân tích cho các ca có AI hỗ trợ. Nhóm nguyên nhân nêu giả thuyết dựa trên hiện vật đã có.
+
+| TC_ID | So với dự đoán | Phân tích P-25 | Nhóm nguyên nhân |
+|---|---|---|---|
+| API1-EXT-006 | Khớp một phần | P‑15 chốt assertion ở response login và TC‑001/040 chỉ xác nhận việc cấp token và kiểu dữ liệu. Collection có dùng token để dựng ca khác. Khoảng trống cụ thể là thiếu assertion hồ sơ đọc được bằng đúng danh tính của ca login này. | Prompt (a) / đặc thù API (c) |
+| API1-EXT-007 | Khớp | Các ca FR‑02 có đếm lượt sai và đo thời gian từ lúc bị khóa. Chưa đổi khoảng cách giữa hai lượt sai trước ngưỡng. Cần tách thời gian chờ giữa các lần sai khỏi thời gian khóa sau lượt thứ ba. | Prompt (a) / đặc thù API (c) |
+| API1-EXT-008 | Khớp | TC‑015 thay giá trị mật khẩu nhưng không thay trạng thái tài khoản. Thiếu luồng kết hợp đặt lại mật khẩu và đăng nhập, cùng fixture đăng nhập được trước khi reset và có OTP demo. | Prompt (a) / đặc thù API (c) |
+| API1-EXT-009 | Khớp | EP gốc phân lớp kiểu của từng thuộc tính. Kiểm tra kiểu của node gốc phải được nêu riêng khi lập mô hình schema. Mảng cấp cao nhất là JSON hợp lệ về cú pháp và là biến thể khác ca lỗi parser. | Prompt (a) / model (b) |
+| API1-EXT-010 | Khớp | TC‑012/013 thay giá trị email sau giải mã. Hai payload tương đương về giá trị cần một phép kiểm bất biến về danh tính, và phải giữ nguyên raw body để client không tự chuẩn hóa cách biểu diễn. | Prompt (a) / đặc thù API (c) |
+
 ## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.

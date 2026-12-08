@@ -24,6 +24,18 @@ Bản nháp có AI hỗ trợ, đã chạy Newman ngày 2026-12-08 ([kết quả
 | API2-EXT-009 | Bảng quyết định | FR-09 C1–C5 | Cùng tổng nhưng hai mã có ngưỡng khác nhau | Dùng một user thử chưa dùng hai mã và không checkout giữa các request. Áp lần lượt `SAVE10` và `BIGBUY` với tổng `400000`. Xác nhận cả hai mã đang hoạt động và còn hạn. | `SAVE10` giảm `40000`, còn `360000`. `BIGBUY` bị từ chối do tổng chưa đạt `500000`. Ghi mã HTTP thực đo khi bị từ chối. | Bộ gốc thử ngưỡng từng mã riêng. Ca này giữ nguyên tổng và user để kiểm API tra ngưỡng theo mã đang gửi. |
 | API2-EXT-010 | State / BVA | FR-09 C3/C5 | Thử lại cùng mã khi tổng đơn đã đạt ngưỡng | Dùng user chưa dùng `SAVE10`. Cùng JWT và mã, áp ở tổng `299999`, tiếp theo `300000`, rồi thử lại `299999`. Không checkout trong chuỗi. | Kết quả lần lượt là từ chối, giảm `30000` còn `270000`, rồi từ chối. Mỗi lượt phản ánh tổng gửi ở chính request đó. | TC-014–016 kiểm các tổng riêng lẻ. Chuỗi này kiểm kết quả khi cùng user vượt qua ngưỡng rồi quay trở lại dưới ngưỡng. |
 
+## Đối chiếu P-25 cho đợt hai
+
+Dùng cột “Khoảng trống của bộ AI ban đầu” trong bảng trên làm dự đoán. Đối chiếu với prompt P-11/P-12/P-15 và bộ ca gốc trong [01_generate.md](01_generate.md). Đây là phân tích cho các ca có AI hỗ trợ. Nhóm nguyên nhân nêu giả thuyết dựa trên hiện vật đã có.
+
+| TC_ID | So với dự đoán | Phân tích P-25 | Nhóm nguyên nhân |
+|---|---|---|---|
+| API2-EXT-006 | Khớp một phần | TC‑018/019 đã dùng BIGBUY ở hai tổng hợp lệ. Khoảng trống nằm ở việc chưa kiểm độ bất biến của mức giảm như một quan hệ, với hai tổng cách xa ngưỡng và đối chiếu cả tổng cuối. | Prompt (a) |
+| API2-EXT-007 | Khớp | TC‑034–036 tập trung vào fixture có lượt đã dùng. Ba lần xem trước tạo một chuỗi riêng để kiểm tác dụng phụ của thao tác. Đọc số lượt qua fixture giúp phân biệt bằng chứng trực tiếp với suy luận từ response. | Prompt (a) / đặc thù API (c) |
+| API2-EXT-008 | Khớp | Mô hình đã đổi user hoặc thay số lượt còn lại. Ca mới cố định user và đổi mã sau khi tiêu một lượt, kiểm khóa phân nhóm theo cặp user và mã. Cần fixture ghi nhận lượt qua checkout. | Prompt (a) / đặc thù API (c) |
+| API2-EXT-009 | Khớp | Bảng biên kiểm SAVE10 và BIGBUY theo từng nhóm riêng. Ca bổ sung dùng cùng tổng ở giữa hai ngưỡng. Mục tiêu là xác nhận nhánh nghiệp vụ thay đổi theo cấu hình của mã hiện tại. | Prompt (a) |
+| API2-EXT-010 | Khớp một phần | TC‑014/015 đã bao phủ từng giá trị, nên không tăng số điểm BVA. Ca bổ sung chạy một chuỗi cùng user dưới ngưỡng → tại ngưỡng → dưới ngưỡng để kiểm việc đánh giá lại mỗi request. | Prompt (a) / đặc thù API (c) |
+
 ## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.

@@ -24,6 +24,18 @@ Bản nháp có AI hỗ trợ, đã chạy Newman ngày 2026-12-08 ([kết quả
 | API3-EXT-009 | Kiểm tác dụng phụ | FR-18 / API spec §6.2 | Cập nhật trạng thái giữ nguyên thông tin đơn | Dựng đơn `pending` với địa chỉ và tổng tiền biết trước. Đọc lại bản ghi, gửi PUT chỉ có `status=confirmed` dưới dạng JSON, rồi đọc lại cùng ID. | `status` đổi sang `confirmed`. ID, chủ đơn, tổng tiền và địa chỉ giao hàng giữ nguyên. Dùng giá trị thực sự đọc được ở bước trước làm đối chứng. | TC-049 kiểm body có trường dư. Ca này kiểm thao tác hợp lệ chỉ gửi status và đối chiếu thông tin đơn trước/sau. |
 | API3-EXT-010 | Tích hợp / trạng thái kết thúc | FR-10 / FR-20 / FR-18 | Đơn user đã hủy không thể chuyển sang shipping | Dựng đơn của user thử và xác nhận bằng admin. Chủ đơn gọi `PUT /api/orders/:id/cancel`. Xác nhận đơn là `canceled`, sau đó admin thử chuyển cùng ID sang `shipping` qua API trạng thái. | User hủy thành công khi đơn còn `confirmed`. Lượt chuyển sang `shipping` bị từ chối. Đọc lại vẫn là `canceled`. | TC-018 xét cạnh từ fixture đã hủy. Ca này tạo trạng thái hủy bằng endpoint của chủ đơn rồi kiểm ràng buộc qua endpoint admin. |
 
+## Đối chiếu P-25 cho đợt hai
+
+Dùng cột “Khoảng trống của bộ AI ban đầu” trong bảng trên làm dự đoán. Đối chiếu với prompt P-11/P-12/P-15 và bộ ca gốc trong [01_generate.md](01_generate.md). Đây là phân tích cho các ca có AI hỗ trợ. Nhóm nguyên nhân nêu giả thuyết dựa trên hiện vật đã có.
+
+| TC_ID | So với dự đoán | Phân tích P-25 | Nhóm nguyên nhân |
+|---|---|---|---|
+| API3-EXT-006 | Khớp | TC‑026/028 bao phủ hai đoạn của cùng đường đi. Prompt P‑12 ưu tiên 0-switch/1-switch nên thiếu kiểm cả ba cạnh liên tục từ checkout trên cùng một đơn. Độ phủ cạnh giữ nguyên, có thêm độ phủ chuỗi. | Prompt (a) |
+| API3-EXT-007 | Khớp | TC gốc mô hình một đơn. EXT‑003 thêm đơn đối chứng cố định. Ca mới xen kẽ hai đơn, mỗi đơn có lịch sử trạng thái riêng, để kiểm tính độc lập của các cập nhật liên tiếp. | Prompt (a) / đặc thù API (c) |
+| API3-EXT-008 | Khớp | Đọc lại qua admin xác nhận cập nhật đã lưu. Còn thiếu kỳ vọng lịch sử cá nhân và danh sách admin nhất quán cho cùng ID sau đó. Đặc tả chia hai góc nhìn thành hai endpoint. | Prompt (a) / đặc thù API (c) |
+| API3-EXT-009 | Khớp một phần | TC‑049 đã nêu bất biến với trường bổ sung. Phần bổ sung thực sự là dùng payload hợp lệ tối thiểu, kiểm thông tin trước và sau thành công, gồm cả địa chỉ. | Prompt (a) |
+| API3-EXT-010 | Khớp một phần | TC‑018 đã bao phủ cạnh cấm. Ca mới dựng trạng thái kết thúc qua endpoint hủy của chủ đơn, rồi kiểm cùng bất biến ở API admin. Đây là độ phủ liên endpoint, không tăng độ phủ cạnh. | Prompt (a) / đặc thù API (c) |
+
 ## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.

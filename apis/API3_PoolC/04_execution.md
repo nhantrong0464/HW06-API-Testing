@@ -36,7 +36,7 @@
 | API3-TC-047 | 5/5 | PASS | — | — |
 | API3-TC-048 | 3/3 | PASS | — | — |
 | API3-TC-049 | 2/2 | PASS | — | — |
-| API3-TC-050 | 2/2 | PASS | — | Quan sát: HTTP 500 (CAND-01); đơn giữ pending. |
+| API3-TC-050 | 2/2 | PASS | — | Quan sát: HTTP 500 (BUG-005); đơn giữ pending. |
 | API3-TC-006 | 2/2 | PASS | — | — |
 | API3-TC-007 | 2/2 | PASS | — | — |
 | API3-TC-008 | 2/2 | PASS | — | — |
@@ -50,8 +50,8 @@
 | API3-TC-016 | 2/2 | PASS | — | — |
 | API3-TC-017 | 2/2 | PASS | — | — |
 | API3-TC-018 | 2/2 | PASS | — | — |
-| API3-TC-019 | 0/2 | FAIL | CAND-04 | SUT chấp nhận canceled → delivered (200) và đổi trạng thái. |
-| API3-EXT-001 | 2/4 | FAIL | CAND-03 | JWT role user đổi được đơn sang confirmed (200). |
+| API3-TC-019 | 0/2 | FAIL | BUG-008 | SUT chấp nhận canceled → delivered (200) và đổi trạng thái. |
+| API3-EXT-001 | 2/4 | FAIL | BUG-007 | JWT role user đổi được đơn sang confirmed (200). |
 | API3-EXT-002 | 4/4 | PASS | — | — |
 | API3-EXT-003 | 3/3 | PASS | — | — |
 | API3-EXT-005 | 3/3 | PASS | — | — |
@@ -61,4 +61,4 @@
 | API3-EXT-009 | 2/2 | PASS | — | — |
 | API3-EXT-010 | 3/3 | PASS | — | — |
 
-CAND-xx là ứng viên bug mới, chưa lập GitHub Issue; xem [bug report](../../bugs/bug_report.md#ứng-viên-chưa-báo-cáo).
+BUG-005…008 được lập issue #5…#8 ngày 2026-12-08 (trước đó ghi là ứng viên CAND-01…04); xem [bug report](../../bugs/bug_report.md).
