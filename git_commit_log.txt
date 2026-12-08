@@ -38,3 +38,5 @@ accd575 | 2026-12-08 17:11:46 +0700 | Nguyễn Ngọc Nhân Trọng | docs: lậ
 0362dce | 2026-12-08 18:02:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: git commit log [skip ci]
 853f64e | 2026-12-08 20:35:03 +0700 | Nguyễn Ngọc Nhân Trọng | test: ca EXT tự viết (15 ca), Newman thư mục *-SelfWritten; ứng viên CAND-05, CAND-06 [skip ci]
 faebce6 | 2026-12-08 20:38:30 +0700 | Nguyễn Ngọc Nhân Trọng | docs: issue #9, #10 (BUG-009, BUG-010), tự đánh giá 100, xuất lại PDF [skip ci]
+2cf5b27 | 2026-12-08 20:38:30 +0700 | Nguyễn Ngọc Nhân Trọng | docs: git commit log [skip ci]
+fef5632 | 2026-12-08 20:44:03 +0700 | Nguyễn Ngọc Nhân Trọng | docs: nhận xét của người làm bài trong AI audit report, xuất lại PDF [skip ci]
