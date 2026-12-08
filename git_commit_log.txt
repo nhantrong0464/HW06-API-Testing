@@ -1,0 +1,29 @@
+d7caed3 | 2026-12-07 12:45:33 +0700 | Nguyễn Ngọc Nhân Trọng | chore: init HW06 skeleton
+33c1d93 | 2026-12-07 12:45:33 +0700 | Nguyễn Ngọc Nhân Trọng | docs: requirements analysis, API selection, openapi spec
+e2f4499 | 2026-12-07 12:45:34 +0700 | Nguyễn Ngọc Nhân Trọng | API1: generate test cases with AI
+261f888 | 2026-12-07 12:45:34 +0700 | Nguyễn Ngọc Nhân Trọng | API2: generate test cases with AI
+4bb0cf6 | 2026-12-07 12:45:34 +0700 | Nguyễn Ngọc Nhân Trọng | API3: generate test cases with AI
+325d1ae | 2026-12-07 12:45:34 +0700 | Nguyễn Ngọc Nhân Trọng | chore: audit/extend worksheets with prefilled TC IDs
+e024422 | 2026-12-07 12:45:34 +0700 | Nguyễn Ngọc Nhân Trọng | docs: AI prompt inputs + P-14 real response capture
+cd72ebd | 2026-12-07 12:45:35 +0700 | Nguyễn Ngọc Nhân Trọng | test: postman collection + newman runs for API1-3
+189ded2 | 2026-12-07 12:45:35 +0700 | Nguyễn Ngọc Nhân Trọng | ci: newman pipeline workflow + CI/CD report skeleton
+ca588c8 | 2026-12-07 12:45:35 +0700 | Nguyễn Ngọc Nhân Trọng | API1-3: report bugs (GitHub Issues #1-#4)
+37332cf | 2026-12-07 12:45:40 +0700 | Nguyễn Ngọc Nhân Trọng | docs: AI audit report + remaining prompt logs
+bee7287 | 2026-12-07 13:03:18 +0700 | Nguyễn Ngọc Nhân Trọng | ci: newman pipeline (all pass)
+6747daa | 2026-12-07 13:04:13 +0700 | Nguyễn Ngọc Nhân Trọng | ci: demo one failing test
+2e093df | 2026-12-07 13:06:08 +0700 | Nguyễn Ngọc Nhân Trọng | docs: CI/CD report [skip ci]
+43be584 | 2026-12-07 13:12:09 +0700 | Nguyễn Ngọc Nhân Trọng | ci: revert demo failing test (all pass)
+47f6161 | 2026-12-07 13:12:55 +0700 | Nguyễn Ngọc Nhân Trọng | docs: CI/CD report – add revert run [skip ci]
+067e17a | 2026-12-07 13:23:22 +0700 | Nguyễn Ngọc Nhân Trọng | docs: record P-14 response observations
+3a6e618 | 2026-12-07 13:24:11 +0700 | Nguyễn Ngọc Nhân Trọng | docs: decide P-17 coverage gaps
+8c92276 | 2026-12-07 13:25:26 +0700 | Nguyễn Ngọc Nhân Trọng | test: audit all 122 generated test cases
+62e6895 | 2026-12-07 13:26:14 +0700 | Nguyễn Ngọc Nhân Trọng | test: add fifteen extension test cases
+143000a | 2026-12-07 13:27:43 +0700 | Nguyễn Ngọc Nhân Trọng | docs: design review-gated API test generator
+6bc3e03 | 2026-12-07 13:28:13 +0700 | Nguyễn Ngọc Nhân Trọng | docs: draft AI critique from audit evidence
+6706e8a | 2026-12-07 13:29:45 +0700 | Nguyễn Ngọc Nhân Trọng | docs: complete Excel test cases and summary
+d04356e | 2026-12-07 13:30:29 +0700 | Nguyễn Ngọc Nhân Trọng | docs: prepare Postman mock and monitor evidence workflow
+c64de6e | 2026-12-07 13:31:44 +0700 | Nguyễn Ngọc Nhân Trọng | docs: write API testing report
+f77ed19 | 2026-12-07 13:33:42 +0700 | Nguyễn Ngọc Nhân Trọng | docs: export and verify report PDFs
+571a0dc | 2026-12-07 13:33:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: complete README and assessment summary
+7f1bb24 | 2026-12-08 13:54:07 +0700 | Nguyễn Ngọc Nhân Trọng | docs: Postman evidence (console, runner, mock, monitor, data-driven) + self-written generator diagram [skip ci]
+e3d52b5 | 2026-12-08 14:00:44 +0700 | Nguyễn Ngọc Nhân Trọng | docs: AI audit – Claude sessions (CLAUDE-01..11) + re-export PDFs [skip ci]
