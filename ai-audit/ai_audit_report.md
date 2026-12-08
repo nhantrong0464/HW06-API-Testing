@@ -6,7 +6,7 @@
 | Tool | Phiên bản/model | Mục đích |
 |---|---|---|
 | OpenAI Codex | GPT-6 | Phân tích spec, thiết kế test case, Postman và GitHub Actions. |
-| Claude Code (VS Code) | Claude Opus 5.5 | Chuẩn bị đầu vào prompt, thu response thật, chạy Newman, xác minh và báo bug, Git/GitHub/CI, xử lý ảnh bằng chứng, xuất báo cáo. Chi tiết: log CLAUDE-01…12; chạy lại P-14, P-17, P-20, P-25, P-60 ở các log `*_r2.md`. |
+| Claude Code (VS Code) | Claude Opus 5.5 | Chuẩn bị đầu vào prompt, thu response thật, chạy Newman, xác minh và báo bug, Git/GitHub/CI, xử lý ảnh bằng chứng, xuất báo cáo. Chi tiết: log CLAUDE-01…13; chạy lại P-14, P-17, P-20, P-25, P-60 ở các log `*_r2.md`. |
 | Postman + Newman | | Thực thi |
 
 ## Nhật ký tương tác
@@ -72,3 +72,4 @@
 | 58 | Claude Code (Claude Opus 5.5) | 2026-12-08 | P-25 (chạy lại, 3 API) | [Nguyên văn](logs/P-25_r2.md#prompt) | Phân tích (a)/(b)/(c) cho 15 ca EXT, chép vào `03_extend.md`; 4/15 ca được P-17 sinh lại; lưu ý ca EXT ghi là có AI hỗ trợ. [Xem log](logs/P-25_r2.md#ai-output) | Chờ người làm bài ghi nhận xét. |
 | 59 | Claude Code (Claude Opus 5.5) | 2026-12-08 | P-60 (chạy lại) | [Nguyên văn](logs/P-60_r2.md#prompt) | Phản biện design.md/sơ đồ/pseudocode: 6 điểm yếu, 6 rủi ro hallucination, 4 điểm duyệt cần thêm, bảng chỉ số chất lượng, 7 đề xuất. Không vẽ sơ đồ. [Xem log](logs/P-60_r2.md#ai-output) | Chờ người làm bài ghi nhận xét. |
 | 60 | Claude Code (Claude Opus 5.5) | 2026-12-08 | Áp dụng quyết định sau P-17/P-20/P-25/P-60 | [Nguyên văn](logs/CLAUDE-12.md#prompt) | Gộp 4 ca EXT trùng vào P-17, đánh dấu 14 ca CHƯA AUDIT, đổi API2-TC-034/035 sang INCOMPLETE (27/1/94 trên 122), sửa căn cứ BUG-004 và issue #4, cập nhật README/report/CSV/xlsx, điền D1–D9 chờ xác nhận. [Xem log](logs/CLAUDE-12.md#ai-output) | Chờ người làm bài ghi nhận xét. |
+| 61 | Claude Code (Claude Opus 5.5) | 2026-12-08 | Kiểm tra phần A, Newman cho ca P-17/G3-9/EXT | [Nguyên văn](logs/CLAUDE-13.md#prompt) | Kiểm tra nhãn và số liệu phần A; sinh 3 thư mục *-Extended (53 ca) bằng `build_extended.js`; Newman 134 assertion (109 pass, 25 fail), 38 PASS / 15 FAIL / 1 BLOCKED; 4 ứng viên bug CAND-01…04 chưa lập issue; cập nhật 04_execution, CSV/xlsx, README, report, D8. P-61/P-62 chưa chạy vì thiếu bảng bước đã chốt. [Xem log](logs/CLAUDE-13.md#ai-output) | Chờ người làm bài ghi nhận xét. |

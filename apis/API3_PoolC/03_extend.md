@@ -1,6 +1,6 @@
 # API3 – Test case bổ sung
 
-Năm ca dưới đây là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
+Năm ca đợt đầu là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
 
 Quyết định của người làm bài (2026-12-08): các ca này **chưa được tính vào chỉ tiêu ca tự viết**. Chỉ tính những ca người làm bài thực sự tự soạn và có mục tiêu riêng. API3-EXT-004 trùng mục tiêu với API3-TC-047 (P-17) nên đã gộp bước đối chứng vào API3-TC-047 và bỏ khỏi số đếm EXT. Còn 4 ca EXT đề xuất có mục tiêu riêng.
 
@@ -12,7 +12,19 @@ Quyết định của người làm bài (2026-12-08): các ca này **chưa đư
 | API3-EXT-004 (đã gộp vào API3-TC-047) | EP / state | FR-10 / FR-18 | Mảng status chứa một giá trị hợp lệ | Admin dùng đơn pending. Gửi status là mảng chỉ có chuỗi confirmed rồi đọc lại đơn. Dùng fixture khác gửi confirmed kiểu chuỗi để đối chứng. | Mảng bị từ chối, đơn giữ pending. Chuỗi hợp lệ cập nhật đơn đối chứng sang confirmed. | TC-032 chỉ thử kiểu số, nên chưa kiểm cách parser xử lý mảng một phần tử. |
 | API3-EXT-005 | State | FR-10 / FR-18 | Sau delivered, lần cập nhật sau bị từ chối | Admin dựng đơn shipping, chuyển sang delivered và đọc lại. Tiếp theo gửi trạng thái canceled, đọc lại đơn. | Lượt một thành công. Lượt hai báo lỗi và trạng thái cuối vẫn delivered. | TC-015 review một cạnh từ delivered. Ca này xác nhận trạng thái kết thúc sau thao tác thành công qua API. |
 
-## Phân tích vì sao AI bỏ sót (P-25)
+## Năm ca EXT bổ sung
+
+Bản nháp có AI hỗ trợ, chưa chạy. Dùng tài khoản và dữ liệu thử riêng cho mỗi ca, trừ khi ca cần dùng cùng một fixture để đối chiếu. Gửi X-Student-Id theo cấu hình HW06. Kết quả dưới đây là kỳ vọng.
+
+| TC_ID | Kỹ thuật | Yêu cầu | Tên ca | Tiền điều kiện và các bước | Kỳ vọng | Khoảng trống của bộ AI ban đầu |
+|---|---|---|---|---|---|---|
+| API3-EXT-006 | State / tích hợp | FR-10 / FR-18 | Một đơn đi từ pending đến delivered | Dựng một đơn `pending` bằng checkout. Dùng JWT admin gửi `PUT /api/admin/orders/:id/status` lần lượt với `confirmed`, `shipping` và `delivered`. Đọc lại cùng ID qua `GET /api/admin/orders` sau mỗi bước. | Cùng một ID lần lượt là `confirmed`, `shipping`, `delivered`. Từng bước phải thành công trước khi chạy bước tiếp theo. | TC-026/028 kiểm hai cạnh mỗi ca. Ca này nối cả ba cạnh trên một đơn kể từ checkout. |
+| API3-EXT-007 | State / xen kẽ | FR-10 / FR-18 | Hai đơn đi theo hai nhánh khi cập nhật xen kẽ | Dựng hai đơn `pending` A và B. Admin chuyển A sang `confirmed`, hủy B, rồi chuyển A sang `shipping`. Đọc lại cả hai ID sau mỗi lần PUT. | Các cặp trạng thái A/B lần lượt là `confirmed/pending`, `confirmed/canceled`, `shipping/canceled`. | EXT-003 kiểm một lần cập nhật trên một đơn. Ca này xen kẽ hai đơn đích với hai nhánh trạng thái khác nhau. |
+| API3-EXT-008 | Tích hợp / nhất quán dữ liệu | FR-11 / FR-18 | Lịch sử đơn của user phản ánh cập nhật từ admin | Dựng đơn A của user thử. Đọc `GET /api/orders/my-orders` bằng JWT của chủ đơn. Chuyển A sang `confirmed` qua API admin. Đọc lại lịch sử cá nhân và danh sách admin theo đúng ID A. | Lịch sử cá nhân thấy A từ `pending` sang `confirmed`. Trạng thái cuối ở lịch sử và danh sách admin đều là `confirmed`. | TC-001 đọc lại trạng thái sau PUT. Ca này so dữ liệu từ hai endpoint thuộc hai vai trò. |
+| API3-EXT-009 | Kiểm tác dụng phụ | FR-18 / API spec §6.2 | Cập nhật trạng thái giữ nguyên thông tin đơn | Dựng đơn `pending` với địa chỉ và tổng tiền biết trước. Đọc lại bản ghi, gửi PUT chỉ có `status=confirmed` dưới dạng JSON, rồi đọc lại cùng ID. | `status` đổi sang `confirmed`. ID, chủ đơn, tổng tiền và địa chỉ giao hàng giữ nguyên. Dùng giá trị thực sự đọc được ở bước trước làm đối chứng. | TC-049 kiểm body có trường dư. Ca này kiểm thao tác hợp lệ chỉ gửi status và đối chiếu thông tin đơn trước/sau. |
+| API3-EXT-010 | Tích hợp / trạng thái kết thúc | FR-10 / FR-20 / FR-18 | Đơn user đã hủy không thể chuyển sang shipping | Dựng đơn của user thử và xác nhận bằng admin. Chủ đơn gọi `PUT /api/orders/:id/cancel`. Xác nhận đơn là `canceled`, sau đó admin thử chuyển cùng ID sang `shipping` qua API trạng thái. | User hủy thành công khi đơn còn `confirmed`. Lượt chuyển sang `shipping` bị từ chối. Đọc lại vẫn là `canceled`. | TC-018 xét cạnh từ fixture đã hủy. Ca này tạo trạng thái hủy bằng endpoint của chủ đơn rồi kiểm ràng buộc qua endpoint admin. |
+
+## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.
 

@@ -6,14 +6,14 @@
 
 ## Kết quả
 
-| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (CHƯA AUDIT) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
+| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (đã audit) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 8 | 0 | 32 | 2 | 3 | 4 | 3 | 1 | 1 |
-| API2 | 40 | 9 | 0 | 31 | 4 | 4 | 2 | 0 | 2 | 3 |
-| API3 | 42 | 10 | 1 | 31 | 8 | 4 | 2 | 2 | 0 | 0 |
-| **Tổng** | **122** | **27** | **1** | **94** | **14** | **11** | **8** | **5** | **3** | **4** |
+| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 14 | 9 | 5 | 1 |
+| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 14 | 3 | 11 | 3 |
+| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 33 | 31 | 2 | 0 |
+| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **61** | **43** | **18** | **4** |
 
-Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixture, và ghi 52 assertion với 42 pass, 10 fail. Cột TC có Newman đếm ID duy nhất có assertion tương ứng. Trong 4 bug, BUG-003 được ghi nhận ngoài Newman. Các ca EXT chưa chạy. Bộ AI có 136 ID: 122 ca P-15 đã audit và 14 ca P-17 có trạng thái CHƯA AUDIT. Tỷ lệ nhãn tính trên mẫu số 122: VALID 27/122 (22,1%). Cột EXT đếm 11 ca đề xuất có AI hỗ trợ còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Các ca EXT chưa được tính vào chỉ tiêu ca tự viết.
+Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixture, và ghi 52 assertion với 42 pass, 10 fail. Cột TC có Newman đếm ID duy nhất có assertion tương ứng. Trong 4 bug, BUG-003 được ghi nhận ngoài Newman. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 ứng viên bug chưa lập issue (CAND-01…04: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Ba file 03_extend.md có thêm 15 ca dự thảo đợt hai. Các ca EXT có AI hỗ trợ chưa được tính vào chỉ tiêu ca tự viết.
 
 ## Tài liệu và bằng chứng
 

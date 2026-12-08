@@ -1,6 +1,6 @@
 # API1 – Test case bổ sung
 
-Năm ca dưới đây là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
+Năm ca đợt đầu là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
 
 Quyết định của người làm bài (2026-12-08): các ca này **chưa được tính vào chỉ tiêu ca tự viết**. Chỉ tính những ca người làm bài thực sự tự soạn và có mục tiêu riêng. API1-EXT-001 trùng mục tiêu với API1-TC-042 (P-17) nên đã gộp bước đối chứng vào API1-TC-042 và bỏ khỏi số đếm EXT. API1-EXT-002 trùng mục tiêu với API1-TC-041 (P-17) nên đã gộp bước đối chứng vào API1-TC-041 và bỏ khỏi số đếm EXT. Còn 3 ca EXT đề xuất có mục tiêu riêng.
 
@@ -12,7 +12,19 @@ Quyết định của người làm bài (2026-12-08): các ca này **chưa đư
 | API1-EXT-004 | State / BVA | FR-02 | Lượt đúng ngay sau lần sai thứ ba | Dùng user fixture đang mở. Gửi đúng ba lượt sai liên tiếp, rồi gửi mật khẩu đúng ngay khi lượt thứ ba hoàn tất và trước 30 giây. | Lượt đúng bị từ chối và không cấp JWT. Chạy fixture đối chứng với hai lượt sai để xác nhận thông tin đúng. | TC-034 bắt đầu từ tài khoản đã khóa. Ca này xác minh thao tác kích hoạt khóa. |
 | API1-EXT-005 | Schema / privacy | FR-02 / SEC-01 | Phạm vi dữ liệu user trong hai role | Đăng nhập bằng hai fixture riêng user/admin. Kiểm cấu trúc JSON trả về mà không in giá trị token hay dữ liệu bí mật. | Cả hai trả JWT. Không có trường password, password_hash, reset_token, OTP hoặc secret tại mọi cấp trong user. | TC-037 chỉ nêu mật khẩu và hash, chưa kiểm dữ liệu khôi phục trên hai role. |
 
-## Phân tích vì sao AI bỏ sót (P-25)
+## Năm ca EXT bổ sung
+
+Bản nháp có AI hỗ trợ, chưa chạy. Dùng tài khoản và dữ liệu thử riêng cho mỗi ca, trừ khi ca cần dùng cùng một fixture để đối chiếu. Gửi X-Student-Id theo cấu hình HW06. Kết quả dưới đây là kỳ vọng.
+
+| TC_ID | Kỹ thuật | Yêu cầu | Tên ca | Tiền điều kiện và các bước | Kỳ vọng | Khoảng trống của bộ AI ban đầu |
+|---|---|---|---|---|---|---|
+| API1-EXT-006 | Tích hợp | FR-02 / API spec §2.1 | JWT mới dùng được để đọc hồ sơ | Tạo tài khoản thử có email và ID đã biết. Gửi `POST /api/login` với thông tin đúng. Lấy JWT vừa trả về và gọi `GET /api/users/me`. | Login trả `200` và JWT. `/api/users/me` trả hồ sơ khớp ID và email của fixture. Chỉ ghi kết quả đối chiếu, che JWT. | TC-001 kiểm response login, còn TC-040 kiểm kiểu token. Chưa gọi endpoint có xác thực bằng token vừa cấp. |
+| API1-EXT-007 | State / BVA | FR-02 | Ba lượt sai liên tiếp cách nhau quá 30 giây | Dùng tài khoản thử còn mở và bộ đếm đã reset. Gửi hai lượt sai. Chờ trên 30 giây kể từ khi lượt hai hoàn tất, rồi gửi lượt sai thứ ba. Gửi thông tin đúng ngay sau lượt ba, trước khi hết 30 giây khóa. Dùng tài khoản độc lập để đối chứng rằng thông tin đúng có thể đăng nhập. | Lượt đúng sau lượt sai thứ ba bị từ chối và không có JWT. Ghi mốc bắt đầu, thời điểm gửi và response. Tài khoản đối chứng nhận JWT. | TC-033–036 kiểm số lượt sai hoặc thời điểm hết khóa. Chưa kiểm khoảng nghỉ giữa lượt sai thứ hai và thứ ba. |
+| API1-EXT-008 | Tích hợp / trạng thái | FR-02 / FR-03 | Đăng nhập sau khi đặt lại mật khẩu | Dùng tài khoản thử đã xác nhận đăng nhập bằng mật khẩu cũ. Lấy OTP qua luồng đặt lại mật khẩu demo, dùng OTP để đặt mật khẩu mới hợp lệ, rồi gửi đúng một lần login với mật khẩu cũ và một lần với mật khẩu mới. | Mật khẩu cũ bị từ chối và không cấp JWT. Mật khẩu mới đăng nhập thành công và cấp JWT cho cùng tài khoản. Che OTP, mật khẩu và JWT trong bằng chứng. | TC-015 thử mật khẩu sai trên trạng thái tĩnh. Chưa kiểm đồng bộ thông tin xác thực sau khi đã đổi mật khẩu. |
+| API1-EXT-009 | Schema / EP | API spec §1.2 / OpenAPI | Body cấp cao nhất là mảng một object | Với tài khoản thử đang mở, gửi `POST /api/login` có body là mảng chứa một object thông tin hợp lệ. Gửi lại cùng thông tin dưới dạng object theo đặc tả làm đối chứng. Giữ `Content-Type: application/json` ở cả hai lượt. | Body dạng mảng bị từ chối và không cấp JWT. Body dạng object đăng nhập được. Ghi mã lỗi thực đo cho mảng. | TC-008/021 đổi kiểu từng trường. Ca này đổi kiểu của toàn bộ body và giữ nguyên dữ liệu bên trong. |
+| API1-EXT-010 | Quan hệ biến đổi / JSON | FR-02 / API spec §1.2 | Hai cách mã hóa JSON của cùng email | Dùng tài khoản thử có email bắt đầu bằng `a`. Gửi hai request có cùng thông tin hợp lệ, lần đầu ghi ký tự `a` trực tiếp, lần hai biểu diễn ký tự đó bằng escape JSON `\u0061` trong raw body. Giữ nguyên các trường khác. | Cả hai request trả `200`, nhận JWT và thông tin cùng tài khoản. So ID hoặc email đã giải mã. Ghi có JWT mà không so giá trị hai token. | TC-012/013 đổi giá trị email. Ca này đổi cách biểu diễn JSON của cùng một giá trị. |
+
+## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.
 

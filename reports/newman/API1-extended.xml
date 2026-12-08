@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="10" time="0.025">
+  <testsuite name="API1-Extended / API1-TC-041 · Content-Type rỗng" id="220b1d1c-e943-44ae-bb16-3d93d3405a93" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="API1-TC-041 • nếu không 200 thì không có token (HTTP 500)" time="0.004" classname="Api1ExtendedApi1Tc041ContentTypeRng"/>
+    <testcase name="API1-TC-041 • đối chứng application/json cấp JWT" time="0.004" classname="Api1ExtendedApi1Tc041ContentTypeRng"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-TC-042 · Lỗi parser JSON không lộ chi tiết" id="ab51a35f-132c-4a14-bd9f-f310f5db5d31" timestamp="2026-12-08T08:37:14.411Z" tests="5" failures="2" errors="0" time="0.002">
+    <testcase name="API1-TC-042 • HTTP 400" time="0.002" classname="Api1ExtendedApi1Tc042LiParserJsonKhongLChiTit"/>
+    <testcase name="API1-TC-042 • Content-Type JSON" time="0.002" classname="Api1ExtendedApi1Tc042LiParserJsonKhongLChiTit">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to match /^application\/json/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-TC-042 · Lỗi parser JSON không lộ chi tiết.]]>
+        <![CDATA[Test description: API1-TC-042 • Content-Type JSON.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to match /^application\/json/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to match /^application\/json/i
+   at Object.eval sandbox-script.js:2:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-TC-042 • không có token" time="0.002" classname="Api1ExtendedApi1Tc042LiParserJsonKhongLChiTit"/>
+    <testcase name="API1-TC-042 • không lộ stack trace hay đường dẫn" time="0.002" classname="Api1ExtendedApi1Tc042LiParserJsonKhongLChiTit">
+      <failure type="AssertionFailure" message="expected true to equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-TC-042 · Lỗi parser JSON không lộ chi tiết.]]>
+        <![CDATA[Test description: API1-TC-042 • không lộ stack trace hay đường dẫn.]]>
+        <![CDATA[Error message: expected true to equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to equal false
+   at Object.eval sandbox-script.js:4:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-TC-042 • đối chứng login chuẩn vẫn cấp JWT" time="0.002" classname="Api1ExtendedApi1Tc042LiParserJsonKhongLChiTit"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-003 · Bộ đếm giữa hai tài khoản độc lập" id="80e3371e-258d-4991-a943-5d5813916836" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="1" errors="0" time="0.001">
+    <testcase name="API1-EXT-003 • B (1 lần sai) đăng nhập đúng nhận JWT" time="0.001" classname="Api1ExtendedApi1Ext003BDmGiaHaiTaiKhonDcLp"/>
+    <testcase name="API1-EXT-003 • A (2 lần sai) vẫn nhận JWT vì FR-02 chỉ khóa từ lần sai thứ 3 (HTTP 403)" time="0.001" classname="Api1ExtendedApi1Ext003BDmGiaHaiTaiKhonDcLp">
+      <failure type="AssertionFailure" message="expected 403 to equal 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-EXT-003 · Bộ đếm giữa hai tài khoản độc lập.]]>
+        <![CDATA[Test description: API1-EXT-003 • A (2 lần sai) vẫn nhận JWT vì FR-02 chỉ khóa từ lần sai thứ 3 (HTTP 403).]]>
+        <![CDATA[Error message: expected 403 to equal 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 403 to equal 200
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-004 · Lượt đúng ngay sau lần sai thứ ba" id="bcef55ad-c728-4107-8534-656ce6f8c8b7" timestamp="2026-12-08T08:37:14.411Z" tests="3" failures="1" errors="0" time="0.002">
+    <testcase name="API1-EXT-004 • sau 3 lần sai, lượt đúng bị từ chối (HTTP 403)" time="0.002" classname="Api1ExtendedApi1Ext004LtDungNgaySauLnSaiThBa"/>
+    <testcase name="API1-EXT-004 • không cấp JWT" time="0.002" classname="Api1ExtendedApi1Ext004LtDungNgaySauLnSaiThBa"/>
+    <testcase name="API1-EXT-004 • đối chứng 2 lần sai vẫn đăng nhập được (HTTP 403)" time="0.002" classname="Api1ExtendedApi1Ext004LtDungNgaySauLnSaiThBa">
+      <failure type="AssertionFailure" message="expected 403 to equal 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-EXT-004 · Lượt đúng ngay sau lần sai thứ ba.]]>
+        <![CDATA[Test description: API1-EXT-004 • đối chứng 2 lần sai vẫn đăng nhập được (HTTP 403).]]>
+        <![CDATA[Error message: expected 403 to equal 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 403 to equal 200
+   at Object.eval sandbox-script.js:3:4).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-005 · Phạm vi dữ liệu user trong hai role" id="20c01423-1750-4a25-96a7-52764804ddd8" timestamp="2026-12-08T08:37:14.411Z" tests="4" failures="2" errors="0" time="0.002">
+    <testcase name="API1-EXT-005 • role user nhận JWT" time="0.002" classname="Api1ExtendedApi1Ext005PhmViDLiuUserTrongHaiRole"/>
+    <testcase name="API1-EXT-005 • role user không có trường nhạy cảm [bug #4]" time="0.002" classname="Api1ExtendedApi1Ext005PhmViDLiuUserTrongHaiRole">
+      <failure type="AssertionFailure" message="expected true to equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-EXT-005 · Phạm vi dữ liệu user trong hai role.]]>
+        <![CDATA[Test description: API1-EXT-005 • role user không có trường nhạy cảm [bug #4].]]>
+        <![CDATA[Error message: expected true to equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to equal false
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API1-EXT-005 • role admin nhận JWT" time="0.002" classname="Api1ExtendedApi1Ext005PhmViDLiuUserTrongHaiRole"/>
+    <testcase name="API1-EXT-005 • role admin không có trường nhạy cảm [bug #4]" time="0.002" classname="Api1ExtendedApi1Ext005PhmViDLiuUserTrongHaiRole">
+      <failure type="AssertionFailure" message="expected true to equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d870a4d4-c863-401a-9fbc-5dc1713ee5c3.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API1-Extended / API1-EXT-005 · Phạm vi dữ liệu user trong hai role.]]>
+        <![CDATA[Test description: API1-EXT-005 • role admin không có trường nhạy cảm [bug #4].]]>
+        <![CDATA[Error message: expected true to equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to equal false
+   at Object.eval sandbox-script.js:4:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-006 · JWT mới dùng được để đọc hồ sơ" id="e44b4ac3-7d4e-4c41-8624-1481922cbe6c" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API1-EXT-006 • login 200 và có JWT" time="0.002" classname="Api1ExtendedApi1Ext006JwtMiDungDcDDcHS"/>
+    <testcase name="API1-EXT-006 • /api/users/me khớp ID và email" time="0.002" classname="Api1ExtendedApi1Ext006JwtMiDungDcDDcHS"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-007 · Ba lượt sai liên tiếp cách nhau quá 30 giây" id="ad775f52-5e42-46ec-831e-b6a38a229cb2" timestamp="2026-12-08T08:37:14.411Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API1-EXT-007 • lượt đúng sau lượt sai thứ ba bị từ chối" time="0.003" classname="Api1ExtendedApi1Ext007BaLtSaiLienTipCachNhauQua30Giay"/>
+    <testcase name="API1-EXT-007 • không cấp JWT" time="0.003" classname="Api1ExtendedApi1Ext007BaLtSaiLienTipCachNhauQua30Giay"/>
+    <testcase name="API1-EXT-007 • đối chứng nhận JWT" time="0.003" classname="Api1ExtendedApi1Ext007BaLtSaiLienTipCachNhauQua30Giay"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-008 · Đăng nhập sau khi đặt lại mật khẩu" id="e51ecf33-ce1c-4a72-a772-6cf1c12258f1" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API1-EXT-008 • mật khẩu cũ bị từ chối, không JWT (HTTP 401)" time="0.003" classname="Api1ExtendedApi1Ext008DangNhpSauKhiDtLiMtKhu"/>
+    <testcase name="API1-EXT-008 • mật khẩu mới cấp JWT cho cùng tài khoản" time="0.003" classname="Api1ExtendedApi1Ext008DangNhpSauKhiDtLiMtKhu"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-009 · Body cấp cao nhất là mảng một object" id="3892aac1-79e7-4370-8bb7-21803095cfa5" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API1-EXT-009 • body mảng bị từ chối, không JWT (HTTP 401)" time="0.003" classname="Api1ExtendedApi1Ext009BodyCpCaoNhtLaMngMtObject"/>
+    <testcase name="API1-EXT-009 • đối chứng body object đăng nhập được" time="0.003" classname="Api1ExtendedApi1Ext009BodyCpCaoNhtLaMngMtObject"/>
+  </testsuite>
+  <testsuite name="API1-Extended / API1-EXT-010 · Hai cách mã hóa JSON của cùng email" id="f259d939-09f5-42e1-8ec2-3d86444af8ed" timestamp="2026-12-08T08:37:14.411Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API1-EXT-010 • email escape \u0061 trả 200 và JWT" time="0.003" classname="Api1ExtendedApi1Ext010HaiCachMaHoaJsonCaCungEmail"/>
+    <testcase name="API1-EXT-010 • hai cách mã hóa cùng tài khoản" time="0.003" classname="Api1ExtendedApi1Ext010HaiCachMaHoaJsonCaCungEmail"/>
+  </testsuite>
+</testsuites>

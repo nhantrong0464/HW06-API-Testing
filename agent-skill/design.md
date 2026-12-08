@@ -35,7 +35,7 @@ Sinh test case REST/JSON cho một endpoint mỗi lượt. Người dùng là te
 
 - Kiểm mỗi expected có ít nhất một trích dẫn tới hợp đồng hoặc được đánh dấu characterization. Với status HTTP còn bỏ ngỏ, testcase ghi invariant nghiệp vụ và lưu status quan sát riêng.
 - Kiểm độ phủ yêu cầu bằng số FR/SEC đã có ít nhất một TC được duyệt chia cho tổng FR/SEC trong phạm vi. Đếm riêng độ phủ lớp EP, điểm BVA và cạnh, ghi rõ tổng số mục mỗi nhóm.
-- Kiểm tỷ lệ VALID của bộ gốc bằng số ca VALID chia cho số ca AI. Baseline HW06 là 27/122 (22,1%) sau khi chấp nhận nhận xét P-20 R2-2; 14 ca P-17 chưa audit không tính vào mẫu số. Số liệu thực thi và số TC bổ sung theo dõi riêng trong workbook.
+- Kiểm tỷ lệ VALID của bộ gốc bằng số ca VALID chia cho số ca AI. Sau P-20, bộ gốc HW06 có 29/122 ca VALID (23,8%). Nhóm P-17 có 4/14 ca VALID và được thống kê riêng. Số liệu thực thi và số TC bổ sung theo dõi riêng trong workbook.
 - Đọc lại thứ cần bảo toàn sau thao tác ghi. Khi dữ liệu thay đổi giữa các ca như lượt dùng coupon, tài khoản khóa hoặc trạng thái đơn, seed lại trước ca kế tiếp.
 
 ## 6. Giới hạn

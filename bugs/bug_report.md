@@ -166,4 +166,11 @@ Newman report `reports/newman/API1.html`; `ai-audit/inputs/responses/API1_ok_log
 
 ## Ứng viên chưa báo cáo
 
-- `POST /api/login` với JSON hỏng trả 400 kèm trang HTML có stack trace và đường dẫn thư mục máy chủ. SRS không có yêu cầu trực tiếp về việc che stack trace, nên chưa lập bug; cần người làm bài quyết định căn cứ.
+Phát hiện từ lần chạy Newman 2026-12-08 (thư mục `API*-Extended`) và đã tái hiện bằng curl. Chưa lập GitHub Issue; người làm bài quyết định có báo cáo hay không và chọn căn cứ.
+
+| ID | API | Hiện tượng | Ca phát hiện | Căn cứ có thể dùng | Ghi chú |
+|---|---|---|---|---|---|
+| CAND-01 | API1, API2, API3 | Body không parse được (JSON hỏng, thiếu hoặc rỗng Content-Type, `text/plain`) trả 400/500 `text/html` kèm stack trace và đường dẫn thư mục máy chủ, ví dụ `TypeError: Cannot destructure property 'email' of 'req.body' as it is undefined`. | API1-TC-041, API1-TC-042, API2-TC-041…043, API3-TC-050 | FR-02 ("không để lộ chi tiết nguyên nhân") chỉ trực tiếp cho login. SRS không có yêu cầu chung về che stack trace. | Đã ghi nhận từ P-14 với JSON hỏng; nay mở rộng sang media type. |
+| CAND-02 | API1 | Tài khoản bị khóa ngay sau **2** lần sai (HTTP 403 ở lượt thứ 3 dù mật khẩu đúng), và còn khóa sau hơn 30 giây. Mã SUT cộng 2 vào `login_attempts` mỗi lần sai và đặt khóa 180 giây. | API1-EXT-003, API1-EXT-004 (đối chứng), API1-EXT-007 | FR-02: tăng bộ đếm đúng 1 đơn vị; khóa khi sai từ 3 lần; khóa 30 giây. | Ảnh hưởng mọi ca khóa tài khoản trong bộ gốc (API1-TC-033…036). |
+| CAND-03 | API3 | JWT role `user` đổi được trạng thái đơn qua `PUT /api/admin/orders/:id/status` (200, đơn chuyển confirmed). | API3-EXT-001 | SEC-03, FR-12, FR-18 | P-14 không phát hiện vì ca user token dùng cạnh no-op. |
+| CAND-04 | API3 | Admin chuyển được đơn `canceled` sang `delivered` (200, trạng thái đổi). | API3-TC-019 (chạy HTTP theo G3-9) | FR-10 (không có cạnh canceled → delivered) | Ca gốc TC-019 chỉ review guard nên bộ AI ban đầu không chạy. |

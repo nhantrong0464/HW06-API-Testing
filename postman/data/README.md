@@ -21,6 +21,10 @@ newman run postman/collections/HW06.postman_collection.json `
   --reporter-junit-export "reports/newman/$folder.xml"
 ```
 
+## Ca P-17, G3-9 và EXT (thư mục *-Extended)
+
+Ba thư mục `API1-Extended`, `API2-Extended`, `API3-Extended` được sinh lại bằng `node postman/scripts/build_extended.js` từ định nghĩa ca trong script. Mỗi ca tự đăng ký user mới qua `/api/register`, nên có thể chạy lặp trên cùng backend. API1-EXT-007 chờ 31 giây trong pre-request. Lệnh tương tự P-33, thay `--folder` bằng `API1-Extended`, `API2-Extended` hoặc `API3-Extended` và xuất báo cáo `reports/newman/<API>-extended.html`. CI chỉ chạy ba thư mục luồng chính.
+
 ## P-32 · Chạy dữ liệu CSV
 
 Chọn một thư mục `API1-Data`, `API2-Data` hoặc `API3-Data` trong Collection Runner và dùng file CSV cùng số trong `postman/data/`. Lệnh Newman tương đương dùng `--folder API1-Data -d postman/data/API1_runner.csv`. Bản CSV có hai dòng fixture mỗi API; `expectedMessage` để trống khi không có thông điệp được quy định. Các ca áp mã cần fixture chưa hết lượt. Các ca đơn hàng tạo đơn thử mới và nên chạy trên backend dành riêng cho thử nghiệm.

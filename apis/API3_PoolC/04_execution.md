@@ -16,3 +16,49 @@
 | 40 (gồm request dựng fixture) | 12 | 12 | 0 |
 
 - API3-TC-003 (confirmed → shipping) và API3-TC-004 (confirmed → canceled) pass, có đọc lại trạng thái đơn.
+
+## Lần chạy 2026-12-08 · ca P-17, ca sửa G3-9 và EXT
+
+- Thư mục `API3-Extended`, sinh bởi [build_extended.js](../../postman/scripts/build_extended.js). Mỗi ca đăng ký user mới qua `/api/register` nên không ảnh hưởng bộ đếm đăng nhập hay lượt mã của ca khác.
+- Lệnh: `newman run postman/collections/HW06.postman_collection.json -e postman/environments/local.postman_environment.json --folder API3-Extended --env-var studentId=<StudentID> --env-var userPassword=... --env-var adminPassword=... -r cli,htmlextra,junit --reporter-htmlextra-skipSensitiveData --reporter-htmlextra-export reports/newman/API3-extended.html --reporter-junit-export reports/newman/API3-extended.xml`
+- Báo cáo: [API3-extended.html](../../reports/newman/API3-extended.html), JUnit [API3-extended.xml](../../reports/newman/API3-extended.xml). SUT `eshop-sut` `85af3ba`, Newman 6.2.3.
+
+| Requests | Assertions | Pass | Fail | Ca PASS | Ca FAIL |
+|---|---|---|---|---|---|
+| 246 (gồm request dựng fixture) | 78 | 74 | 4 | 29 | 2 |
+
+| TC | Assertion pass | Kết quả | Bug / ứng viên | Ghi chú |
+|---|---|---|---|---|
+| API3-TC-043 | 3/3 | PASS | — | — |
+| API3-TC-044 | 3/3 | PASS | — | — |
+| API3-TC-045 | 3/3 | PASS | — | N và N+1 liên tiếp; HTTP 404. |
+| API3-TC-046 | 3/3 | PASS | — | — |
+| API3-TC-047 | 5/5 | PASS | — | — |
+| API3-TC-048 | 3/3 | PASS | — | — |
+| API3-TC-049 | 2/2 | PASS | — | — |
+| API3-TC-050 | 2/2 | PASS | — | Quan sát: HTTP 500 (CAND-01); đơn giữ pending. |
+| API3-TC-006 | 2/2 | PASS | — | — |
+| API3-TC-007 | 2/2 | PASS | — | — |
+| API3-TC-008 | 2/2 | PASS | — | — |
+| API3-TC-009 | 2/2 | PASS | — | — |
+| API3-TC-010 | 2/2 | PASS | — | — |
+| API3-TC-011 | 2/2 | PASS | — | — |
+| API3-TC-012 | 2/2 | PASS | — | — |
+| API3-TC-013 | 2/2 | PASS | — | — |
+| API3-TC-014 | 2/2 | PASS | — | — |
+| API3-TC-015 | 2/2 | PASS | — | — |
+| API3-TC-016 | 2/2 | PASS | — | — |
+| API3-TC-017 | 2/2 | PASS | — | — |
+| API3-TC-018 | 2/2 | PASS | — | — |
+| API3-TC-019 | 0/2 | FAIL | CAND-04 | SUT chấp nhận canceled → delivered (200) và đổi trạng thái. |
+| API3-EXT-001 | 2/4 | FAIL | CAND-03 | JWT role user đổi được đơn sang confirmed (200). |
+| API3-EXT-002 | 4/4 | PASS | — | — |
+| API3-EXT-003 | 3/3 | PASS | — | — |
+| API3-EXT-005 | 3/3 | PASS | — | — |
+| API3-EXT-006 | 4/4 | PASS | — | — |
+| API3-EXT-007 | 1/1 | PASS | — | — |
+| API3-EXT-008 | 2/2 | PASS | — | — |
+| API3-EXT-009 | 2/2 | PASS | — | — |
+| API3-EXT-010 | 3/3 | PASS | — | — |
+
+CAND-xx là ứng viên bug mới, chưa lập GitHub Issue; xem [bug report](../../bugs/bug_report.md#ứng-viên-chưa-báo-cáo).

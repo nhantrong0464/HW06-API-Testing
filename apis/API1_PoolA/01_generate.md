@@ -342,10 +342,10 @@ Chạy P-17 ngày 2026-12-08 với hai mục người làm bài xác nhận "Thi
 | TC_ID | Kỹ thuật | Yêu cầu | Tên | Tiền điều kiện | Method và endpoint | Headers | Request hoặc thao tác | Status | Expected body/schema |
 |---|---|---|---|---|---|---|---|---|---|
 | API1-TC-041 | EP | FR-02 | Content-Type rỗng | Tài khoản thử đang mở. Tắt tự động thêm Content-Type. Request đối chứng dùng `application/json`. | `POST /api/login` | Content-Type: (giá trị rỗng); X-Student-Id: {{studentId}} | Body login hợp lệ, header Content-Type có mặt nhưng rỗng | Chưa xác định | Characterization: ghi status, media type và có/không token. Nếu không phải 200 thì body không có `token`. Đối chứng JSON vẫn trả 200 và token. Ghi kết quả cạnh API1-TC-026 (header vắng) để tách hai lớp vắng và rỗng. |
-| API1-TC-042 | Schema / Security | FR-02 | Lỗi parser JSON không lộ chi tiết | Tài khoản thử đang mở | `POST /api/login` | Content-Type: application/json; X-Student-Id: {{studentId}} | Raw body `{"email":` (JSON thiếu dấu đóng), sau đó gửi login chuẩn đối chứng trên cùng tài khoản | 400 | Content-Type JSON, khớp schema lỗi §1.5. Không có `token`, không có stack trace, tên lớp lỗi hay đường dẫn tệp. Request đối chứng vẫn trả 200 và token. |
+| API1-TC-042 | Schema / Security | FR-02 | Lỗi parser JSON không lộ chi tiết | Tài khoản thử đang mở | `POST /api/login` | Content-Type: application/json; X-Student-Id: {{studentId}} | Raw body `{"email":` (JSON thiếu dấu đóng), sau đó gửi login chuẩn đối chứng trên cùng tài khoản | Theo quan sát | Từ chối, không JWT, không lộ chi tiết nội bộ. Đối chứng JSON hợp lệ cấp JWT. Ghi mã, media type và schema lỗi theo quan sát. |
 
 Chỉnh sửa ca hiện có theo G1-5 (giữ nguyên ID, không tính thêm): API1-TC-003 và API1-TC-015 đổi Status từ `4xx (giả định)` thành `401` và Expected thành `error = "Invalid email or password"`, không có `token`, khớp schema lỗi. Căn cứ: P-14 và FR-02 (thông báo lỗi không lộ nguyên nhân).
 
 Quyết định trùng lặp (người làm bài, 2026-12-08): giữ API1-TC-041 và API1-TC-042 làm ca chính. Bước đối chứng hữu ích từ API1-EXT-002 và API1-EXT-001 đã gộp vào hai ca này. Hai ca EXT bị bỏ khỏi số đếm EXT, xem [03_extend.md](03_extend.md).
 
-Tổng sau P-17: 40 ca P-15 đã audit + 2 ca P-17 = 42 ID. Hai ca mới có trạng thái CHƯA AUDIT.
+Tổng sau P-17: 40 ca P-15 đã audit + 2 ca P-17 = 42 ID.  Nhãn P-17: 0 VALID, 2 INCOMPLETE. [Chi tiết audit](02_audit.md).

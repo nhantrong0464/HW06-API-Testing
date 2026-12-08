@@ -2,7 +2,7 @@
 
 | VALID | INVALID | INCOMPLETE | Tổng |
 |---|---|---|---|
-| 10 | 1 | 31 | 42 |
+| 11 | 1 | 30 | 42 |
 
 Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất để chuẩn hóa fixture và oracle. Kết quả thực thi xem trong [báo cáo Newman](04_execution.md). Những ca review mã nguồn được kiểm bằng nguồn hoặc kết quả phân tích tĩnh.
 
@@ -44,7 +44,7 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 | API3-TC-034 | FR-10 / FR-18 | Status có khoảng trắng | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
 | API3-TC-035 | FR-10 / FR-18 | Status Unicode | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
 | API3-TC-036 | FR-10 / FR-18 | Status quá dài để thăm dò | INCOMPLETE | FR-10 chỉ chấp nhận trạng thái trong enum. Oracle hiện tập trung vào đơn khác, bỏ sót đơn mục tiêu. | Dựng đơn pending đã xác nhận. Gửi đúng biến thể status. Kỳ vọng bị từ chối và đơn mục tiêu vẫn pending. Ghi status và error thực tế. |
-| API3-TC-037 | FR-10 / FR-18 | ID chưa cấp | INCOMPLETE | FR-18 cập nhật đơn theo ID. P-14 đã có mẫu ID chưa cấp. | Xác minh ID chưa cấp và dùng admin với đích hợp lệ. Kỳ vọng 404 JSON có error theo baseline mẫu; đơn đối chứng giữ nguyên. |
+| API3-TC-037 | FR-10 / FR-18 | ID chưa cấp | VALID | FR-18 ràng buộc cập nhật theo ID. ID chưa cấp không được cập nhật nhầm đơn fixture. | Xác minh ID chưa cấp, gửi PUT với JWT admin và trạng thái đích hợp lệ. Kiểm đơn đối chứng giữ nguyên. Ghi 404 và thông điệp P-14 làm baseline. |
 | API3-TC-038 | FR-10 / FR-18 | ID bằng 0 | INCOMPLETE | FR-18 không nêu quy tắc phản hồi cụ thể cho lớp ID này. | Xác minh ID không trỏ tới đơn hợp lệ. Gửi với admin và status hợp lệ. Kỳ vọng không cập nhật đơn, đọc lại đơn đối chứng và ghi HTTP thực đo. |
 | API3-TC-039 | FR-10 / FR-18 | ID dạng chữ | INCOMPLETE | FR-18 không nêu quy tắc phản hồi cụ thể cho lớp ID này. | Xác minh ID không trỏ tới đơn hợp lệ. Gửi với admin và status hợp lệ. Kỳ vọng không cập nhật đơn, đọc lại đơn đối chứng và ghi HTTP thực đo. |
 | API3-TC-040 | SEC-02/03 | Guard yêu cầu JWT hợp lệ và role admin | VALID | SEC-02/03 yêu cầu đồng thời JWT hợp lệ và role admin. Phù hợp với review guard. | — |
@@ -53,33 +53,33 @@ Nhãn đánh giá dự thảo gốc. Bản sửa là thiết kế đề xuất �
 
 Nguồn: [SRS](../../docs/spec/SRS_eshop_README.md), [API spec](../../docs/spec/api_specification.md), [P-14](../../ai-audit/inputs/P-14_responses.md) và [P-17](../../ai-audit/inputs/P-17_gap_confirmation.md).
 
-## Ca P-17 chờ audit
+## Audit ca bổ sung P-17
 
-Bộ AI hiện có 50 ID: 42 ca P-15 đã audit và 8 ca P-17 chờ audit. Tỷ lệ nhãn ở bảng tổng kết vẫn tính trên 42 ca gốc (mẫu số 122 cho cả bộ).
+Ca P-17 được thống kê riêng khỏi bộ gốc: 3 VALID, 5 INCOMPLETE. Nhãn đánh giá thiết kế ca, còn kết quả thực thi theo dõi riêng.
 
-| TC_ID | Yêu cầu | Ca kiểm thử | Trạng thái |
-|---|---|---|---|
-| API3-TC-043 | FR-18 | ID là chuỗi số rất dài | CHƯA AUDIT |
-| API3-TC-044 | FR-18 | ID số âm | CHƯA AUDIT |
-| API3-TC-045 | FR-18 | ID số thập phân | CHƯA AUDIT |
-| API3-TC-046 | FR-10 | Status kiểu boolean | CHƯA AUDIT |
-| API3-TC-047 | FR-10 | Status kiểu mảng | CHƯA AUDIT |
-| API3-TC-048 | FR-10 | Status kiểu object | CHƯA AUDIT |
-| API3-TC-049 | FR-18 | Trường dư trong body | CHƯA AUDIT |
-| API3-TC-050 | FR-18 | Body JSON với media type text/plain | CHƯA AUDIT |
+| TC_ID | Yêu cầu | Ca kiểm thử | Nhãn | Lý do | Bản sửa hoặc cách chấm |
+|---|---|---|---|---|---|
+| API3-TC-043 | FR-18 | ID là chuỗi số rất dài | INCOMPLETE | Kỳ vọng không đơn nào đổi vượt phạm vi fixture có thể kiểm tra. | Xác định đơn fixture cụ thể để đọc lại. Ghi cách API xử lý ID dài và mã HTTP thực đo. |
+| API3-TC-044 | FR-18 | ID số âm | INCOMPLETE | Cần xác minh ID âm chưa được cấp và xác định các đơn đối chứng đọc lại. | Xác minh -1 chưa được cấp, đọc lại các đơn fixture đã nêu. Ghi mã và schema lỗi thực đo. |
+| API3-TC-045 | FR-18 | ID số thập phân | INCOMPLETE | Oracle cần hai đơn nhưng tiền điều kiện mới nêu đơn N. | Dựng và xác nhận cả N và N+1 ở pending. Đọc lại cả hai sau PUT với N.5. |
+| API3-TC-046 | FR-10 | Status kiểu boolean | VALID | OpenAPI yêu cầu status là chuỗi. Request boolean phải bị từ chối và đơn giữ pending. | Ghi mã HTTP và schema lỗi theo quan sát. |
+| API3-TC-047 | FR-10 | Status kiểu mảng | VALID | OpenAPI yêu cầu status là chuỗi. Mảng bị từ chối, đơn đích giữ pending. Đối chứng chuỗi chuyển đơn riêng sang confirmed. | Ghi mã HTTP và schema lỗi theo quan sát. |
+| API3-TC-048 | FR-10 | Status kiểu object | VALID | OpenAPI yêu cầu status là chuỗi. Object bị từ chối và đơn giữ pending. | Ghi mã HTTP và schema lỗi theo quan sát. |
+| API3-TC-049 | FR-18 | Trường dư trong body | INCOMPLETE | Ca hiện mới có kỳ vọng đầy đủ cho nhánh chấp nhận. | Nếu chấp nhận thì chỉ status đổi. Nếu từ chối thì status, total_amount và user_id đều giữ nguyên. |
+| API3-TC-050 | FR-18 | Body JSON với media type text/plain | INCOMPLETE | Chưa có chính sách cho text/plain. | Thêm đối chứng application/json trên đơn độc lập. Ghi và đối chiếu response với trạng thái đọc lại. |
 
 ## Ý kiến reviewer AI (P-20) – chấp nhận / bác bỏ
 
-Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). AI không sửa bảng. Cột Quyết định và Lý do do người làm bài điền.
+Claude Code chạy P-20 ngày 2026-12-08 trên toàn bộ bảng nhãn ở trên ([log](../../ai-audit/logs/P-20_r2.md)). Bảng ghi quyết định áp dụng sau phản biện. Ca đủ fixture và expected nghiệp vụ có thể đạt VALID khi mã HTTP cụ thể còn mở. Review tĩnh được thống kê riêng khỏi ca HTTP.
 
 | # | TC | Nhận xét AI | Quyết định | Lý do |
 |---|---|---|---|---|
-| R3-1 | API3-TC-020 | Lý do INCOMPLETE là sơ đồ "thiếu cạnh admin shipping → canceled". FR-10 nói đơn "phải tuân theo sơ đồ", và FR-20 chỉ cho hủy khi `pending` hoặc `confirmed`. Không có cạnh nghĩa là cạnh cấm, nên expected "từ chối" suy được từ SRS như API3-TC-006…019. | | |
-| R3-2 | API3-TC-021…025 | Lập luận giống R3-1: sơ đồ FR-10 không có vòng X → X. Nếu cạnh không có trong sơ đồ được coi là cấm ở TC-006…019 thì no-op cũng nên theo cùng quy tắc, hoặc ghi rõ vì sao no-op được đối xử khác. | | |
-| R3-3 | API3-TC-040 | VALID dựa trên review guard. P-14 chưa có bằng chứng runtime cho SEC-03 (ca role user dùng cạnh no-op). Nhãn của ca review có thể giữ, nhưng không nên coi SEC-03 đã được kiểm qua API cho tới khi chạy API3-EXT-001. | | |
-| R3-4 | API3-TC-041 | Review SEC-05 không thực thi qua API; tách khỏi tỉ lệ VALID của ca HTTP. | | |
-| R3-5 | API3-TC-042 | INVALID vì trùng TC-001, nhưng bản sửa tái dùng ID 042 cho một ca mới. Nếu ca 042 được dùng lại thì không còn là INVALID trong tổng kết sau sửa. Cần ghi rõ con số 1 INVALID là của bản gốc. Tiêu chí trùng cũng cần áp dụng đều cho API1-TC-039/040 và API2-TC-039/040 (R1-9, R2-10). | | |
-| R3-6 | API3-TC-003, API3-TC-005 | Tiền điều kiện "đơn fixture confirmed/shipping" cần chuỗi PUT hợp lệ trước đó. Nếu bước dựng dùng chính API đang kiểm thì lỗi ở cạnh trước làm hỏng ca sau. Nên ghi rõ thứ tự dựng và kiểm đọc lại sau mỗi bước (FR-10). | | |
-| R3-7 | API3-TC-001…005, API3-TC-026…028 | Expected chỉ kiểm đơn đích. FR-18 cập nhật theo ID; nên đọc lại một đơn đối chứng để phát hiện cập nhật nhầm đơn (đã có ở API3-EXT-003). | | |
-| R3-8 | API3-TC-029…036 | Lý do "Oracle hiện tập trung vào đơn khác" đúng với dòng P-15 ("không làm đổi đơn khác"). Bản sửa hợp lý. P-14 cho biết thêm `not_a_status` trả 400 với thông điệp chuyển trạng thái, có thể dùng làm baseline quan sát. | | |
-| R3-9 | API3-TC-037 | P-14 có 404 `Order not found`. Lý do vẫn INCOMPLETE vì FR-18 không định nghĩa mã. Expected "không cập nhật đơn đối chứng" suy được từ FR-18; xem quy ước chung ở R1-8. | | |
+| R3-1 | API3-TC-020 | Lý do INCOMPLETE là sơ đồ "thiếu cạnh admin shipping → canceled". FR-10 nói đơn "phải tuân theo sơ đồ", và FR-20 chỉ cho hủy khi `pending` hoặc `confirmed`. Không có cạnh nghĩa là cạnh cấm, nên expected "từ chối" suy được từ SRS như API3-TC-006…019. | Bác bỏ đổi nhãn | Giữ TC-020 là INCOMPLETE. Sơ đồ FR-10 thiếu cạnh shipping → canceled, trong khi phần văn bản nói admin có thể thao tác khi đơn đang shipping. Cần làm rõ quyền hủy. |
+| R3-2 | API3-TC-021…025 | Lập luận giống R3-1: sơ đồ FR-10 không có vòng X → X. Nếu cạnh không có trong sơ đồ được coi là cấm ở TC-006…019 thì no-op cũng nên theo cùng quy tắc, hoặc ghi rõ vì sao no-op được đối xử khác. | Chấp nhận một phần | Giữ TC-021–025 là INCOMPLETE cho tới khi xác nhận cách xử lý cập nhật cùng trạng thái. Kiểm trạng thái giữ nguyên và ghi nhận response. |
+| R3-3 | API3-TC-040 | VALID dựa trên review guard. P-14 chưa có bằng chứng runtime cho SEC-03 (ca role user dùng cạnh no-op). Nhãn của ca review có thể giữ, nhưng không nên coi SEC-03 đã được kiểm qua API cho tới khi chạy API3-EXT-001. | Chấp nhận | Giữ TC-040 là VALID cho review quyền. Chỉ tính độ phủ SEC-03 qua HTTP sau khi chạy JWT user trên một cạnh hợp lệ, có admin đối chứng. |
+| R3-4 | API3-TC-041 | Review SEC-05 không thực thi qua API; tách khỏi tỉ lệ VALID của ca HTTP. | Chấp nhận | Giữ TC-041 trong nhóm review tĩnh SEC-05 và thống kê riêng khỏi ca HTTP. |
+| R3-5 | API3-TC-042 | INVALID vì trùng TC-001, nhưng bản sửa tái dùng ID 042 cho một ca mới. Nếu ca 042 được dùng lại thì không còn là INVALID trong tổng kết sau sửa. Cần ghi rõ con số 1 INVALID là của bản gốc. Tiêu chí trùng cũng cần áp dụng đều cho API1-TC-039/040 và API2-TC-039/040 (R1-9, R2-10). | Chấp nhận | Giữ TC-042 gốc là INVALID vì trùng TC-001. Gộp assertion response mới vào TC-001 và giữ TC-042 để truy vết bản gốc. |
+| R3-6 | API3-TC-003, API3-TC-005 | Tiền điều kiện "đơn fixture confirmed/shipping" cần chuỗi PUT hợp lệ trước đó. Nếu bước dựng dùng chính API đang kiểm thì lỗi ở cạnh trước làm hỏng ca sau. Nên ghi rõ thứ tự dựng và kiểm đọc lại sau mỗi bước (FR-10). | Chấp nhận | Bổ sung chuỗi dựng trạng thái cho TC-003/005 và đọc lại sau mỗi bước. Khi bước dựng lỗi, ghi ca bị chặn ở fixture. |
+| R3-7 | API3-TC-001…005, API3-TC-026…028 | Expected chỉ kiểm đơn đích. FR-18 cập nhật theo ID; nên đọc lại một đơn đối chứng để phát hiện cập nhật nhầm đơn (đã có ở API3-EXT-003). | Chấp nhận | Đọc lại đơn đích và đơn đối chứng ở TC-001–005 và TC-026–028 để kiểm API chỉ cập nhật đúng ID. |
+| R3-8 | API3-TC-029…036 | Lý do "Oracle hiện tập trung vào đơn khác" đúng với dòng P-15 ("không làm đổi đơn khác"). Bản sửa hợp lý. P-14 cho biết thêm `not_a_status` trả 400 với thông điệp chuyển trạng thái, có thể dùng làm baseline quan sát. | Chấp nhận | Với TC-029–036, kiểm đơn đích và đơn đối chứng giữ nguyên khi status bị từ chối. HTTP 400 của not_a_status là baseline P-14. |
+| R3-9 | API3-TC-037 | P-14 có 404 `Order not found`. Lý do vẫn INCOMPLETE vì FR-18 không định nghĩa mã. Expected "không cập nhật đơn đối chứng" suy được từ FR-18; xem quy ước chung ở R1-8. | Chấp nhận | Chấm TC-037 là VALID khi xác minh ID chưa được cấp và kiểm đơn đối chứng giữ nguyên. Mã 404 và thông điệp thực đo là baseline. |

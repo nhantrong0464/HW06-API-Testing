@@ -22,15 +22,15 @@ P-14 ghi nhận API1 trả error JSON khi sai thông tin và HTML chứa stack t
 
 ## 3. API1 · Đăng nhập
 
-Bộ 40 ca bao phủ kiểu dữ liệu, media type, khóa tài khoản và schema. Audit giữ 8 ca VALID, các ca còn lại cần fixture cụ thể hoặc oracle được xác nhận. Các ca bổ sung đề xuất kiểm parser (đã gộp vào API1-TC-041/042), sự độc lập của bộ đếm, thao tác kích hoạt khóa và dữ liệu trả về theo role. Newman xác nhận HTTP/JSON/JWT của ca thành công và phát hiện trường nhạy cảm trong user ở cả bốn lượt chạy. [Audit API1](../apis/API1_PoolA/02_audit.md), [Extend API1](../apis/API1_PoolA/03_extend.md), [Kết quả API1](../reports/newman/API1.html)
+Bộ 40 ca bao phủ kiểu dữ liệu, media type, khóa tài khoản và schema. Audit giữ 7 ca VALID, các ca còn lại cần fixture cụ thể hoặc oracle được xác nhận. Các ca bổ sung đề xuất kiểm parser (đã gộp vào API1-TC-041/042), sự độc lập của bộ đếm, thao tác kích hoạt khóa và dữ liệu trả về theo role. Newman xác nhận HTTP/JSON/JWT của ca thành công và phát hiện trường nhạy cảm trong user ở cả bốn lượt chạy. [Audit API1](../apis/API1_PoolA/02_audit.md), [Extend API1](../apis/API1_PoolA/03_extend.md), [Kết quả API1](../reports/newman/API1.html)
 
 ## 4. API2 · Áp mã giảm giá
 
-Bộ 40 ca bao phủ bảng C1–C5, các mốc 300000 và 500000, loại mã phần trăm và cố định. Audit giữ 9 ca VALID; API2-TC-034/035 chuyển sang INCOMPLETE vì chưa có fixture xác nhận lượt dùng qua checkout. Các ca bổ sung đề xuất đối chiếu tỷ lệ ở hai tổng, giới hạn lượt VIP100, lượt theo từng user và mã inactive; ca parser đã gộp vào API2-TC-043. Newman ghi nhận sai công thức SAVE10 và từ chối BIGBUY ở đúng ngưỡng. P-14 và xác minh ngoài Newman ghi nhận API áp mã khi thiếu JWT. [Audit API2](../apis/API2_PoolB/02_audit.md), [Extend API2](../apis/API2_PoolB/03_extend.md), [Kết quả API2](../reports/newman/API2.html)
+Bộ 40 ca bao phủ bảng C1–C5, các mốc 300000 và 500000, loại mã phần trăm và cố định. Audit giữ 11 ca VALID; API2-TC-034/035 chuyển sang INCOMPLETE vì chưa có fixture xác nhận lượt dùng qua checkout. Các ca bổ sung đề xuất đối chiếu tỷ lệ ở hai tổng, giới hạn lượt VIP100, lượt theo từng user và mã inactive; ca parser đã gộp vào API2-TC-043. Newman ghi nhận sai công thức SAVE10 và từ chối BIGBUY ở đúng ngưỡng. P-14 và xác minh ngoài Newman ghi nhận API áp mã khi thiếu JWT. [Audit API2](../apis/API2_PoolB/02_audit.md), [Extend API2](../apis/API2_PoolB/03_extend.md), [Kết quả API2](../reports/newman/API2.html)
 
 ## 5. API3 · Cập nhật trạng thái đơn
 
-Bộ 42 ca bao phủ cạnh, URL ID, tham số status và guard. Audit giữ 10 ca VALID, phát hiện một ca trùng và đề xuất chuyển các cạnh cấm từ review thành ca HTTP có bước đọc lại đơn. Các ca bổ sung đề xuất kiểm role trên cạnh hợp lệ, khôi phục sau cạnh cấm, đơn đối chứng và trạng thái kết thúc; ca status sai kiểu đã gộp vào API3-TC-047. Newman xác nhận confirmed → shipping và confirmed → canceled, gồm đọc lại đơn. [Audit API3](../apis/API3_PoolC/02_audit.md), [Extend API3](../apis/API3_PoolC/03_extend.md), [Kết quả API3](../reports/newman/API3.html)
+Bộ 42 ca bao phủ cạnh, URL ID, tham số status và guard. Audit giữ 11 ca VALID, phát hiện một ca trùng và đề xuất chuyển các cạnh cấm từ review thành ca HTTP có bước đọc lại đơn. Các ca bổ sung đề xuất kiểm role trên cạnh hợp lệ, khôi phục sau cạnh cấm, đơn đối chứng và trạng thái kết thúc; ca status sai kiểu đã gộp vào API3-TC-047. Newman xác nhận confirmed → shipping và confirmed → canceled, gồm đọc lại đơn. [Audit API3](../apis/API3_PoolC/02_audit.md), [Extend API3](../apis/API3_PoolC/03_extend.md), [Kết quả API3](../reports/newman/API3.html)
 
 ## 6. Postman, Newman và CI/CD
 
@@ -42,6 +42,10 @@ Collection thực thi có environment local/CI, pre-request gắn X-Student-Id, 
 | API2 | 8 | 20 | 14 | 6 |
 | API3 | 40 | 12 | 12 | 0 |
 | **Tổng** | **52** | **52** | **42** | **10** |
+| API1-Extended (08/12) | 59 | 27 | 21 | 6 |
+| API2-Extended (08/12) | 66 | 29 | 14 | 15 |
+| API3-Extended (08/12) | 246 | 78 | 74 | 4 |
+| **Tổng 08/12** | **371** | **134** | **109** | **25** |
 
 Số request có bước dựng fixture. CI chạy scope luồng chính và bỏ qua hai assertion gắn known bug trong lần pass. Lần demo thứ hai chủ động tạo một ca fail bằng cách đổi kỳ vọng HTTP của API3-TC-003. [CI/CD report](../reports/cicd/cicd_report.md), [Run A](https://github.com/nhantrong0464/HW06-API-Testing/actions/runs/47760785094), [Run B](https://github.com/nhantrong0464/HW06-API-Testing/actions/runs/47760901778)
 
@@ -62,14 +66,14 @@ Generator đọc hợp đồng, tạo mô hình, sinh ca, đối chiếu mẫu r
 
 ## 9. Test summary
 
-| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (CHƯA AUDIT) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
+| API | AI gốc đã audit | VALID | INVALID | INCOMPLETE | P-17 (đã audit) | EXT đề xuất (AI hỗ trợ) | TC có Newman | TC pass | TC fail | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| API1 | 40 | 8 | 0 | 32 | 2 | 3 | 4 | 3 | 1 | 1 |
-| API2 | 40 | 9 | 0 | 31 | 4 | 4 | 2 | 0 | 2 | 3 |
-| API3 | 42 | 10 | 1 | 31 | 8 | 4 | 2 | 2 | 0 | 0 |
-| **Tổng** | **122** | **27** | **1** | **94** | **14** | **11** | **8** | **5** | **3** | **4** |
+| API1 | 40 | 7 | 0 | 33 | 2 | 3 | 14 | 9 | 5 | 1 |
+| API2 | 40 | 11 | 0 | 29 | 4 | 4 | 14 | 3 | 11 | 3 |
+| API3 | 42 | 11 | 1 | 30 | 8 | 4 | 33 | 31 | 2 | 0 |
+| **Tổng** | **122** | **29** | **1** | **92** | **14** | **11** | **61** | **43** | **18** | **4** |
 
-TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Phạm vi thực thi này chưa bao gồm ca EXT và ca P-17. Bộ AI có 136 ID: 122 ca P-15 đã audit và 14 ca P-17 có trạng thái CHƯA AUDIT. Tỷ lệ nhãn tính trên mẫu số 122: VALID 27/122 (22,1%). Cột EXT đếm 11 ca đề xuất có AI hỗ trợ còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Các ca EXT chưa được tính vào chỉ tiêu ca tự viết. [Workbook](../excel/HW06_TestCases.xlsx)
+TC có Newman được đếm theo ID duy nhất có assertion phù hợp. Một request login có thể kiểm nhiều ID. Lần chạy thứ hai ngày 08/12/2026 (thư mục `API*-Extended`) chạy 53 ID gồm 14 ca P-17, 14 ca sửa G3-9 (API3-TC-006…019) và 25 ca EXT có AI hỗ trợ: 371 request (gồm request dựng fixture), 134 assertion với 109 pass, 25 fail; 38 ca PASS, 15 ca FAIL, API2-EXT-005 BLOCKED vì không dựng được mã inactive. Lần chạy này phát hiện 4 ứng viên bug chưa lập issue (CAND-01…04: stack trace khi body không parse được, khóa sau 2 lần sai, role user gọi được API admin, cạnh canceled → delivered). Bộ AI có 136 ID: 122 ca P-15 và 14 ca P-17 đã audit. Sau P-20, bộ gốc có 29/122 VALID (23,8%), 1 INVALID và 92 INCOMPLETE. Nhóm P-17 có 4 VALID và 10 INCOMPLETE. Cột EXT đếm 11 ca đề xuất có AI hỗ trợ của đợt đầu còn mục tiêu riêng (4 ca trùng đã gộp vào API1-TC-041/042, API2-TC-043, API3-TC-047). Ba file 03_extend.md có thêm 15 ca dự thảo đợt hai. Các ca EXT có AI hỗ trợ chưa được tính vào chỉ tiêu ca tự viết. [Workbook](../excel/HW06_TestCases.xlsx)
 
 ## Phụ lục
 

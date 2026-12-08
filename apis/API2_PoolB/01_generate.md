@@ -217,4 +217,4 @@ Fixture chung: JWT user hợp lệ chưa dùng SAVE10, mã SAVE10 đang hoạt �
 
 Quyết định trùng lặp (người làm bài, 2026-12-08): giữ API2-TC-043 làm ca chính. Request đối chứng JSON từ API2-EXT-004 đã gộp vào ca này. API2-EXT-004 bị bỏ khỏi số đếm EXT, xem [03_extend.md](03_extend.md).
 
-Tổng sau P-17: 40 ca P-15 đã audit + 4 ca P-17 = 44 ID. Bốn ca mới có trạng thái CHƯA AUDIT.
+Tổng sau P-17: 40 ca P-15 đã audit + 4 ca P-17 = 44 ID.  Nhãn P-17: 1 VALID, 3 INCOMPLETE. [Chi tiết audit](02_audit.md).

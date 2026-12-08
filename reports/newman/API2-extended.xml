@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="12" time="0.088">
+  <testsuite name="API2-Extended / API2-TC-041 · Thiếu header Content-Type" id="e20a607d-8fb3-49af-98d0-bb8278ecdc17" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="2" errors="0" time="0.004">
+    <testcase name="API2-TC-041 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500)" time="0.004" classname="Api2ExtendedApi2Tc041ThiuHeaderContentType">
+      <failure type="AssertionFailure" message="expected null to be a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-041 · Thiếu header Content-Type.]]>
+        <![CDATA[Test description: API2-TC-041 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500).]]>
+        <![CDATA[Error message: expected null to be a string.]]>
+        <![CDATA[Stacktrace: AssertionError: expected null to be a string
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-041 • đối chứng application/json giảm 40000, còn 360000 [bug #1]" time="0.004" classname="Api2ExtendedApi2Tc041ThiuHeaderContentType">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-041 · Thiếu header Content-Type.]]>
+        <![CDATA[Test description: API2-TC-041 • đối chứng application/json giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:2:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-TC-042 · Content-Type rỗng" id="502f501c-d813-4ec7-b7d1-0e5d5f253335" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="2" errors="0" time="0.003">
+    <testcase name="API2-TC-042 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500)" time="0.003" classname="Api2ExtendedApi2Tc042ContentTypeRng">
+      <failure type="AssertionFailure" message="expected null to be a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-042 · Content-Type rỗng.]]>
+        <![CDATA[Test description: API2-TC-042 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500).]]>
+        <![CDATA[Error message: expected null to be a string.]]>
+        <![CDATA[Stacktrace: AssertionError: expected null to be a string
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-042 • đối chứng application/json giảm 40000, còn 360000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Tc042ContentTypeRng">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-042 · Content-Type rỗng.]]>
+        <![CDATA[Test description: API2-TC-042 • đối chứng application/json giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:2:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-TC-043 · Content-Type text/plain" id="c9874ab3-df73-4401-a847-29eefaf8dc8c" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="2" errors="0" time="0.002">
+    <testcase name="API2-TC-043 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500)" time="0.002" classname="Api2ExtendedApi2Tc043ContentTypeTextPlain">
+      <failure type="AssertionFailure" message="expected null to be a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-043 · Content-Type text/plain.]]>
+        <![CDATA[Test description: API2-TC-043 • nếu từ chối thì body lỗi, không có kết quả áp mã (HTTP 500).]]>
+        <![CDATA[Error message: expected null to be a string.]]>
+        <![CDATA[Stacktrace: AssertionError: expected null to be a string
+   at Object.eval sandbox-script.js:1:3).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-TC-043 • đối chứng application/json giảm 40000, còn 360000 [bug #1]" time="0.002" classname="Api2ExtendedApi2Tc043ContentTypeTextPlain">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-043 · Content-Type text/plain.]]>
+        <![CDATA[Test description: API2-TC-043 • đối chứng application/json giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-TC-044 · Trường dư cố ghi đè số tiền" id="81c88a23-afbf-4800-a23b-6718cca5cd65" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="3" errors="0" time="0.003">
+    <testcase name="API2-TC-044 • server không dùng discount_amount/discount_value của client" time="0.003" classname="Api2ExtendedApi2Tc044TrngDCGhiDeSTin"/>
+    <testcase name="API2-TC-044 • giảm 40000, còn 360000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Tc044TrngDCGhiDeSTin">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 3 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-TC-044 · Trường dư cố ghi đè số tiền.]]>
+        <![CDATA[Test description: API2-TC-044 • giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:2:4).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-001 · Tỉ lệ 10% ở hai tổng khác nhau" id="ed81698f-70f5-4934-b882-434482c03493" timestamp="2026-12-08T08:37:49.106Z" tests="3" failures="3" errors="0" time="0.003">
+    <testcase name="API2-EXT-001 • giảm 40000, còn 360000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Ext001TL10HaiTngKhacNhau">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-001 · Tỉ lệ 10% ở hai tổng khác nhau.]]>
+        <![CDATA[Test description: API2-EXT-001 • giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-001 • tổng 600000 giảm 60000, còn 540000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Ext001TL10HaiTngKhacNhau">
+      <failure type="AssertionFailure" message="expected -5400000 to equal 60000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-001 · Tỉ lệ 10% ở hai tổng khác nhau.]]>
+        <![CDATA[Test description: API2-EXT-001 • tổng 600000 giảm 60000, còn 540000 [bug #1].]]>
+        <![CDATA[Error message: expected -5400000 to equal 60000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -5400000 to equal 60000
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-001 • chênh mức giảm là 20000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Ext001TL10HaiTngKhacNhau">
+      <failure type="AssertionFailure" message="expected -1800000 to equal 20000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-001 · Tỉ lệ 10% ở hai tổng khác nhau.]]>
+        <![CDATA[Test description: API2-EXT-001 • chênh mức giảm là 20000 [bug #1].]]>
+        <![CDATA[Error message: expected -1800000 to equal 20000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -1800000 to equal 20000
+   at Object.eval sandbox-script.js:3:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-002 · VIP100 đủ hai lượt rồi chặn lượt ba" id="7f7148c7-a93f-44d0-90f9-45ffc1e94bc2" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="API2-EXT-002 • hai lượt đầu mỗi lượt giảm 100000" time="0.005" classname="Api2ExtendedApi2Ext002Vip100DHaiLtRiChnLtBa"/>
+    <testcase name="API2-EXT-002 • lượt ba bị từ chối, không có kết quả áp mã (HTTP 400)" time="0.005" classname="Api2ExtendedApi2Ext002Vip100DHaiLtRiChnLtBa"/>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-003 · Cạn lượt ở A, B vẫn dùng được" id="60b8f29b-d95e-4c17-b863-97d36e2b28ae" timestamp="2026-12-08T08:37:49.106Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="API2-EXT-003 • A đã dùng hết lượt bị từ chối (HTTP 400)" time="0.003" classname="Api2ExtendedApi2Ext003CnLtABVnDungDc"/>
+    <testcase name="API2-EXT-003 • B vẫn được áp mã" time="0.003" classname="Api2ExtendedApi2Ext003CnLtABVnDungDc"/>
+    <testcase name="API2-EXT-003 • B giảm 40000, còn 360000 [bug #1]" time="0.003" classname="Api2ExtendedApi2Ext003CnLtABVnDungDc">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-003 · Cạn lượt ở A, B vẫn dùng được.]]>
+        <![CDATA[Test description: API2-EXT-003 • B giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:3:7).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-006 · Mức giảm BIGBUY giữ nguyên khi tổng tăng" id="87640e62-2293-42b3-a83f-732a1a49e6ce" timestamp="2026-12-08T08:37:49.106Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API2-EXT-006 • giảm 50000, còn 550000" time="0.003" classname="Api2ExtendedApi2Ext006McGimBigbuyGiNguyenKhiTngTang"/>
+    <testcase name="API2-EXT-006 • tổng 800000 giảm 50000, còn 750000" time="0.003" classname="Api2ExtendedApi2Ext006McGimBigbuyGiNguyenKhiTngTang"/>
+    <testcase name="API2-EXT-006 • chênh tổng cuối bằng 200000" time="0.003" classname="Api2ExtendedApi2Ext006McGimBigbuyGiNguyenKhiTngTang"/>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-007 · Xem trước nhiều lần giữ nguyên lượt SAVE10" id="eb452370-a809-4b6d-83e4-e0e70b7ba143" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="5" errors="0" time="0.002">
+    <testcase name="API2-EXT-007 • ba lượt xem trước đều được chấp nhận (không tiêu lượt)" time="0.002" classname="Api2ExtendedApi2Ext007XemTrcNhiuLnGiNguyenLtSave10"/>
+    <testcase name="API2-EXT-007 • giảm 40000, còn 360000 [bug #1]" time="0.002" classname="Api2ExtendedApi2Ext007XemTrcNhiuLnGiNguyenLtSave10">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 5 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-007 · Xem trước nhiều lần giữ nguyên lượt SAVE10.]]>
+        <![CDATA[Test description: API2-EXT-007 • giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:2:9).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-008 · Hết lượt SAVE10 vẫn dùng được BIGBUY" id="a7864e42-e6ac-4095-b789-01e6c486e647" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API2-EXT-008 • SAVE10 hết lượt bị từ chối (HTTP 400)" time="0.002" classname="Api2ExtendedApi2Ext008HtLtSave10VnDungDcBigbuy"/>
+    <testcase name="API2-EXT-008 • BIGBUY giảm 50000, còn 550000" time="0.002" classname="Api2ExtendedApi2Ext008HtLtSave10VnDungDcBigbuy"/>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-009 · Cùng tổng nhưng hai mã có ngưỡng khác nhau" id="db74e29e-3a56-46e1-ac97-5bca04415fc4" timestamp="2026-12-08T08:37:49.106Z" tests="2" failures="1" errors="0" time="0.002">
+    <testcase name="API2-EXT-009 • giảm 40000, còn 360000 [bug #1]" time="0.002" classname="Api2ExtendedApi2Ext009CungTngNhngHaiMaCoNgngKhacNhau">
+      <failure type="AssertionFailure" message="expected -3600000 to equal 40000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-009 · Cùng tổng nhưng hai mã có ngưỡng khác nhau.]]>
+        <![CDATA[Test description: API2-EXT-009 • giảm 40000, còn 360000 [bug #1].]]>
+        <![CDATA[Error message: expected -3600000 to equal 40000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected -3600000 to equal 40000
+   at Object.eval sandbox-script.js:1:11).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-009 • BIGBUY ở 400000 bị từ chối (HTTP 400)" time="0.002" classname="Api2ExtendedApi2Ext009CungTngNhngHaiMaCoNgngKhacNhau"/>
+  </testsuite>
+  <testsuite name="API2-Extended / API2-EXT-010 · Thử lại cùng mã khi tổng vượt rồi quay dưới ngưỡng" id="7a679bdc-f7bb-41a5-b5aa-4313d80941af" timestamp="2026-12-08T08:37:49.106Z" tests="4" failures="2" errors="0" time="0.002">
+    <testcase name="API2-EXT-010 • 299999 bị từ chối (HTTP 400)" time="0.002" classname="Api2ExtendedApi2Ext010ThLiCungMaKhiTngVtRiQuayDiNgng"/>
+    <testcase name="API2-EXT-010 • 300000 được áp mã (HTTP 400) [bug #2]" time="0.002" classname="Api2ExtendedApi2Ext010ThLiCungMaKhiTngVtRiQuayDiNgng">
+      <failure type="AssertionFailure" message="expected 400 to equal 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-010 · Thử lại cùng mã khi tổng vượt rồi quay dưới ngưỡng.]]>
+        <![CDATA[Test description: API2-EXT-010 • 300000 được áp mã (HTTP 400) [bug #2].]]>
+        <![CDATA[Error message: expected 400 to equal 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 400 to equal 200
+   at Object.eval sandbox-script.js:2:12).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-010 • 300000 giảm 30000, còn 270000 [bug #1, #2]" time="0.002" classname="Api2ExtendedApi2Ext010ThLiCungMaKhiTngVtRiQuayDiNgng">
+      <failure type="AssertionFailure" message="expected undefined to equal 30000">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 65b776e8-0f7c-4071-a0cf-e807b59bc561.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API2-Extended / API2-EXT-010 · Thử lại cùng mã khi tổng vượt rồi quay dưới ngưỡng.]]>
+        <![CDATA[Test description: API2-EXT-010 • 300000 giảm 30000, còn 270000 [bug #1, #2].]]>
+        <![CDATA[Error message: expected undefined to equal 30000.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to equal 30000
+   at Object.eval sandbox-script.js:3:12).]]>
+      </failure>
+    </testcase>
+    <testcase name="API2-EXT-010 • quay lại 299999 bị từ chối (HTTP 400)" time="0.002" classname="Api2ExtendedApi2Ext010ThLiCungMaKhiTngVtRiQuayDiNgng"/>
+  </testsuite>
+</testsuites>

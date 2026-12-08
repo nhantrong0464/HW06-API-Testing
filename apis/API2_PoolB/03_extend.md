@@ -1,6 +1,6 @@
 # API2 – Test case bổ sung
 
-Năm ca dưới đây là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
+Năm ca đợt đầu là bản đề xuất có AI hỗ trợ để người làm bài rà soát và xác nhận. Trạng thái hiện tại: chưa chạy.
 
 Quyết định của người làm bài (2026-12-08): các ca này **chưa được tính vào chỉ tiêu ca tự viết**. Chỉ tính những ca người làm bài thực sự tự soạn và có mục tiêu riêng. API2-EXT-004 trùng mục tiêu với API2-TC-043 (P-17) nên đã gộp bước đối chứng vào API2-TC-043 và bỏ khỏi số đếm EXT. Còn 4 ca EXT đề xuất có mục tiêu riêng.
 
@@ -12,7 +12,19 @@ Quyết định của người làm bài (2026-12-08): các ca này **chưa đư
 | API2-EXT-004 (đã gộp vào API2-TC-043) | EP / contract | FR-09 C3 | So sánh JSON và text/plain | Fixture SAVE10 hợp lệ, JWT hợp lệ, 400000. Hai request độc lập có cùng body, lần lượt dùng application/json và text/plain. | JSON phải tính 40000/360000. Với text/plain, ghi status/body, kết quả áp mã và đánh dấu characterization. | Các TC tính tiền giả định parser JSON. B-H3 chưa có dữ liệu đối chứng. |
 | API2-EXT-005 | Decision table | FR-09 C1/C3 | Mã inactive dù tổng vượt ngưỡng | Seed mã fixed hết hiệu lực và mã fixed active tương đương, còn hạn/còn lượt. Dùng cùng tổng trên ngưỡng và cùng user chưa dùng mã. | Mã inactive không được áp. Mã active đối chứng áp đúng số tiền fixed, tổng cuối bằng tổng trừ số giảm. | TC-003 kiểm riêng inactive. Cặp đối chứng này kiểm phân biệt trạng thái mã với dữ liệu ngưỡng. |
 
-## Phân tích vì sao AI bỏ sót (P-25)
+## Năm ca EXT bổ sung
+
+Bản nháp có AI hỗ trợ, chưa chạy. Dùng tài khoản và dữ liệu thử riêng cho mỗi ca, trừ khi ca cần dùng cùng một fixture để đối chiếu. Gửi X-Student-Id theo cấu hình HW06. Kết quả dưới đây là kỳ vọng.
+
+| TC_ID | Kỹ thuật | Yêu cầu | Tên ca | Tiền điều kiện và các bước | Kỳ vọng | Khoảng trống của bộ AI ban đầu |
+|---|---|---|---|---|---|---|
+| API2-EXT-006 | Quan hệ biến đổi | FR-09 / API spec §5.1 | Mức giảm BIGBUY giữ nguyên khi tổng tăng | Dùng hai user thử chưa dùng `BIGBUY`, mã còn hạn. Gọi `POST /api/apply-coupon` với tổng `600000` và `800000`, mỗi lượt dùng JWT tương ứng. | Cả hai giảm `50000`. Tổng cuối lần lượt `550000` và `750000`. Chênh tổng cuối bằng chênh tổng ban đầu `200000`. | TC-017–019 kiểm quanh ngưỡng. EXT-001 kiểm quan hệ tỷ lệ của mã phần trăm. Ca này đối chiếu mức giảm cố định ở hai tổng trên ngưỡng. |
+| API2-EXT-007 | State / lặp request | FR-09 C5 / FR-08 | Xem trước nhiều lần giữ nguyên lượt SAVE10 | Dùng user mới và giỏ đủ điều kiện tổng `400000`. Gọi `POST /api/apply-coupon` ba lần với cùng JWT, mã và tổng. Không checkout giữa ba lượt. Đối chiếu lượt dùng trong fixture thử nếu có. | Ba lượt đều giảm `40000` và còn `360000`. Số lượt đã dùng giữ nguyên nếu fixture cho phép kiểm trực tiếp. | TC-034–036 kiểm số lượt đã dùng quanh checkout. Chưa kiểm việc lặp thao tác xem trước trên cùng giỏ. |
+| API2-EXT-008 | State / cô lập theo mã | FR-09 C5 | Hết lượt SAVE10 vẫn dùng được BIGBUY | Dùng cùng một user thử còn lượt cho cả hai mã. Hoàn tất checkout với `SAVE10` bằng fixture có hỗ trợ ghi nhận mã và xác nhận lượt đã tăng. Dùng cùng JWT gọi áp `SAVE10` và `BIGBUY` ở tổng `600000`. | `SAVE10` bị từ chối vì hết lượt. `BIGBUY` giảm `50000`, còn `550000`. Nếu không dựng được checkout có mã, ghi ca bị chặn ở fixture. | EXT-003 cô lập số lượt theo user. Ca này cô lập số lượt theo mã trên cùng một user. |
+| API2-EXT-009 | Bảng quyết định | FR-09 C1–C5 | Cùng tổng nhưng hai mã có ngưỡng khác nhau | Dùng một user thử chưa dùng hai mã và không checkout giữa các request. Áp lần lượt `SAVE10` và `BIGBUY` với tổng `400000`. Xác nhận cả hai mã đang hoạt động và còn hạn. | `SAVE10` giảm `40000`, còn `360000`. `BIGBUY` bị từ chối do tổng chưa đạt `500000`. Ghi mã HTTP thực đo khi bị từ chối. | Bộ gốc thử ngưỡng từng mã riêng. Ca này giữ nguyên tổng và user để kiểm API tra ngưỡng theo mã đang gửi. |
+| API2-EXT-010 | State / BVA | FR-09 C3/C5 | Thử lại cùng mã khi tổng đơn đã đạt ngưỡng | Dùng user chưa dùng `SAVE10`. Cùng JWT và mã, áp ở tổng `299999`, tiếp theo `300000`, rồi thử lại `299999`. Không checkout trong chuỗi. | Kết quả lần lượt là từ chối, giảm `30000` còn `270000`, rồi từ chối. Mỗi lượt phản ánh tổng gửi ở chính request đó. | TC-014–016 kiểm các tổng riêng lẻ. Chuỗi này kiểm kết quả khi cùng user vượt qua ngưỡng rồi quay trở lại dưới ngưỡng. |
+
+## Phân tích vì sao AI bỏ sót (P-25) · đợt đầu
 
 Claude Code chạy P-25 ngày 2026-12-08 ([log](../../ai-audit/logs/P-25_r2.md)). Cột "Khoảng trống của bộ AI ban đầu" ở trên là nhận định của người làm bài. Bảng dưới là phân tích của AI để đối chiếu. (a) prompt thiếu thông tin, (b) giới hạn model, (c) đặc thù API.
 

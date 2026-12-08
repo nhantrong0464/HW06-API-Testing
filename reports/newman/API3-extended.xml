@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 EShop API Tests" tests="31" time="0.091">
+  <testsuite name="API3-Extended / API3-TC-043 · ID là chuỗi số rất dài" id="8ab33d74-c306-4f5d-a6ab-3350d275bf86" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-043 • không báo cập nhật thành công (HTTP 404)" time="0.003" classname="Api3ExtendedApi3Tc043IdLaChuiSRtDai"/>
+    <testcase name="API3-TC-043 • body lỗi JSON có error, không lộ stack" time="0.003" classname="Api3ExtendedApi3Tc043IdLaChuiSRtDai"/>
+    <testcase name="API3-TC-043 • đơn đối chứng là pending" time="0.003" classname="Api3ExtendedApi3Tc043IdLaChuiSRtDai"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-044 · ID số âm" id="f15f07f1-e26c-407c-94e0-fc5d40bbaeb2" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-044 • không báo cập nhật thành công (HTTP 404)" time="0.003" classname="Api3ExtendedApi3Tc044IdSAm"/>
+    <testcase name="API3-TC-044 • body lỗi JSON có error, không lộ stack" time="0.003" classname="Api3ExtendedApi3Tc044IdSAm"/>
+    <testcase name="API3-TC-044 • đơn đối chứng là pending" time="0.003" classname="Api3ExtendedApi3Tc044IdSAm"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-045 · ID số thập phân" id="3c8e74cf-1869-4346-bad5-e0083913cc78" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-045 • không báo cập nhật thành công" time="0.003" classname="Api3ExtendedApi3Tc045IdSThpPhan"/>
+    <testcase name="API3-TC-045 • đơn N là pending" time="0.003" classname="Api3ExtendedApi3Tc045IdSThpPhan"/>
+    <testcase name="API3-TC-045 • đơn N+1 là pending" time="0.003" classname="Api3ExtendedApi3Tc045IdSThpPhan"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-046 · Status kiểu boolean" id="1fa0f4a9-e0e7-4985-a5bd-e4e37952208d" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-046 • bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc046StatusKiuBoolean"/>
+    <testcase name="API3-TC-046 • body lỗi JSON có error, không lộ stack" time="0.003" classname="Api3ExtendedApi3Tc046StatusKiuBoolean"/>
+    <testcase name="API3-TC-046 • đơn mục tiêu là pending" time="0.003" classname="Api3ExtendedApi3Tc046StatusKiuBoolean"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-047 · Status kiểu mảng" id="14f9f3b7-444b-4310-9c71-2a6ec39f1691" timestamp="2026-12-08T08:37:52.598Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-047 • bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc047StatusKiuMng"/>
+    <testcase name="API3-TC-047 • body lỗi JSON có error, không lộ stack" time="0.003" classname="Api3ExtendedApi3Tc047StatusKiuMng"/>
+    <testcase name="API3-TC-047 • đơn mục tiêu là pending" time="0.003" classname="Api3ExtendedApi3Tc047StatusKiuMng"/>
+    <testcase name="API3-TC-047 • đối chứng chuỗi confirmed thành công" time="0.003" classname="Api3ExtendedApi3Tc047StatusKiuMng"/>
+    <testcase name="API3-TC-047 • đơn đối chứng là confirmed" time="0.003" classname="Api3ExtendedApi3Tc047StatusKiuMng"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-048 · Status kiểu object" id="e6c36025-d1ba-46e4-8da3-1e8be58ef5db" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-048 • bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc048StatusKiuObject"/>
+    <testcase name="API3-TC-048 • body lỗi JSON có error, không lộ stack" time="0.003" classname="Api3ExtendedApi3Tc048StatusKiuObject"/>
+    <testcase name="API3-TC-048 • đơn mục tiêu là pending" time="0.003" classname="Api3ExtendedApi3Tc048StatusKiuObject"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-049 · Trường dư trong body" id="914b2469-e6e8-453b-90f2-cbb04f2cd5fd" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-049 • trạng thái khớp kết quả response" time="0.003" classname="Api3ExtendedApi3Tc049TrngDTrongBody"/>
+    <testcase name="API3-TC-049 • total_amount và user_id giữ nguyên" time="0.003" classname="Api3ExtendedApi3Tc049TrngDTrongBody"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-050 · Body JSON với media type text/plain" id="85ff0552-4d42-4c99-83af-fc5a0cff41e0" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="API3-TC-050 • nếu không đổi trạng thái thì không báo thành công" time="0.004" classname="Api3ExtendedApi3Tc050BodyJsonViMediaTypeTextPlain"/>
+    <testcase name="API3-TC-050 • đối chứng application/json thành công" time="0.004" classname="Api3ExtendedApi3Tc050BodyJsonViMediaTypeTextPlain"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-006 · Cạnh cấm pending → shipping (G3-9)" id="73165c82-dded-413c-b16a-2ec3ed2b777c" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-006 • pending → shipping bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc006CnhCmPendingShippingG39"/>
+    <testcase name="API3-TC-006 • đọc lại là pending" time="0.002" classname="Api3ExtendedApi3Tc006CnhCmPendingShippingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-007 · Cạnh cấm pending → delivered (G3-9)" id="f160aa21-9a97-478e-bac0-91e626a8f1b9" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-007 • pending → delivered bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc007CnhCmPendingDeliveredG39"/>
+    <testcase name="API3-TC-007 • đọc lại là pending" time="0.003" classname="Api3ExtendedApi3Tc007CnhCmPendingDeliveredG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-008 · Cạnh cấm confirmed → pending (G3-9)" id="b78bd8d9-6fd0-4f82-8476-962d95fc72e1" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-008 • confirmed → pending bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc008CnhCmConfirmedPendingG39"/>
+    <testcase name="API3-TC-008 • đọc lại là confirmed" time="0.002" classname="Api3ExtendedApi3Tc008CnhCmConfirmedPendingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-009 · Cạnh cấm confirmed → delivered (G3-9)" id="682caba3-414c-4c0b-bba6-b42057806541" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-009 • confirmed → delivered bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc009CnhCmConfirmedDeliveredG39"/>
+    <testcase name="API3-TC-009 • đọc lại là confirmed" time="0.003" classname="Api3ExtendedApi3Tc009CnhCmConfirmedDeliveredG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-010 · Cạnh cấm shipping → pending (G3-9)" id="26aa7fa3-2bd0-4194-ae01-56dc1a7fa3c6" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-010 • shipping → pending bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc010CnhCmShippingPendingG39"/>
+    <testcase name="API3-TC-010 • đọc lại là shipping" time="0.003" classname="Api3ExtendedApi3Tc010CnhCmShippingPendingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-011 · Cạnh cấm shipping → confirmed (G3-9)" id="8d074491-6c1d-471e-ae9c-372dd90aefd7" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-011 • shipping → confirmed bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc011CnhCmShippingConfirmedG39"/>
+    <testcase name="API3-TC-011 • đọc lại là shipping" time="0.002" classname="Api3ExtendedApi3Tc011CnhCmShippingConfirmedG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-012 · Cạnh cấm delivered → pending (G3-9)" id="6877a534-99db-40de-9235-91c7efff2156" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-012 • delivered → pending bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc012CnhCmDeliveredPendingG39"/>
+    <testcase name="API3-TC-012 • đọc lại là delivered" time="0.002" classname="Api3ExtendedApi3Tc012CnhCmDeliveredPendingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-013 · Cạnh cấm delivered → confirmed (G3-9)" id="73d32f4e-fb0e-4c08-b510-7dab2c4b2317" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="API3-TC-013 • delivered → confirmed bị từ chối 4xx (HTTP 400)" time="0.004" classname="Api3ExtendedApi3Tc013CnhCmDeliveredConfirmedG39"/>
+    <testcase name="API3-TC-013 • đọc lại là delivered" time="0.004" classname="Api3ExtendedApi3Tc013CnhCmDeliveredConfirmedG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-014 · Cạnh cấm delivered → shipping (G3-9)" id="534da6b8-b301-49f7-8872-7aa4f384cfff" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-014 • delivered → shipping bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc014CnhCmDeliveredShippingG39"/>
+    <testcase name="API3-TC-014 • đọc lại là delivered" time="0.003" classname="Api3ExtendedApi3Tc014CnhCmDeliveredShippingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-015 · Cạnh cấm delivered → canceled (G3-9)" id="10c90fcd-1ed7-46fa-9bfc-7572c1af3810" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-015 • delivered → canceled bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc015CnhCmDeliveredCanceledG39"/>
+    <testcase name="API3-TC-015 • đọc lại là delivered" time="0.002" classname="Api3ExtendedApi3Tc015CnhCmDeliveredCanceledG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-016 · Cạnh cấm canceled → pending (G3-9)" id="dd69e96d-ca5d-44f1-b0dd-b07d9a1dcab5" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="API3-TC-016 • canceled → pending bị từ chối 4xx (HTTP 400)" time="0.002" classname="Api3ExtendedApi3Tc016CnhCmCanceledPendingG39"/>
+    <testcase name="API3-TC-016 • đọc lại là canceled" time="0.002" classname="Api3ExtendedApi3Tc016CnhCmCanceledPendingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-017 · Cạnh cấm canceled → confirmed (G3-9)" id="48940aea-8798-466f-841f-aa4f7c4969bb" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-017 • canceled → confirmed bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc017CnhCmCanceledConfirmedG39"/>
+    <testcase name="API3-TC-017 • đọc lại là canceled" time="0.003" classname="Api3ExtendedApi3Tc017CnhCmCanceledConfirmedG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-018 · Cạnh cấm canceled → shipping (G3-9)" id="0e02b523-65ef-4967-9579-7ed89b575bbf" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-TC-018 • canceled → shipping bị từ chối 4xx (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Tc018CnhCmCanceledShippingG39"/>
+    <testcase name="API3-TC-018 • đọc lại là canceled" time="0.003" classname="Api3ExtendedApi3Tc018CnhCmCanceledShippingG39"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-TC-019 · Cạnh cấm canceled → delivered (G3-9)" id="dc3884a1-4468-45fe-9aa9-84887514f8d0" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="2" errors="0" time="0.003">
+    <testcase name="API3-TC-019 • canceled → delivered bị từ chối 4xx (HTTP 200)" time="0.003" classname="Api3ExtendedApi3Tc019CnhCmCanceledDeliveredG39">
+      <failure type="AssertionFailure" message="expected 200 to be within 400..499">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1fc572a7-127e-46d0-9065-d956eefb00ae.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-Extended / API3-TC-019 · Cạnh cấm canceled → delivered (G3-9).]]>
+        <![CDATA[Test description: API3-TC-019 • canceled → delivered bị từ chối 4xx (HTTP 200).]]>
+        <![CDATA[Error message: expected 200 to be within 400..499.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to be within 400..499
+   at Object.eval sandbox-script.js:1:22).]]>
+      </failure>
+    </testcase>
+    <testcase name="API3-TC-019 • đọc lại là canceled" time="0.003" classname="Api3ExtendedApi3Tc019CnhCmCanceledDeliveredG39">
+      <failure type="AssertionFailure" message="expected 'delivered' to equal 'canceled'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1fc572a7-127e-46d0-9065-d956eefb00ae.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-Extended / API3-TC-019 · Cạnh cấm canceled → delivered (G3-9).]]>
+        <![CDATA[Test description: API3-TC-019 • đọc lại là canceled.]]>
+        <![CDATA[Error message: expected 'delivered' to equal 'canceled'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'delivered' to equal 'canceled'
+   at Object.eval sandbox-script.js:2:22).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-001 · Role user trên cạnh hợp lệ" id="0094ab8a-b090-4ed1-a7aa-0c6fdae52f14" timestamp="2026-12-08T08:37:52.598Z" tests="4" failures="2" errors="0" time="0.002">
+    <testcase name="API3-EXT-001 • JWT role user bị từ chối (HTTP 200)" time="0.002" classname="Api3ExtendedApi3Ext001RoleUserTrenCnhHpL">
+      <failure type="AssertionFailure" message="expected 200 to be one of [ 401, 403 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1fc572a7-127e-46d0-9065-d956eefb00ae.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-Extended / API3-EXT-001 · Role user trên cạnh hợp lệ.]]>
+        <![CDATA[Test description: API3-EXT-001 • JWT role user bị từ chối (HTTP 200).]]>
+        <![CDATA[Error message: expected 200 to be one of [ 401, 403 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to be one of [ 401, 403 ]
+   at Object.eval sandbox-script.js:1:23).]]>
+      </failure>
+    </testcase>
+    <testcase name="API3-EXT-001 • đơn A là pending" time="0.002" classname="Api3ExtendedApi3Ext001RoleUserTrenCnhHpL">
+      <failure type="AssertionFailure" message="expected 'confirmed' to equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1fc572a7-127e-46d0-9065-d956eefb00ae.]]>
+        <![CDATA[Collection name: HW06 EShop API Tests.]]>
+        <![CDATA[Request name: API3-Extended / API3-EXT-001 · Role user trên cạnh hợp lệ.]]>
+        <![CDATA[Test description: API3-EXT-001 • đơn A là pending.]]>
+        <![CDATA[Error message: expected 'confirmed' to equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'confirmed' to equal 'pending'
+   at Object.eval sandbox-script.js:2:23).]]>
+      </failure>
+    </testcase>
+    <testcase name="API3-EXT-001 • admin đổi đơn B thành công" time="0.002" classname="Api3ExtendedApi3Ext001RoleUserTrenCnhHpL"/>
+    <testcase name="API3-EXT-001 • đơn B là confirmed" time="0.002" classname="Api3ExtendedApi3Ext001RoleUserTrenCnhHpL"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-002 · Cạnh cấm không ngăn cạnh hợp lệ sau đó" id="5618256d-fcac-4fb1-8a0d-dffd71ed7cb2" timestamp="2026-12-08T08:37:52.598Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-002 • pending → delivered bị từ chối" time="0.003" classname="Api3ExtendedApi3Ext002CnhCmKhongNganCnhHpLSauDo"/>
+    <testcase name="API3-EXT-002 • sau lượt một là pending" time="0.003" classname="Api3ExtendedApi3Ext002CnhCmKhongNganCnhHpLSauDo"/>
+    <testcase name="API3-EXT-002 • pending → confirmed sau đó thành công" time="0.003" classname="Api3ExtendedApi3Ext002CnhCmKhongNganCnhHpLSauDo"/>
+    <testcase name="API3-EXT-002 • sau lượt hai là confirmed" time="0.003" classname="Api3ExtendedApi3Ext002CnhCmKhongNganCnhHpLSauDo"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-003 · Không đổi đơn đối chứng sau hủy" id="b558dbc4-31ec-4a46-9578-effb956837fb" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-003 • hủy A thành công" time="0.003" classname="Api3ExtendedApi3Ext003KhongDiDnDiChngSauHy"/>
+    <testcase name="API3-EXT-003 • đơn A là canceled" time="0.003" classname="Api3ExtendedApi3Ext003KhongDiDnDiChngSauHy"/>
+    <testcase name="API3-EXT-003 • đơn B là confirmed" time="0.003" classname="Api3ExtendedApi3Ext003KhongDiDnDiChngSauHy"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-005 · Sau delivered, lần cập nhật sau bị từ chối" id="995e1da3-157f-4b49-8e88-6edcb285b2f2" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-005 • shipping → delivered thành công" time="0.003" classname="Api3ExtendedApi3Ext005SauDeliveredLnCpNhtSauBTChi"/>
+    <testcase name="API3-EXT-005 • delivered → canceled bị từ chối (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Ext005SauDeliveredLnCpNhtSauBTChi"/>
+    <testcase name="API3-EXT-005 • trạng thái cuối là delivered" time="0.003" classname="Api3ExtendedApi3Ext005SauDeliveredLnCpNhtSauBTChi"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-006 · Một đơn đi từ pending đến delivered" id="07a5b7d3-ed59-467d-a076-d32d921bb80e" timestamp="2026-12-08T08:37:52.598Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="API3-EXT-006 • pending → confirmed thành công" time="0.006" classname="Api3ExtendedApi3Ext006MtDnDiTPendingDnDelivered"/>
+    <testcase name="API3-EXT-006 • bước 1 là confirmed" time="0.006" classname="Api3ExtendedApi3Ext006MtDnDiTPendingDnDelivered"/>
+    <testcase name="API3-EXT-006 • chuyển shipping thành công và đọc lại đúng" time="0.006" classname="Api3ExtendedApi3Ext006MtDnDiTPendingDnDelivered"/>
+    <testcase name="API3-EXT-006 • chuyển delivered thành công và đọc lại đúng" time="0.006" classname="Api3ExtendedApi3Ext006MtDnDiTPendingDnDelivered"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-007 · Hai đơn đi theo hai nhánh khi cập nhật xen kẽ" id="2fe4a6a3-5e50-4c4a-bdc7-dad28f33141d" timestamp="2026-12-08T08:37:52.598Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="API3-EXT-007 • cặp A/B lần lượt confirmed/pending, confirmed/canceled, shipping/canceled" time="0.002" classname="Api3ExtendedApi3Ext007HaiDnDiTheoHaiNhanhKhiCpNhtXenK"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-008 · Lịch sử đơn của user phản ánh cập nhật từ admin" id="a7ca1757-1197-4f6b-ae27-573b24a1aa03" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="API3-EXT-008 • lịch sử cá nhân từ pending sang confirmed" time="0.004" classname="Api3ExtendedApi3Ext008LchSDnCaUserPhnAnhCpNhtTAdmin"/>
+    <testcase name="API3-EXT-008 • lịch sử cá nhân và danh sách admin cùng là confirmed" time="0.004" classname="Api3ExtendedApi3Ext008LchSDnCaUserPhnAnhCpNhtTAdmin"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-009 · Cập nhật trạng thái giữ nguyên thông tin đơn" id="188d7328-9aa4-4169-8c80-78ac1479df14" timestamp="2026-12-08T08:37:52.598Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-009 • status đổi sang confirmed" time="0.003" classname="Api3ExtendedApi3Ext009CpNhtTrngThaiGiNguyenThongTinDn"/>
+    <testcase name="API3-EXT-009 • id, user_id, total_amount, shipping_address giữ nguyên" time="0.003" classname="Api3ExtendedApi3Ext009CpNhtTrngThaiGiNguyenThongTinDn"/>
+  </testsuite>
+  <testsuite name="API3-Extended / API3-EXT-010 · Đơn user đã hủy không thể chuyển sang shipping" id="8ebe52fc-297d-4e35-b4b6-baa810a8994f" timestamp="2026-12-08T08:37:52.598Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API3-EXT-010 • user hủy đơn confirmed thành công" time="0.003" classname="Api3ExtendedApi3Ext010DnUserDaHyKhongThChuynSangShipping"/>
+    <testcase name="API3-EXT-010 • admin chuyển canceled → shipping bị từ chối (HTTP 400)" time="0.003" classname="Api3ExtendedApi3Ext010DnUserDaHyKhongThChuynSangShipping"/>
+    <testcase name="API3-EXT-010 • đọc lại là canceled" time="0.003" classname="Api3ExtendedApi3Ext010DnUserDaHyKhongThChuynSangShipping"/>
+  </testsuite>
+</testsuites>
