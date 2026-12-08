@@ -26,10 +26,10 @@ Lần Newman local ngày 07/12/2026 chạy 52 request, gồm request dựng fixt
 | Thực thi | [Collection chính](postman/collections/HW06.postman_collection.json), [Environment](postman/environments/), [Lệnh Newman](postman/data/README.md), [Báo cáo HTML](reports/newman/) |
 | Postman features | [Bảng tính năng và trạng thái bằng chứng](docs/postman_features.md) |
 | CI/CD và bug | [Hai lần chạy CI/CD](reports/cicd/cicd_report.md), [Bug report và ảnh issue](bugs/bug_report.md) |
-| AI test generator | [Thiết kế](agent-skill/design.md), [Pseudocode](agent-skill/pseudocode.py) |
+| AI test generator | [Thiết kế](agent-skill/design.md), [Sơ đồ tự vẽ (Mermaid)](agent-skill/diagram/generator.png), [Pseudocode](agent-skill/pseudocode.py) |
 | Phụ lục AI | [Audit Markdown](ai-audit/ai_audit_report.md), [Audit PDF](ai-audit/ai_audit_report.pdf), [Critique Markdown](ai-audit/ai_critique.md), [Critique PDF](ai-audit/ai_critique.pdf) |
 
-Còn chờ ảnh Postman Console, Mock Server và Monitor, URL Mock, sơ đồ người làm bài tự vẽ và xác nhận phần nhận xét cá nhân.
+Bằng chứng Postman (Console, Runner, Mock, Monitor, data-driven) và sơ đồ tự vẽ đã có. Còn chờ người làm bài xác nhận phần nhận xét cá nhân.
 
 ## Bảng tự đánh giá dự thảo
 
@@ -40,5 +40,5 @@ Mức điểm tham khảo dưới đây dựa trên bằng chứng đang có và
 | API1 — Generate / Audit / Extend / Execute / Bugs | 30 | 18 | Có 40 ca và audit đầy đủ. Newman mới phủ một số ca, có BUG-004. |
 | API2 — Generate / Audit / Extend / Execute / Bugs | 30 | 18 | Có 40 ca và audit đầy đủ. Newman có hai ca được đối chiếu theo ID, ba bug đã xác minh. |
 | API3 — Generate / Audit / Extend / Execute / Bugs | 30 | 15 | Có 42 ca và audit đầy đủ. Hai cạnh hợp lệ đã chạy, các cạnh còn lại cần mở rộng thực thi. |
-| Agent Skill — AI test generator | 10 | 4 | Có thiết kế và pseudocode. Sơ đồ tự vẽ còn chờ. |
+| Agent Skill — AI test generator | 10 | 4 | Có thiết kế, pseudocode và sơ đồ tự viết bằng Mermaid. |
 | **Tổng** | **100** | **55** | **Dự thảo** |

@@ -1,6 +1,6 @@
 # Thiết kế AI-driven API Test Generator
 
-Thiết kế có AI hỗ trợ. Sơ đồ trong thư mục [diagram](diagram/) là bản tham khảo để người làm bài tự vẽ và xác nhận theo yêu cầu của đề.
+Thiết kế có AI hỗ trợ ở phần văn bản. Sơ đồ [generator.png](diagram/generator.png) do người làm bài tự viết bằng Mermaid ([nguồn](diagram/generator.mmd)); bản phác có AI hỗ trợ được giữ riêng ở [generator_ai_draft.mmd](diagram/generator_ai_draft.mmd).
 
 ## 1. Mục tiêu và phạm vi
 

@@ -1,0 +1,13 @@
+flowchart TD
+    A["Đặc tả, SRS, fixture"] --> B["Đọc đặc tả và truy vết FR/SEC"]
+    B --> C{"Duyệt yêu cầu và fixture"}
+    C -->|Cần làm rõ| B
+    C -->|Đã duyệt| D["Lập mô hình EP, BVA, bảng quyết định, trạng thái"]
+    D --> E["Sinh ca và đối chiếu schema"]
+    F["Response thật đã che bí mật"] --> E
+    E --> G["Kiểm độ phủ và phát hiện TC trùng"]
+    G --> H{"Duyệt khoảng trống"}
+    H -->|Thiếu thật| I["Sinh ca bổ sung cho mục đã xác nhận"]
+    I --> J{"Audit và duyệt fixture chạy"}
+    H -->|Đã phủ hoặc hoãn| J
+    J --> K["Bảng TC, ma trận phủ, Postman cho ca đã duyệt"]
