@@ -27,3 +27,11 @@ f77ed19 | 2026-12-07 13:33:42 +0700 | Nguyễn Ngọc Nhân Trọng | docs: expo
 571a0dc | 2026-12-07 13:33:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: complete README and assessment summary
 7f1bb24 | 2026-12-08 13:54:07 +0700 | Nguyễn Ngọc Nhân Trọng | docs: Postman evidence (console, runner, mock, monitor, data-driven) + self-written generator diagram [skip ci]
 e3d52b5 | 2026-12-08 14:00:44 +0700 | Nguyễn Ngọc Nhân Trọng | docs: AI audit – Claude sessions (CLAUDE-01..11) + re-export PDFs [skip ci]
+9b16e8c | 2026-12-08 14:00:44 +0700 | Nguyễn Ngọc Nhân Trọng | docs: git commit log [skip ci]
+f17d9cc | 2026-12-08 14:16:59 +0700 | Nguyễn Ngọc Nhân Trọng | docs: chạy lại P-14, P-17, P-20, P-25, P-60 với đầu vào đã xác nhận [skip ci]
+cfe2b90 | 2026-12-08 14:50:48 +0700 | Nguyễn Ngọc Nhân Trọng | docs: áp dụng quyết định sau P-17/P-20/P-25/P-60 [skip ci]
+3c7ecd7 | 2026-12-08 15:38:10 +0700 | Nguyễn Ngọc Nhân Trọng | test: chạy Newman cho ca P-17, G3-9 và EXT; cập nhật số liệu sau phần A
+55ade35 | 2026-12-08 15:39:00 +0700 | Nguyễn Ngọc Nhân Trọng | docs: trạng thái chạy của ca EXT [skip ci]
+accd575 | 2026-12-08 17:11:46 +0700 | Nguyễn Ngọc Nhân Trọng | docs: lập issue #5–#8 cho BUG-005…008, đối chiếu P-25 đợt hai, bảng P-61 [skip ci]
+8f12202 | 2026-12-08 17:12:49 +0700 | Nguyễn Ngọc Nhân Trọng | docs: P-61 pseudocode theo sáu bước đã chốt [skip ci]
+5c69cda | 2026-12-08 18:02:51 +0700 | Nguyễn Ngọc Nhân Trọng | docs: xuất lại PDF báo cáo chính, AI audit, AI critique [skip ci]
